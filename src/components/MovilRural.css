@@ -153,10 +153,30 @@
   50% { transform: translateY(-10px); }
 }
 
-@media (max-width: 30rem) {
-  .escena { min-height: 34rem; }
-  .movil { width: 14.5rem; }
-  .chip { font-size: 0.9375rem; padding: 0.55rem 0.9rem; }
+/* Móviles: la escena se diseña a 23rem de ancho y se escala entera con
+   "zoom", así el móvil, la tarjeta y las etiquetas mantienen sus
+   proporciones y no se tapan entre sí en ninguna pantalla. */
+@media (max-width: 27rem) {
+  .escena {
+    width: 23rem;
+    min-height: 38rem;
+    zoom: 0.92;
+  }
+
+  /* Más abajo, para no tapar el nombre de Belchite en el mapa */
+  .chip--1 { top: 24%; }
+}
+
+@media (max-width: 24rem) {
+  .escena { zoom: 0.84; }
+}
+
+@media (max-width: 22rem) {
+  .escena { zoom: 0.76; }
+}
+
+@media (max-width: 19.5rem) {
+  .escena { zoom: 0.64; }
 }
 
 @media (prefers-reduced-motion: reduce) {

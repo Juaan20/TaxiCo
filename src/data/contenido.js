@@ -120,9 +120,10 @@ export const contacto = {
       texto: "Si queréis colaborar en un piloto o estudiar ayudas a los viajes de vuestros vecinos, hablemos.",
     },
   ],
-  // Vacíos hasta tenerlos: se muestra un marcador
-  email: "",
-  telefono: "",
+  // DATOS DE EJEMPLO, no reales: cambiarlos por los definitivos antes de publicar.
+  // (.example es un dominio reservado; si se vacían, se muestra un marcador)
+  email: "hola@taxico.example",
+  telefono: "976 000 000",
 };
 
 export const equipo = [
