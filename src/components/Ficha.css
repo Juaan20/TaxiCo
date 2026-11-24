@@ -124,3 +124,9 @@
   flex-wrap: wrap;
   gap: 0.75rem;
 }
+
+/* Móviles: foto y nombre más contenidos en la cabecera de la ficha */
+@media (max-width: 30rem) {
+  .ficha__cabecera { gap: 1.25rem; border-radius: 1.75rem; }
+  .ficha__foto { width: 7rem; height: 7rem; }
+}

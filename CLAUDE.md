@@ -13,7 +13,9 @@ The repository holds the product brief ([brief-taxico.md](brief-taxico.md)) and 
 - `npm run build`: production build into `dist/` (relative paths, so it works from any folder).
 - `npm run preview`: serve the production build.
 
-There is no linter or test suite. Check changes in the browser at desktop and 390 px mobile width, and with `prefers-reduced-motion: reduce`.
+There is no linter or test suite. Check changes in the browser at desktop, at phone widths from 280 px (folded phones) to 430 px, in landscape (~667×375), and with `prefers-reduced-motion: reduce`. Nothing may overflow horizontally at any width.
+
+Responsive notes: the hero is two columns only from 64rem. Below that it stacks, and below 36rem the hero buttons go full width. The phone illustration (`.escena`) is designed at 23rem and scaled with CSS `zoom` steps on narrow screens; scale it as a whole rather than resizing its parts. Below 19.5rem the header pill hides "Contacto", which stays reachable in the mobile menu.
 
 ## Website architecture
 
