@@ -1,0 +1,74 @@
+.equipo {
+  background: var(--blanco);
+}
+
+.equipo__rejilla {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 3.5rem;
+}
+
+@media (min-width: 56rem) {
+  .equipo__rejilla { grid-template-columns: repeat(3, 1fr); }
+}
+
+.persona {
+  align-items: center;
+  padding: 2.25rem 1.75rem;
+  text-align: center;
+  text-decoration: none;
+  background: var(--fondo);
+  box-shadow: none;
+  transition:
+    opacity 0.8s var(--suave) var(--retardo, 0ms),
+    translate 0.9s var(--suave) var(--retardo, 0ms),
+    transform 0.45s var(--muelle),
+    box-shadow 0.3s;
+}
+
+.persona:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--sombra-alta);
+}
+
+.persona__foto {
+  width: 9rem;
+  height: 9rem;
+  margin-bottom: 1.5rem;
+  object-fit: cover;
+  background: #E9E3D3;
+  border-radius: 50%;
+  box-shadow: 0 0 0 6px var(--blanco), 0 0 0 8px var(--borde);
+  transition: transform 0.5s var(--muelle), box-shadow 0.3s;
+}
+
+.persona:hover .persona__foto {
+  transform: scale(1.05) rotate(-3deg);
+  box-shadow: 0 0 0 6px var(--blanco), 0 0 0 9px var(--amarillo);
+}
+
+.persona__nombre {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.persona__perfil {
+  margin-top: 0.4rem;
+  color: var(--texto-suave);
+}
+
+.persona__perfil { margin-bottom: 1.75rem; }
+
+/* Empujado abajo: los tres botones quedan alineados */
+.persona__boton {
+  margin-top: auto;
+}
+
+.persona__boton svg {
+  transition: transform 0.3s var(--suave);
+}
+
+.persona:hover .persona__boton svg {
+  transform: translateX(4px);
+}

@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TaxiCo · El taxi de tu comarca, en el móvil</title>
+  <meta name="description" content="TaxiCo conecta a los vecinos de los pueblos de la Comarca Central de Zaragoza con sus taxistas de siempre. Pide un taxi al momento, resérvalo con antelación o comparte coche con tus vecinos.">
+  <meta name="theme-color" content="#F2B705">
+  <script>
+    /* Prepara las animaciones antes de pintar, para evitar parpadeos.
+       Si el script de animaciones no llega a cargar, se muestra todo igual. */
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("animado");
+      setTimeout(function () {
+        if (!window.taxicoAnimado) document.documentElement.classList.remove("animado");
+      }, 2500);
+    }
+  </script>
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/vendor/lenis.min.js" defer></script>
+  <script src="js/animaciones.js" defer></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="contenedor">
+      <a class="marca" href="#inicio" aria-label="TaxiCo, ir al inicio">
+        <span class="marca__simbolo" aria-hidden="true">T</span>
+        <span class="marca__textos">
+          <span class="marca__nombre">TaxiCo</span>
+          <span class="marca__lema">Oficio de siempre, herramientas de ahora</span>
+        </span>
+      </a>
+      <nav class="menu" aria-label="Menú principal">
+        <ul>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#proyectos">Proyectos</a></li>
+          <li><a href="#equipo">Equipo</a></li>
+          <li><a class="boton boton--amarillo" href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <!-- ========== INICIO ========== -->
+    <section id="inicio" class="portada" aria-labelledby="titulo-inicio">
+      <div class="contenedor">
+        <div>
+          <p class="portada__guino entra"><span>Comarca Central</span> Del pueblo al médico, en taxico</p>
+          <h1 id="titulo-inicio" data-palabras>El taxi de tu comarca, <span class="resalte">en el móvil.</span></h1>
+          <p class="portada__texto entra entra--3">
+            TaxiCo te pone en contacto con los taxistas de tu zona. Pide un taxi al momento o resérvalo para otro día. Te lleva tu taxista de siempre.
+          </p>
+          <p class="portada__texto entra entra--3">
+            Nacemos en los pueblos de la Comarca Central de Zaragoza, y queremos llegar a todo Aragón.
+          </p>
+          <div class="accesos entra entra--4">
+            <a class="boton" href="#servicios">Soy vecino o familiar <span class="flecha" aria-hidden="true">→</span></a>
+            <a class="boton boton--borde" href="#contacto">Soy taxista</a>
+            <a class="boton boton--borde" href="#proyectos">Soy ayuntamiento o entidad</a>
+          </div>
+        </div>
+
+        <!-- Ilustración: móvil con un viaje de pueblo a pueblo (decorativa) -->
+        <div class="portada__visual entra entra--5" aria-hidden="true" data-cursor="De pueblo a pueblo 🚕">
+          <div class="movil">
+            <div class="movil__pantalla">
+              <div class="mapa">
+                <svg viewBox="0 0 220 440" preserveAspectRatio="xMidYMid slice">
+                  <defs>
+                    <pattern id="olivos" width="9" height="9" patternUnits="userSpaceOnUse">
+                      <circle cx="4.5" cy="4.5" r="1.8" fill="#8C9A5E" />
+                    </pattern>
+                    <pattern id="surcos" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+                      <line x1="0" y1="0" x2="0" y2="5" stroke="#BFA66A" stroke-width="1" />
+                    </pattern>
+                  </defs>
+
+                  <!-- Campos: cereal, olivos y tierra arada -->
+                  <g stroke="#F6EFD9" stroke-width="1.5">
+                    <polygon points="0,0 90,0 70,70 0,85" fill="#D9C78C" />
+                    <polygon points="90,0 220,0 220,40 150,60 70,70" fill="#CFD6A3" />
+                    <polygon points="90,0 220,0 220,40 150,60 70,70" fill="url(#olivos)" />
+                    <polygon points="0,85 70,70 95,150 0,170" fill="#CDB683" />
+                    <polygon points="0,85 70,70 95,150 0,170" fill="url(#surcos)" />
+                    <polygon points="70,70 150,60 165,130 95,150" fill="#E6D9A8" />
+                    <polygon points="150,60 220,40 220,150 165,130" fill="#D2C083" />
+                    <polygon points="0,170 95,150 110,240 0,260" fill="#CBD4A0" />
+                    <polygon points="0,170 95,150 110,240 0,260" fill="url(#olivos)" />
+                    <polygon points="95,150 165,130 220,150 220,250 110,240" fill="#E3CF98" />
+                    <polygon points="165,130 220,150 220,250 170,230" fill="url(#surcos)" />
+                    <polygon points="0,260 110,240 220,250 220,440 0,440" fill="#D8C88F" />
+                  </g>
+
+                  <!-- Río -->
+                  <path d="M0 118 C 40 108, 60 140, 100 128 S 170 90, 220 104" fill="none" stroke="#9CC3D5" stroke-width="3" stroke-linecap="round" />
+
+                  <!-- Carretera entre los dos pueblos -->
+                  <g fill="none" stroke-linecap="round">
+                    <path d="M58 240 C 40 255, 30 290, 10 330 M158 62 C 168 45, 185 25, 205 0" stroke="#BDB08A" stroke-width="9" />
+                    <path d="M58 240 C 40 255, 30 290, 10 330 M158 62 C 168 45, 185 25, 205 0" stroke="#FFFFFF" stroke-width="6" />
+                    <path id="carretera" d="M58 240 C 92 222, 48 186, 82 160 S 152 140, 128 108 S 146 74, 158 62" stroke="#BDB08A" stroke-width="10" />
+                    <path d="M58 240 C 92 222, 48 186, 82 160 S 152 140, 128 108 S 146 74, 158 62" stroke="#FFFFFF" stroke-width="7" />
+                  </g>
+                  <path class="mapa__ruta" d="M58 240 C 92 222, 48 186, 82 160 S 152 140, 128 108 S 146 74, 158 62" />
+
+                  <!-- Lécera: tejados -->
+                  <g fill="#D98B5F">
+                    <rect x="34" y="226" width="8" height="7" rx="1" />
+                    <rect x="44" y="222" width="7" height="8" rx="1" />
+                    <rect x="36" y="236" width="9" height="7" rx="1" />
+                    <rect x="47" y="246" width="8" height="6" rx="1" />
+                    <rect x="36" y="247" width="7" height="7" rx="1" />
+                    <rect x="62" y="250" width="7" height="6" rx="1" />
+                  </g>
+                  <!-- Belchite: tejados -->
+                  <g fill="#D98B5F">
+                    <rect x="164" y="66" width="8" height="7" rx="1" />
+                    <rect x="170" y="56" width="7" height="8" rx="1" />
+                    <rect x="162" y="76" width="9" height="7" rx="1" />
+                    <rect x="174" y="70" width="8" height="6" rx="1" />
+                    <rect x="146" y="70" width="7" height="7" rx="1" />
+                    <rect x="180" y="60" width="7" height="7" rx="1" />
+                  </g>
+
+                  <!-- Destino: Belchite -->
+                  <circle cx="158" cy="62" r="7" fill="#C8102E" opacity="0.45">
+                    <animate attributeName="r" from="7" to="18" dur="1.6s" begin="2s" repeatCount="6" />
+                    <animate attributeName="opacity" from="0.45" to="0" dur="1.6s" begin="2s" repeatCount="6" />
+                  </circle>
+                  <circle cx="158" cy="62" r="7" fill="#C8102E" stroke="#FFFFFF" stroke-width="2.5" />
+                  <rect x="96" y="38" width="50" height="17" rx="8.5" fill="#FFFFFF" />
+                  <text class="mapa__pueblo" x="121" y="50" text-anchor="middle">Belchite</text>
+
+                  <!-- Origen: Lécera -->
+                  <circle cx="58" cy="240" r="5" fill="#2B2B2B" stroke="#FFFFFF" stroke-width="2" />
+                  <rect x="70" y="236" width="44" height="17" rx="8.5" fill="#FFFFFF" />
+                  <text class="mapa__pueblo" x="92" y="248" text-anchor="middle">Lécera</text>
+
+                  <!-- El taxi recorre la carretera de Lécera a Belchite -->
+                  <g>
+                    <circle r="10" fill="#F2B705" stroke="#FFFFFF" stroke-width="2.5" />
+                    <text font-size="10" text-anchor="middle" dominant-baseline="central">🚕</text>
+                    <animateMotion dur="9s" begin="0s" fill="freeze" calcMode="spline"
+                      keyPoints="0;0;1" keyTimes="0;0.3;1" keySplines="0 0 1 1; 0.45 0 0.25 1">
+                      <mpath href="#carretera" />
+                    </animateMotion>
+                  </g>
+                </svg>
+              </div>
+              <div class="hoja">
+                <div class="hoja__tirador"></div>
+                <p class="hoja__titulo">De Lécera a Belchite</p>
+                <span>Salida 9:00 · Llegada 9:20</span>
+                <div class="hoja__taxista">
+                  <span class="hoja__avatar">J</span>
+                  <span><strong>Jesús</strong><br>Tu taxista de siempre</span>
+                </div>
+                <div class="hoja__boton">Ver mi viaje</div>
+              </div>
+            </div>
+          </div>
+          <span class="chip-flotante chip-flotante--1">📅 Martes 12 · 9:00</span>
+          <span class="chip-flotante chip-flotante--2">♿ Taxi adaptado</span>
+          <span class="chip-flotante chip-flotante--3">🦮 Perro de asistencia, siempre</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Banda de pueblos -->
+    <section class="pueblos" aria-labelledby="titulo-pueblos">
+      <div class="contenedor">
+        <p id="titulo-pueblos" class="pueblos__titulo">Pensado para pueblos como</p>
+        <ul class="aparece">
+          <li>Utebo</li>
+          <li>Zuera</li>
+          <li>Villanueva de Gállego</li>
+          <li>La Puebla de Alfindén</li>
+          <li>Alfajarín</li>
+          <li>Cuarte de Huerva</li>
+          <li>Cadrete</li>
+          <li>María de Huerva</li>
+          <li>Fuentes de Ebro</li>
+          <li>Pastriz</li>
+          <li>San Mateo de Gállego</li>
+          <li>El Burgo de Ebro</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Frase que se ilumina al hacer scroll -->
+    <section class="manifiesto" aria-label="Nuestra idea">
+      <div class="contenedor">
+        <p class="manifiesto__texto" data-ilumina>
+          En el pueblo, tu taxista te conoce de toda la vida. TaxiCo no cambia eso: solo te pone <strong>más fácil</strong> pedir tu taxi, reservarlo o compartir coche con tus vecinos.
+        </p>
+      </div>
+    </section>
+
+    <!-- ========== SERVICIOS ========== -->
+    <section id="servicios" class="seccion seccion--clara" aria-labelledby="titulo-servicios">
+      <div class="contenedor">
+        <p class="antetitulo">Servicios</p>
+        <h2 id="titulo-servicios" data-palabras>Qué puedes hacer con TaxiCo</h2>
+        <p class="seccion__intro">
+          Dos formas de pedir tu taxi, y una de compartir coche con tus vecinos.
+        </p>
+
+        <div class="rejilla rejilla--2">
+          <article class="tarjeta tarjeta--taxi aparece">
+            <span class="icono" aria-hidden="true">🚕</span>
+            <h3>Taxi al momento</h3>
+            <p>
+              Mira qué taxistas pueden recogerte ahora en tu pueblo y pide uno en el acto. Un momentico y lo tienes en la puerta.
+            </p>
+          </article>
+
+          <article class="tarjeta tarjeta--taxi aparece">
+            <span class="icono" aria-hidden="true">📅</span>
+            <h3>Reserva programada</h3>
+            <p>
+              Para ir al hospital, a la estación o al aeropuerto. Eliges el día y la hora, y tu taxista te confirma la reserva.
+            </p>
+            <ul>
+              <li>Botones grandes y pasos sencillos.</li>
+              <li>Un familiar puede hacer la reserva por ti.</li>
+              <li>Te avisamos el día antes.</li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- TaxiCo Vecinos: servicio distinto del taxi -->
+        <article class="vecinos aparece" aria-labelledby="titulo-vecinos">
+          <span class="icono" aria-hidden="true">🤝</span>
+          <div>
+            <p class="vecinos__aviso">Servicio aparte · no es un taxi</p>
+            <h3 id="titulo-vecinos">TaxiCo Vecinos: coche compartido</h3>
+            <p>
+              ¿Un vecino baja a Zaragoza y lleva plazas libres? Te subes con él y compartís solo los gastos del viaje. Sin ánimo de lucro: nadie gana dinero, solo se reparte lo que cuesta ir.
+            </p>
+            <p>
+              Cada conductor indica si admite silla de ruedas plegable o mascotas.
+            </p>
+          </div>
+        </article>
+
+        <!-- TaxiCo Para Todos -->
+        <div class="para-todos">
+          <p class="antetitulo">TaxiCo Para Todos</p>
+          <h3 data-palabras>Un taxi para cada persona</h3>
+          <p class="seccion__intro">
+            Cuando pides un taxi, puedes elegir el que mejor te viene.
+          </p>
+          <div class="rejilla rejilla--3">
+            <article class="tarjeta aparece aparece--izquierda">
+              <span class="icono icono--rojo" aria-hidden="true">♿</span>
+              <h4>Taxi adaptado</h4>
+              <p>
+                Vehículos con rampa para silla de ruedas y ayuda para subir y bajar. Hay pocos en los pueblos, así que te recomendamos reservarlo con antelación.
+              </p>
+            </article>
+            <article class="tarjeta aparece">
+              <span class="icono icono--rojo" aria-hidden="true">🦮</span>
+              <h4>Perro de asistencia</h4>
+              <p>
+                Siempre bienvenido, en cualquier taxi. La ley aragonesa reconoce tu derecho a viajar con él.
+              </p>
+            </article>
+            <article class="tarjeta aparece aparece--derecha">
+              <span class="icono icono--rojo" aria-hidden="true">🐕</span>
+              <h4>Acepta mascotas</h4>
+              <p>
+                Cada taxista indica si lleva animales de compañía, de qué tamaño y si hace falta transportín.
+              </p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PROYECTOS ========== -->
+    <section id="proyectos" class="seccion" aria-labelledby="titulo-proyectos">
+      <div class="contenedor">
+        <p class="antetitulo">Proyectos</p>
+        <h2 id="titulo-proyectos" data-palabras>Empezamos paso a paso</h2>
+        <p class="seccion__intro">
+          Queremos empezar con pilotos pequeños, junto a taxistas, ayuntamientos y entidades. Estas son nuestras propuestas.
+        </p>
+
+        <div class="rejilla rejilla--3">
+          <article class="tarjeta aparece">
+            <span class="proyecto__numero" aria-hidden="true">01</span>
+            <span class="etiqueta">En preparación</span>
+            <h3>Piloto «Taxi al médico»</h3>
+            <p>
+              Acuerdo con entre 5 y 10 taxistas de varios pueblos de la comarca para atender las reservas a los hospitales de Zaragoza durante 3 meses, sin comisión.
+            </p>
+          </article>
+
+          <article class="tarjeta aparece">
+            <span class="proyecto__numero" aria-hidden="true">02</span>
+            <span class="etiqueta">En preparación</span>
+            <h3>Piloto en barrios rurales de Zaragoza</h3>
+            <p>
+              Propuesta al Servicio de Movilidad del Ayuntamiento de Zaragoza para gestionar los viajes en taxi que ya subvenciona en Montañana, Peñaflor, Garrapinillos, Casetas y otros barrios rurales.
+            </p>
+          </article>
+
+          <article class="tarjeta aparece">
+            <span class="proyecto__numero" aria-hidden="true">03</span>
+            <span class="etiqueta">En preparación</span>
+            <h3>Programa Ruta ZAC</h3>
+            <p>
+              Queremos presentarnos a la próxima convocatoria del programa de Zaragoza Activa para validar nuestro modelo de negocio.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== EQUIPO ========== -->
+    <section id="equipo" class="seccion seccion--clara" aria-labelledby="titulo-equipo">
+      <div class="contenedor">
+        <p class="antetitulo">Equipo</p>
+        <h2 id="titulo-equipo" data-palabras>Quiénes somos</h2>
+        <p class="seccion__intro">
+          Somos tres técnicos superiores en Desarrollo de Aplicaciones Multiplataforma (DAM).
+        </p>
+
+        <div class="rejilla rejilla--3">
+          <a class="tarjeta persona aparece" href="equipo/unai.html" data-cursor="Ver ficha →">
+            <img class="persona__inicial persona__foto" src="img/equipo/unai.jpg" alt="" width="640" height="640" style="object-position: 50% 25%" loading="lazy" decoding="async">
+            <h3>Unai Sayago</h3>
+            <p class="persona__rol">Desarrollador de Aplicaciones Multiplataforma</p>
+            <span class="boton boton--borde">Ver ficha <span class="flecha" aria-hidden="true">→</span></span>
+          </a>
+
+          <a class="tarjeta persona aparece" href="equipo/juan-antonio.html" data-cursor="Ver ficha →">
+            <img class="persona__inicial persona__foto" src="img/equipo/juan-antonio.jpg" alt="" width="640" height="640" style="object-position: 50% 30%" loading="lazy" decoding="async">
+            <h3>Juan Antonio Alfaro</h3>
+            <p class="persona__rol">Desarrollador de software backend</p>
+            <span class="boton boton--borde">Ver ficha <span class="flecha" aria-hidden="true">→</span></span>
+          </a>
+
+          <a class="tarjeta persona aparece" href="equipo/angel.html" data-cursor="Ver ficha →">
+            <img class="persona__inicial persona__foto" src="img/equipo/angel.jpg" alt="" width="460" height="460" style="object-position: 50% 30%" loading="lazy" decoding="async">
+            <h3>Ángel Luzón</h3>
+            <p class="persona__rol">Desarrollador full stack junior</p>
+            <span class="boton boton--borde">Ver ficha <span class="flecha" aria-hidden="true">→</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CONTACTO ========== -->
+    <section id="contacto" class="contacto" aria-labelledby="titulo-contacto">
+      <div class="contenedor">
+        <div class="contacto__panel aparece">
+          <p class="antetitulo">Contacto</p>
+          <h2 id="titulo-contacto" data-palabras>Hablemos</h2>
+          <p class="seccion__intro">
+            Escríbenos o llámanos y te contestamos.
+          </p>
+
+          <div class="rejilla rejilla--3">
+            <article class="tarjeta">
+              <h3>Vecinos y familiares</h3>
+              <p>
+                ¿Quieres saber cuándo llega TaxiCo a tu pueblo o tienes alguna duda? Cuéntanos.
+              </p>
+            </article>
+            <article class="tarjeta">
+              <h3>Taxistas</h3>
+              <p>
+                Más carreras en tu zona, sin cambiar tu forma de trabajar. Tú decides qué viajes aceptas.
+              </p>
+            </article>
+            <article class="tarjeta">
+              <h3>Ayuntamientos y entidades</h3>
+              <p>
+                Si queréis colaborar en un piloto o estudiar ayudas a los viajes de vuestros vecinos, hablemos.
+              </p>
+            </article>
+          </div>
+
+          <ul class="datos-contacto">
+            <li><span aria-hidden="true">✉️</span> Correo: <span class="pendiente">[correo pendiente]</span></li>
+            <li><span aria-hidden="true">📞</span> Teléfono: <span class="pendiente">[teléfono pendiente]</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p><strong>TaxiCo</strong> · Comarca Central de Zaragoza · 2026</p>
+      <nav aria-label="Menú del pie">
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#proyectos">Proyectos</a></li>
+          <li><a href="#equipo">Equipo</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

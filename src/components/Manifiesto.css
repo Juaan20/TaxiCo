@@ -1,0 +1,28 @@
+.manifiesto {
+  padding: 4rem 0 5rem;
+}
+
+@media (min-width: 48rem) {
+  .manifiesto { padding: 7rem 0 8rem; }
+}
+
+.manifiesto__texto {
+  max-width: 62rem;
+  margin: 0 auto;
+  font-size: clamp(2rem, 5vw, 3.75rem);
+  font-weight: 750;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  text-align: center;
+}
+
+.manifiesto__texto strong {
+  font-weight: inherit;
+  background: linear-gradient(transparent 62%, var(--amarillo) 62%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.iluminable .palabra {
+  transition: opacity 0.15s linear;
+}

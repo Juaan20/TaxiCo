@@ -1,0 +1,107 @@
+.servicios__rejilla {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 3.5rem;
+}
+
+@media (min-width: 48rem) {
+  .servicios__rejilla { grid-template-columns: repeat(2, 1fr); }
+}
+
+.servicio {
+  padding: 2.5rem;
+  background: var(--amarillo-claro);
+  border-color: transparent;
+  box-shadow: none;
+  transition:
+    opacity 0.8s var(--suave) var(--retardo, 0ms),
+    translate 0.9s var(--suave) var(--retardo, 0ms),
+    transform 0.45s var(--muelle);
+}
+
+.servicio:hover { transform: translateY(-6px) rotate(-0.6deg); }
+
+.servicio__icono { background: var(--blanco); }
+
+.servicio__titulo {
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+
+.servicio__texto {
+  margin-top: 0.85rem;
+  font-size: 1.25rem;
+}
+
+.servicio__lista {
+  display: grid;
+  gap: 0.5rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.servicio__lista li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 600;
+}
+
+.servicio__lista li::before {
+  content: "";
+  width: 0.55rem;
+  height: 0.55rem;
+  flex: none;
+  border-radius: 50%;
+  background: var(--carbon);
+}
+
+/* TaxiCo Vecinos */
+.vecinos {
+  display: grid;
+  gap: 1.75rem;
+  margin-top: 1.25rem;
+  padding: 2.5rem;
+  background: var(--carbon);
+  color: var(--fondo);
+  border-radius: var(--radio);
+}
+
+@media (min-width: 48rem) {
+  .vecinos {
+    grid-template-columns: auto 1fr;
+    padding: 3.5rem;
+  }
+}
+
+.vecinos__icono {
+  margin: 0;
+  color: var(--amarillo);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.vecinos__aviso {
+  display: inline-block;
+  margin-bottom: 1rem;
+  padding: 0.3rem 1rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--carbon);
+  background: var(--amarillo);
+  border-radius: var(--pastilla);
+}
+
+.vecinos__titulo {
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  color: var(--blanco);
+}
+
+.vecinos__texto {
+  max-width: 46rem;
+  margin-top: 0.85rem;
+  font-size: 1.25rem;
+}

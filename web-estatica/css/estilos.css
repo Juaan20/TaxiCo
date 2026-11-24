@@ -1,0 +1,1128 @@
+/* ==========================================================
+   TaxiCo · Hoja de estilos única
+   Orden: variables, base, accesibilidad, animaciones, diseño,
+          componentes, ficha, pie
+   ========================================================== */
+
+/* ---------- 1. Variables ---------- */
+:root {
+  /* Colores de marca (propuesta del brief) */
+  --amarillo: #F2B705;        /* solo como fondo, nunca como texto sobre claro */
+  --amarillo-claro: #FFF1C2;
+  --rojo: #C8102E;            /* acentos y enlaces */
+  --rojo-oscuro: #9E0C24;
+  --rojo-claro: #FBE4E8;
+  --carbon: #2B2B2B;          /* texto y fondos oscuros */
+  --carbon-2: #3A3A3A;
+  --fondo: #FAF7F0;           /* fondo general */
+  --blanco: #FFFFFF;
+  --gris-suave: #ECE7DB;
+  --texto-suave: #4A4A4A;
+
+  /* Tipografía */
+  --fuente: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --texto-base: 1.25rem;      /* 20 px */
+  --texto-pequeno: 1.125rem;
+  --titulo-1: clamp(2.5rem, 7vw, 4.5rem);
+  --titulo-2: clamp(2rem, 5vw, 3.25rem);
+  --titulo-3: 1.5rem;
+
+  /* Espacios y formas */
+  --espacio: 1rem;
+  --ancho-max: 76rem;
+  --radio: 1.5rem;            /* tarjetas grandes y redondeadas */
+  --radio-pequeno: 0.875rem;
+  --pastilla: 999px;
+  --sombra: 0 1px 2px rgba(43, 43, 43, 0.06), 0 8px 24px rgba(43, 43, 43, 0.06);
+  --sombra-alta: 0 2px 4px rgba(43, 43, 43, 0.06), 0 24px 48px rgba(43, 43, 43, 0.14);
+  --toque-min: 3rem;          /* 48 px, zona de toque mínima */
+
+  /* Movimiento */
+  --suave: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- 2. Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fuente);
+  font-size: var(--texto-base);
+  line-height: 1.6;
+  color: var(--carbon);
+  background: var(--fondo);
+  overflow-x: clip;
+}
+
+h1, h2, h3, h4 {
+  line-height: 1.1;
+  margin: 0 0 var(--espacio);
+  letter-spacing: -0.02em;
+}
+
+h1 { font-size: var(--titulo-1); font-weight: 800; letter-spacing: -0.035em; }
+h2 { font-size: var(--titulo-2); font-weight: 800; letter-spacing: -0.03em; }
+h3, h4 { font-size: var(--titulo-3); font-weight: 700; }
+
+p { margin: 0 0 var(--espacio); }
+
+ul { padding-left: 1.25em; }
+
+img { max-width: 100%; height: auto; }
+
+a {
+  color: var(--rojo);
+  text-underline-offset: 0.2em;
+}
+
+a:hover { color: var(--rojo-oscuro); }
+
+/* ---------- 3. Accesibilidad ---------- */
+:focus-visible {
+  outline: 4px solid var(--carbon);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 7px var(--amarillo);
+}
+
+.saltar {
+  position: absolute;
+  left: var(--espacio);
+  top: -10rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background: var(--carbon);
+  color: var(--blanco);
+  font-weight: 700;
+  border-radius: var(--radio-pequeno);
+}
+
+.saltar:focus { top: var(--espacio); color: var(--blanco); }
+
+.pendiente {
+  background: var(--gris-suave);
+  padding: 0 0.3em;
+  border-radius: 0.25em;
+  font-style: italic;
+}
+
+/* ---------- 4. Animaciones ----------
+   Todas viven dentro de "no-preference": si la persona ha pedido
+   menos movimiento en su sistema, la web se ve igual pero quieta.
+   Las animaciones que se repiten paran solas tras unas vueltas. */
+
+@keyframes entrar {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes flotar {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+
+@keyframes mancha {
+  0%, 100% { border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%; }
+  50%      { border-radius: 58% 42% 38% 62% / 55% 38% 62% 45%; }
+}
+
+@keyframes ruta {
+  to { stroke-dashoffset: 0; }
+}
+
+/* Meneo de los iconos al pasar el ratón */
+@keyframes menear {
+  0%   { transform: rotate(0) scale(1); }
+  33%  { transform: rotate(-5deg) scale(1.08); }
+  66%  { transform: rotate(4deg) scale(1.04); }
+  100% { transform: rotate(0) scale(1.04); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Entrada escalonada de la portada al cargar */
+  .entra { animation: entrar 0.9s var(--suave) both; }
+  .entra--2 { animation-delay: 0.1s; }
+  .entra--3 { animation-delay: 0.2s; }
+  .entra--4 { animation-delay: 0.3s; }
+  .entra--5 { animation-delay: 0.45s; }
+
+  /* Detalles del móvil de la portada */
+  .portada__visual::before { animation: mancha 12s ease-in-out 3; }
+  .chip-flotante { animation: flotar 5s ease-in-out 4; }
+  .chip-flotante--2 { animation-delay: 1.2s; }
+  .chip-flotante--3 { animation-delay: 2.4s; }
+  .mapa__ruta { stroke-dashoffset: 400; animation: ruta 2.6s var(--suave) 0.8s forwards; }
+
+  .tarjeta:hover .icono {
+    animation: menear 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  }
+}
+
+/* Lo que sigue solo se aplica cuando el script de animaciones está
+   activo (clase "animado" en <html>). Sin JavaScript, todo se ve. */
+
+/* Scroll suave (Lenis) */
+html.lenis,
+html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* Títulos palabra a palabra */
+.animado .partido .palabra {
+  display: inline-block;
+  opacity: 0.15;
+  translate: 0 0.3em;
+  transition: opacity 0.5s var(--suave), translate 0.7s var(--suave);
+}
+
+.animado .partido.visible .palabra {
+  opacity: 1;
+  translate: none;
+}
+
+/* Bloques que aparecen al hacer scroll. Se usa "translate" (y no
+   "transform") para no pisar el efecto de elevar las tarjetas. */
+.animado .aparece {
+  opacity: 0;
+  translate: 0 48px;
+  transition:
+    opacity 0.8s var(--suave) var(--retardo, 0s),
+    translate 0.9s var(--suave) var(--retardo, 0s),
+    transform 0.4s var(--suave),
+    box-shadow 0.4s var(--suave);
+}
+
+/* Entradas laterales solo en pantallas anchas: en el móvil
+   ensancharían la página. Lo que sobresalga se recorta. */
+@media (min-width: 48rem) {
+  .animado .aparece--izquierda { translate: -60px 0; }
+  .animado .aparece--derecha { translate: 60px 0; }
+
+  .para-todos {
+    overflow-x: clip;
+    overflow-clip-margin: 2rem;
+  }
+}
+
+.animado .aparece.visible {
+  opacity: 1;
+  translate: none;
+}
+
+/* Texto que se ilumina con el scroll (la opacidad la pone el script) */
+.animado .iluminable .palabra {
+  transition: opacity 0.15s linear;
+}
+
+/* Burbuja que sigue al ratón */
+.burbuja {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  padding: 0.55rem 1.1rem;
+  background: var(--carbon);
+  color: var(--amarillo);
+  font-size: 1rem;
+  font-weight: 700;
+  white-space: nowrap;
+  border-radius: var(--pastilla);
+  box-shadow: var(--sombra-alta);
+  pointer-events: none;
+  opacity: 0;
+  scale: 0.55;
+  transform-origin: 0 0;
+  transition: opacity 0.25s var(--suave), scale 0.25s var(--suave);
+}
+
+.burbuja.activa {
+  opacity: 1;
+  scale: 1;
+}
+
+/* ---------- 5. Diseño ---------- */
+.contenedor {
+  width: 100%;
+  max-width: var(--ancho-max);
+  margin: 0 auto;
+  padding: 0 var(--espacio);
+}
+
+@media (min-width: 48rem) {
+  .contenedor { padding: 0 2rem; }
+}
+
+/* Encabezado: claro y translúcido */
+.cabecera {
+  background: rgba(250, 247, 240, 0.88);
+  border-bottom: 1px solid var(--gris-suave);
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .cabecera {
+    background: rgba(250, 247, 240, 0.72);
+    backdrop-filter: saturate(1.4) blur(14px);
+  }
+}
+
+/* En pantallas anchas el menú se queda fijo arriba; en el móvil no,
+   porque ocuparía demasiada pantalla */
+@media (min-width: 48rem) {
+  html { scroll-padding-top: 6rem; }
+
+  .cabecera {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+}
+
+.cabecera .contenedor {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--carbon);
+  text-decoration: none;
+}
+
+.marca:hover { color: var(--carbon); }
+
+.marca__simbolo {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  background: var(--amarillo);
+  color: var(--carbon);
+  font-size: 1.5rem;
+  font-weight: 800;
+  border-radius: var(--radio-pequeno);
+  transition: transform 0.4s var(--suave);
+}
+
+.marca:hover .marca__simbolo { transform: rotate(-8deg) scale(1.05); }
+
+.marca__textos {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.marca__nombre {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.marca__lema {
+  font-size: 0.95rem;
+  color: var(--texto-suave);
+}
+
+.menu ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--toque-min);
+  padding: 0 0.75rem;
+  color: var(--carbon);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Subrayado que crece al pasar el ratón */
+.menu a:not(.boton)::after {
+  content: "";
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.6rem;
+  height: 3px;
+  background: var(--amarillo);
+  border-radius: 3px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s var(--suave);
+}
+
+.menu a:not(.boton):hover::after { transform: scaleX(1); }
+
+.menu .boton {
+  min-height: var(--toque-min);
+  padding: 0 1.25rem;
+  margin-left: 0.25rem;
+}
+
+/* Secciones */
+.seccion {
+  padding: 4.5rem 0;
+}
+
+.seccion--clara { background: var(--blanco); }
+
+.antetitulo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--carbon);
+}
+
+.antetitulo::before {
+  content: "";
+  width: 1.75rem;
+  height: 0.375rem;
+  background: var(--amarillo);
+  border-radius: var(--pastilla);
+}
+
+.seccion__intro {
+  max-width: 44rem;
+  font-size: 1.375rem;
+  color: var(--texto-suave);
+}
+
+/* Rejilla de tarjetas: una columna en móvil */
+.rejilla {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: 1fr;
+  margin-top: 2.5rem;
+}
+
+@media (min-width: 48rem) {
+  .rejilla--3 { grid-template-columns: repeat(3, 1fr); }
+  .rejilla--2 { grid-template-columns: repeat(2, 1fr); }
+  .seccion { padding: 7rem 0; }
+}
+
+/* ---------- 6. Componentes ---------- */
+
+/* Botones en forma de pastilla, con flecha que se desliza */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3.5rem;
+  padding: 0.75rem 1.75rem;
+  font-size: var(--texto-base);
+  font-weight: 700;
+  text-decoration: none;
+  border: 2px solid var(--carbon);
+  border-radius: var(--pastilla);
+  background: var(--carbon);
+  color: var(--blanco);
+  transition: transform 0.3s var(--suave), box-shadow 0.3s var(--suave), background-color 0.2s;
+}
+
+.boton:hover {
+  color: var(--blanco);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(43, 43, 43, 0.22);
+}
+
+.boton:active { transform: translateY(0); }
+
+.boton--amarillo {
+  background: var(--amarillo);
+  border-color: var(--amarillo);
+  color: var(--carbon);
+}
+
+.boton--amarillo:hover { color: var(--carbon); }
+
+.boton--borde {
+  background: transparent;
+  color: var(--carbon);
+}
+
+.boton--borde:hover {
+  background: var(--carbon);
+  color: var(--blanco);
+}
+
+.flecha {
+  display: inline-block;
+  transition: transform 0.3s var(--suave);
+}
+
+.boton:hover .flecha { transform: translateX(4px); }
+
+/* Portada (inicio) */
+.portada {
+  position: relative;
+  padding: 3rem 0 4rem;
+}
+
+.portada .contenedor {
+  display: grid;
+  gap: 3rem;
+  align-items: center;
+}
+
+@media (min-width: 60rem) {
+  .portada { padding: 5rem 0 6rem; }
+  .portada .contenedor { grid-template-columns: 1.1fr 0.9fr; }
+}
+
+.portada__guino {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  padding: 0.4rem 1rem 0.4rem 0.5rem;
+  background: var(--blanco);
+  color: var(--carbon);
+  font-weight: 700;
+  border: 1px solid var(--gris-suave);
+  border-radius: var(--pastilla);
+  box-shadow: var(--sombra);
+}
+
+.portada__guino span {
+  flex-shrink: 0;
+  white-space: nowrap;
+  padding: 0.1rem 0.6rem;
+  background: var(--amarillo);
+  border-radius: var(--pastilla);
+  font-size: 0.95rem;
+}
+
+.portada h1 { isolation: isolate; }
+
+.portada h1 .resalte {
+  position: relative;
+  white-space: nowrap;
+}
+
+/* Trazo amarillo bajo la palabra destacada */
+.portada h1 .resalte::after {
+  content: "";
+  position: absolute;
+  left: -0.1em;
+  right: -0.1em;
+  bottom: 0.05em;
+  height: 0.28em;
+  background: var(--amarillo);
+  border-radius: var(--pastilla);
+  z-index: -1;
+}
+
+.portada__texto {
+  max-width: 36rem;
+  font-size: 1.375rem;
+  color: var(--texto-suave);
+}
+
+.accesos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+/* Visual de la portada: móvil dibujado con CSS */
+.portada__visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 40rem;
+}
+
+.portada__visual::before {
+  content: "";
+  position: absolute;
+  width: min(30rem, 92%);
+  aspect-ratio: 1;
+  background: var(--amarillo);
+  border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%;
+}
+
+.movil {
+  position: relative;
+  width: 17rem;
+  aspect-ratio: 9 / 18;
+  padding: 0.6rem;
+  background: var(--carbon);
+  border-radius: 2.5rem;
+  box-shadow: var(--sombra-alta);
+  transform: rotate(-4deg);
+}
+
+.movil__pantalla {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  background: #EFEADF;
+  border-radius: 2rem;
+}
+
+/* Mapa rural: campos, carretera y dos pueblos (dibujado en SVG) */
+.mapa {
+  position: absolute;
+  inset: 0;
+  background: #E8DDB5;
+}
+
+.mapa svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.mapa__ruta {
+  fill: none;
+  stroke: var(--carbon);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 400;
+}
+
+.mapa__pueblo {
+  font-family: var(--fuente);
+  font-size: 10px;
+  font-weight: 800;
+  fill: var(--carbon);
+}
+
+.hoja {
+  position: absolute;
+  left: 0.5rem;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  padding: 1rem;
+  background: var(--blanco);
+  border-radius: 1.5rem;
+  box-shadow: 0 -4px 20px rgba(43, 43, 43, 0.1);
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+
+.hoja__tirador {
+  width: 2.5rem;
+  height: 0.3rem;
+  margin: 0 auto 0.75rem;
+  background: var(--gris-suave);
+  border-radius: var(--pastilla);
+}
+
+.hoja__titulo {
+  margin: 0 0 0.25rem;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.hoja__taxista {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.75rem 0;
+}
+
+.hoja__avatar {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  background: var(--amarillo);
+  font-weight: 800;
+  border-radius: 50%;
+}
+
+.hoja__boton {
+  padding: 0.6rem;
+  background: var(--carbon);
+  color: var(--blanco);
+  text-align: center;
+  font-weight: 700;
+  border-radius: var(--pastilla);
+}
+
+.chip-flotante {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  background: var(--blanco);
+  font-size: 1rem;
+  font-weight: 700;
+  border-radius: var(--pastilla);
+  box-shadow: var(--sombra-alta);
+  white-space: nowrap;
+}
+
+.chip-flotante--1 { top: 14%; left: 0; }
+.chip-flotante--2 { top: 40%; right: 0; }
+.chip-flotante--3 { bottom: 0; left: 4%; }
+
+@media (max-width: 30rem) {
+  .portada__visual { min-height: 35rem; }
+  .movil { width: 14.5rem; }
+  .chip-flotante { font-size: 0.9rem; padding: 0.5rem 0.8rem; }
+}
+
+/* Banda de pueblos */
+.pueblos {
+  padding: 2.5rem 0 3rem;
+}
+
+.pueblos__titulo {
+  margin-bottom: 1.25rem;
+  font-size: var(--texto-pequeno);
+  font-weight: 600;
+  color: var(--texto-suave);
+}
+
+.pueblos ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pueblos li {
+  padding: 0.5rem 1.1rem;
+  background: var(--blanco);
+  border: 1px solid var(--gris-suave);
+  border-radius: var(--pastilla);
+  font-weight: 600;
+  transition: background-color 0.2s, transform 0.3s var(--suave);
+}
+
+.pueblos li:hover {
+  background: var(--amarillo-claro);
+  transform: translateY(-2px);
+}
+
+/* Tarjetas genéricas */
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  padding: 2rem;
+  background: var(--fondo);
+  border: 1px solid var(--gris-suave);
+  border-radius: var(--radio);
+  transition: transform 0.4s var(--suave), box-shadow 0.4s var(--suave);
+}
+
+.tarjeta:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--sombra-alta);
+}
+
+.seccion:not(.seccion--clara) .tarjeta { background: var(--blanco); }
+
+.tarjeta ul { margin: 0 0 var(--espacio); }
+
+.tarjeta p:last-child,
+.tarjeta ul:last-child { margin-bottom: 0; }
+
+.icono {
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  margin-bottom: 1.25rem;
+  font-size: 2rem;
+  line-height: 1;
+  background: var(--amarillo-claro);
+  border-radius: 1.25rem;
+}
+
+.icono--rojo { background: var(--rojo-claro); }
+
+/* Servicio de taxi destacado */
+.tarjeta--taxi {
+  background: var(--amarillo-claro);
+  border-color: transparent;
+}
+
+.seccion--clara .tarjeta--taxi { background: var(--amarillo-claro); }
+
+.tarjeta--taxi .icono { background: var(--blanco); }
+
+/* TaxiCo Vecinos: servicio distinto, visualmente separado */
+.vecinos {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+  padding: 2.25rem;
+  background: var(--carbon);
+  color: var(--fondo);
+  border-radius: var(--radio);
+}
+
+@media (min-width: 48rem) {
+  .vecinos {
+    grid-template-columns: auto 1fr;
+    align-items: start;
+    padding: 3rem;
+  }
+}
+
+.vecinos .icono {
+  margin-bottom: 0;
+  background: var(--carbon-2);
+}
+
+.vecinos__aviso {
+  display: inline-block;
+  margin-bottom: 1rem;
+  padding: 0.25rem 0.9rem;
+  background: var(--amarillo);
+  color: var(--carbon);
+  font-size: 1rem;
+  font-weight: 700;
+  border-radius: var(--pastilla);
+}
+
+.vecinos h3 { color: var(--blanco); }
+
+/* TaxiCo Para Todos */
+.para-todos {
+  margin-top: 5rem;
+}
+
+.para-todos h3 {
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  font-weight: 800;
+}
+
+.nota {
+  margin-top: 1.5rem;
+  font-size: var(--texto-pequeno);
+  color: var(--texto-suave);
+}
+
+/* Proyectos */
+.proyecto__numero {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 3.5rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--gris-suave);
+  transition: color 0.3s;
+}
+
+.tarjeta:hover .proyecto__numero { color: var(--amarillo); }
+
+.etiqueta {
+  align-self: flex-start;
+  margin-bottom: 1rem;
+  padding: 0.2rem 0.8rem;
+  background: var(--amarillo-claro);
+  color: var(--carbon);
+  font-size: 1rem;
+  font-weight: 700;
+  border-radius: var(--pastilla);
+}
+
+/* Equipo */
+.persona {
+  align-items: center;
+  text-align: center;
+}
+
+.persona__inicial {
+  display: grid;
+  place-items: center;
+  width: 7.5rem;
+  height: 7.5rem;
+  margin-bottom: 1.25rem;
+  background: var(--amarillo);
+  color: var(--carbon);
+  font-size: 3rem;
+  font-weight: 800;
+  border-radius: 50%;
+  box-shadow: 0 0 0 6px var(--blanco), 0 0 0 8px var(--gris-suave);
+  transition: transform 0.4s var(--suave), box-shadow 0.4s var(--suave);
+}
+
+.persona:hover .persona__inicial {
+  transform: scale(1.05);
+  box-shadow: 0 0 0 6px var(--blanco), 0 0 0 9px var(--amarillo);
+}
+
+/* Foto del miembro del equipo: rellena el círculo sin deformarse.
+   El encuadre (object-position) va en cada <img>. */
+.persona__foto {
+  display: block;
+  object-fit: cover;
+  background: var(--gris-suave);
+}
+
+.persona__rol {
+  color: var(--texto-suave);
+}
+
+.persona .boton { margin-top: auto; }
+
+/* La tarjeta entera es un enlace a la ficha */
+a.persona {
+  color: inherit;
+  text-decoration: none;
+}
+
+a.persona:hover .boton {
+  background: var(--carbon);
+  color: var(--blanco);
+}
+
+a.persona:hover .flecha { transform: translateX(4px); }
+
+/* Frase que se ilumina con el scroll */
+.manifiesto {
+  padding: 4rem 0 5rem;
+}
+
+.manifiesto__texto {
+  max-width: 60rem;
+  margin: 0;
+  font-size: clamp(1.75rem, 4.5vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+
+.manifiesto__texto strong {
+  background: linear-gradient(transparent 62%, var(--amarillo) 62%);
+}
+
+@media (min-width: 48rem) {
+  .manifiesto { padding: 6rem 0 8rem; }
+}
+
+/* Contacto: panel oscuro grande */
+.contacto {
+  padding: 2rem 0 5rem;
+}
+
+.contacto__panel {
+  position: relative;
+  overflow: hidden;
+  padding: 3rem 1.5rem;
+  background: var(--carbon);
+  color: var(--fondo);
+  border-radius: 2rem;
+  isolation: isolate;
+}
+
+@media (min-width: 48rem) {
+  .contacto__panel { padding: 5rem 4rem; }
+}
+
+/* Mancha amarilla decorativa */
+.contacto__panel::before {
+  content: "";
+  position: absolute;
+  top: -8rem;
+  right: -8rem;
+  width: 22rem;
+  aspect-ratio: 1;
+  background: var(--amarillo);
+  border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%;
+  opacity: 0.9;
+  z-index: -1;
+}
+
+.contacto__panel h2 { color: var(--blanco); }
+.contacto__panel .antetitulo { color: var(--fondo); }
+.contacto__panel .seccion__intro { color: var(--fondo); }
+
+.contacto__panel .tarjeta {
+  background: var(--carbon-2);
+  border-color: #4E4E4E;
+  color: var(--fondo);
+}
+
+.contacto__panel .tarjeta:hover { box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35); }
+
+.contacto__panel h3 { color: var(--blanco); }
+
+.datos-contacto {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.datos-contacto li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 3.5rem;
+  padding: 0.5rem 1.5rem;
+  background: var(--amarillo);
+  color: var(--carbon);
+  font-weight: 700;
+  border-radius: var(--pastilla);
+}
+
+/* ---------- 7. Ficha individual ---------- */
+.ficha {
+  padding: 3rem 0 6rem;
+}
+
+.ficha__cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2rem;
+  margin-bottom: 3rem;
+  padding: 2.5rem;
+  background: var(--amarillo-claro);
+  border-radius: 2rem;
+}
+
+.ficha__cabecera h1 { margin-bottom: 0.25rem; }
+
+.ficha__cabecera .persona__inicial {
+  width: 9rem;
+  height: 9rem;
+  margin-bottom: 0;
+  font-size: 4rem;
+  box-shadow: 0 0 0 6px var(--blanco);
+}
+
+.ficha__bloques {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 48rem) {
+  .ficha__bloques { grid-template-columns: repeat(2, 1fr); }
+}
+
+.ficha__bloque h2 {
+  font-size: var(--titulo-3);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.ficha__bloque ul { margin: 0; }
+
+@media (min-width: 48rem) {
+  .ficha__bloque--ancho { grid-column: 1 / -1; }
+}
+
+.ficha__bloque--ancho p { max-width: 50rem; }
+
+/* Etiquetas de habilidades */
+.ficha__bloque ul.etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 var(--espacio);
+  padding: 0;
+  list-style: none;
+}
+
+.etiquetas li {
+  padding: 0.35rem 0.9rem;
+  background: var(--amarillo-claro);
+  font-size: var(--texto-pequeno);
+  font-weight: 600;
+  border-radius: var(--pastilla);
+}
+
+/* Enlaces a perfiles profesionales */
+.enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.volver {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: var(--toque-min);
+  margin-bottom: 1.5rem;
+  font-weight: 700;
+  color: var(--carbon);
+  text-decoration: none;
+}
+
+.volver:hover { color: var(--rojo); }
+
+.volver .flecha { transition: transform 0.3s var(--suave); }
+.volver:hover .flecha { transform: translateX(-4px); }
+
+.ficha__pie { margin-top: 3rem; }
+
+/* ---------- 8. Pie de página ---------- */
+.pie {
+  padding: 2.5rem 0;
+  background: var(--fondo);
+  border-top: 1px solid var(--gris-suave);
+  font-size: var(--texto-pequeno);
+}
+
+.pie .contenedor {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem 2rem;
+}
+
+.pie p { margin: 0; }
+
+.pie ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pie a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--toque-min);
+  color: var(--carbon);
+  font-weight: 600;
+}
+
+.pie a:hover { color: var(--rojo); }

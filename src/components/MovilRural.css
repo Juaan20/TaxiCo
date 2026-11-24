@@ -1,0 +1,164 @@
+.escena {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(36rem, 100%);
+  min-height: 38rem;
+  margin: 0 auto;
+}
+
+/* Mancha amarilla detrás del móvil */
+.escena::before {
+  content: "";
+  position: absolute;
+  width: min(30rem, 92%);
+  aspect-ratio: 1;
+  background: var(--amarillo);
+  border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%;
+  animation: mancha 12s ease-in-out 3;
+}
+
+@keyframes mancha {
+  50% { border-radius: 58% 42% 38% 62% / 55% 38% 62% 45%; }
+}
+
+.movil {
+  position: relative;
+  width: 17rem;
+  aspect-ratio: 9 / 18;
+  padding: 0.6rem;
+  background: var(--carbon);
+  border-radius: 2.75rem;
+  box-shadow: var(--sombra-alta), 0 40px 80px rgba(43, 43, 43, 0.2);
+  transform: rotate(-4deg);
+}
+
+.movil__pantalla {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  background: #E8DDB5;
+  border-radius: 2.2rem;
+}
+
+.mapa {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.mapa__ruta {
+  fill: none;
+  stroke: var(--carbon);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 400;
+  stroke-dashoffset: 400;
+  animation: ruta 2.6s var(--suave) 2.6s forwards;
+}
+
+@keyframes ruta {
+  to { stroke-dashoffset: 0; }
+}
+
+.mapa__pueblo {
+  font-family: var(--fuente);
+  font-size: 10px;
+  font-weight: 800;
+  fill: var(--carbon);
+}
+
+/* Tarjeta de la app dentro del móvil */
+.hoja {
+  position: absolute;
+  left: 0.5rem;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  padding: 1rem;
+  background: var(--blanco);
+  border-radius: 1.6rem;
+  box-shadow: 0 -4px 20px rgba(43, 43, 43, 0.1);
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+
+.hoja__tirador {
+  width: 2.5rem;
+  height: 0.3rem;
+  margin: 0 auto 0.75rem;
+  background: #E4DFD2;
+  border-radius: var(--pastilla);
+}
+
+.hoja__titulo {
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.hoja__detalle { color: var(--texto-suave); }
+
+.hoja__taxista {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.75rem 0;
+}
+
+.hoja__avatar {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  background: var(--amarillo);
+  font-weight: 800;
+  border-radius: 50%;
+}
+
+.hoja__boton {
+  padding: 0.6rem;
+  background: var(--carbon);
+  color: var(--blanco);
+  text-align: center;
+  font-weight: 700;
+  border-radius: var(--pastilla);
+}
+
+/* Etiquetas flotantes */
+.chip {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.1rem;
+  background: var(--blanco);
+  font-size: 1rem;
+  font-weight: 700;
+  white-space: nowrap;
+  border-radius: var(--pastilla);
+  box-shadow: var(--sombra-alta);
+  animation: flotar 5s ease-in-out 4;
+}
+
+.chip svg { flex: none; }
+.chip--1 { top: 12%; left: 0; }
+.chip--1 svg { color: var(--carbon); }
+.chip--2 { top: 42%; right: 0; animation-delay: 1.2s; }
+.chip--2 svg { color: var(--rojo); }
+.chip--3 { bottom: 2%; left: 4%; animation-delay: 2.4s; }
+.chip--3 svg { color: var(--verde-olivo); }
+
+@keyframes flotar {
+  50% { transform: translateY(-10px); }
+}
+
+@media (max-width: 30rem) {
+  .escena { min-height: 34rem; }
+  .movil { width: 14.5rem; }
+  .chip { font-size: 0.9375rem; padding: 0.55rem 0.9rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mapa__ruta { stroke-dashoffset: 0; animation: none; }
+}

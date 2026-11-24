@@ -1,0 +1,126 @@
+.ficha {
+  padding-top: 7.5rem;
+  padding-bottom: 6rem;
+}
+
+@media (min-width: 48rem) {
+  .ficha { padding-top: 9rem; }
+}
+
+.ficha__volver {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: var(--toque);
+  margin-bottom: 1.5rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.ficha__volver svg { transition: transform 0.3s var(--suave); }
+.ficha__volver:hover svg { transform: translateX(-4px); }
+
+.ficha__cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2rem;
+  padding: 2.5rem;
+  background: var(--amarillo-claro);
+  border-radius: 2.5rem;
+  animation: ficha-entra 0.8s var(--suave) both;
+}
+
+@keyframes ficha-entra {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+  }
+}
+
+.ficha__foto {
+  width: 10rem;
+  height: 10rem;
+  object-fit: cover;
+  border-radius: 50%;
+  box-shadow: 0 0 0 6px var(--blanco);
+}
+
+.ficha__nombre {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.ficha__perfil {
+  margin-top: 0.6rem;
+  font-size: 1.3125rem;
+  color: var(--texto-suave);
+}
+
+.ficha__bloques {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}
+
+@media (min-width: 48rem) {
+  .ficha__bloques { grid-template-columns: repeat(2, 1fr); }
+  .ficha__bloque--ancho { grid-column: 1 / -1; }
+}
+
+.ficha__bloque { padding: 2.25rem; }
+
+.ficha__subtitulo {
+  margin-bottom: 0.85rem;
+  font-size: 1.625rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.ficha__parrafo {
+  max-width: 52rem;
+}
+
+.ficha__parrafo + .ficha__parrafo,
+.ficha__etiquetas + .ficha__parrafo {
+  margin-top: 0.85rem;
+}
+
+.ficha__destacado {
+  max-width: 52rem;
+  margin-top: 1rem;
+  font-size: 1.3125rem;
+  font-weight: 700;
+}
+
+.ficha__lista {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.ficha__etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ficha__etiquetas li {
+  padding: 0.35rem 1rem;
+  font-size: var(--texto-pequeno);
+  font-weight: 600;
+  background: var(--amarillo-claro);
+  border-radius: var(--pastilla);
+}
+
+.ficha__enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Juan Antonio Alfaro Peña · Equipo de TaxiCo</title>
+  <meta name="description" content="Juan Antonio Alfaro Peña, desarrollador de software backend, forma parte del equipo de TaxiCo, el taxi de tu comarca en el móvil.">
+  <meta name="theme-color" content="#F2B705">
+  <script>
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("animado");
+      setTimeout(function () {
+        if (!window.taxicoAnimado) document.documentElement.classList.remove("animado");
+      }, 2500);
+    }
+  </script>
+  <link rel="stylesheet" href="../css/estilos.css">
+  <script src="../js/vendor/lenis.min.js" defer></script>
+  <script src="../js/animaciones.js" defer></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="contenedor">
+      <a class="marca" href="../index.html#inicio" aria-label="TaxiCo, ir al inicio">
+        <span class="marca__simbolo" aria-hidden="true">T</span>
+        <span class="marca__textos">
+          <span class="marca__nombre">TaxiCo</span>
+          <span class="marca__lema">Oficio de siempre, herramientas de ahora</span>
+        </span>
+      </a>
+      <nav class="menu" aria-label="Menú principal">
+        <ul>
+          <li><a href="../index.html#servicios">Servicios</a></li>
+          <li><a href="../index.html#proyectos">Proyectos</a></li>
+          <li><a href="../index.html#equipo">Equipo</a></li>
+          <li><a class="boton boton--amarillo" href="../index.html#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="ficha">
+    <div class="contenedor">
+      <a class="volver" href="../index.html#equipo"><span class="flecha" aria-hidden="true">←</span> Volver al equipo</a>
+
+      <div class="ficha__cabecera entra">
+        <img class="persona__inicial persona__foto" src="../img/equipo/juan-antonio.jpg" alt="Foto de Juan Antonio Alfaro Peña" width="640" height="640" style="object-position: 50% 30%" decoding="async">
+        <div>
+          <p class="antetitulo">Equipo TaxiCo</p>
+          <h1 data-palabras>Juan Antonio Alfaro Peña</h1>
+          <p class="persona__rol">Desarrollador de software backend</p>
+        </div>
+      </div>
+
+      <div class="ficha__bloques">
+        <section class="tarjeta ficha__bloque ficha__bloque--ancho aparece" aria-labelledby="titulo-presentacion">
+          <span class="icono" aria-hidden="true">👋</span>
+          <h2 id="titulo-presentacion">Quién soy</h2>
+          <p>¡Hola! Soy Juan Antonio Alfaro Peña, desarrollador de software graduado en DAM, con formación previa en Sistemas Microinformáticos y Redes (SMR).</p>
+          <p>Me especializo en desarrollo backend con Java y Spring Boot, diseño de APIs REST y bases de datos relacionales. Soy analítico y proactivo, y trabajo igual de bien en equipos presenciales que en remoto.</p>
+        </section>
+
+        <section class="tarjeta ficha__bloque aparece" aria-labelledby="titulo-experiencia">
+          <span class="icono" aria-hidden="true">💼</span>
+          <h2 id="titulo-experiencia">Experiencia</h2>
+          <ul>
+            <li>Consultoría tecnológica en Viewnext: implementación de microservicios y soluciones de software.</li>
+            <li>Frontend moderno con React y TailwindCSS.</li>
+          </ul>
+        </section>
+
+        <section class="tarjeta ficha__bloque aparece" aria-labelledby="titulo-habilidades">
+          <span class="icono" aria-hidden="true">🛠️</span>
+          <h2 id="titulo-habilidades">Qué sé hacer</h2>
+          <ul class="etiquetas">
+            <li>Java</li>
+            <li>Spring Boot</li>
+            <li>APIs REST</li>
+            <li>SQL</li>
+            <li>Microservicios</li>
+            <li>React</li>
+            <li>TailwindCSS</li>
+          </ul>
+        </section>
+
+        <section class="tarjeta ficha__bloque aparece" aria-labelledby="titulo-formacion">
+          <span class="icono" aria-hidden="true">🎓</span>
+          <h2 id="titulo-formacion">Formación</h2>
+          <ul>
+            <li>Técnico Superior en Desarrollo de Aplicaciones Multiplataforma (DAM).</li>
+            <li>Técnico en Sistemas Microinformáticos y Redes (SMR).</li>
+          </ul>
+        </section>
+
+        <section class="tarjeta ficha__bloque aparece" aria-labelledby="titulo-perfiles">
+          <span class="icono" aria-hidden="true">🔗</span>
+          <h2 id="titulo-perfiles">Dónde encontrarme</h2>
+          <div class="enlaces">
+            <a class="boton boton--borde" href="https://www.linkedin.com/in/juanantonioalfaro/" rel="me">LinkedIn <span class="flecha" aria-hidden="true">↗</span></a>
+            <a class="boton boton--borde" href="https://github.com/Juaan20" rel="me">GitHub <span class="flecha" aria-hidden="true">↗</span></a>
+          </div>
+        </section>
+      </div>
+
+      <div class="ficha__pie">
+        <a class="boton boton--borde" href="../index.html#equipo"><span class="flecha" aria-hidden="true">←</span> Volver al equipo</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p><strong>TaxiCo</strong> · Comarca Central de Zaragoza · 2026</p>
+      <nav aria-label="Menú del pie">
+        <ul>
+          <li><a href="../index.html#inicio">Inicio</a></li>
+          <li><a href="../index.html#servicios">Servicios</a></li>
+          <li><a href="../index.html#proyectos">Proyectos</a></li>
+          <li><a href="../index.html#equipo">Equipo</a></li>
+          <li><a href="../index.html#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

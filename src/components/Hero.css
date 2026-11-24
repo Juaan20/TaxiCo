@@ -1,0 +1,128 @@
+.hero {
+  position: relative;
+  padding: 8rem 0 5rem;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+@media (min-width: 48rem) {
+  .hero { padding: 10rem 0 7rem; }
+}
+
+/* Lavado de color suave detrás del titular */
+.hero__fondo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(48rem 28rem at 50% 8%, rgba(242, 183, 5, 0.22), transparent 70%),
+    radial-gradient(30rem 20rem at 12% 40%, rgba(200, 16, 46, 0.06), transparent 70%),
+    radial-gradient(30rem 20rem at 88% 45%, rgba(94, 122, 58, 0.08), transparent 70%);
+}
+
+.hero__contenido {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Etiqueta superior con punto que late */
+.hero__etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.75rem;
+  font-size: var(--texto-pequeno);
+  font-weight: 600;
+  color: var(--texto-suave);
+  animation: subir 0.8s var(--suave) 0.1s both;
+}
+
+.hero__punto {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--rojo);
+  animation: latido 2s ease-out 0.5s 6;
+}
+
+@keyframes latido {
+  0% { box-shadow: 0 0 0 0 rgba(200, 16, 46, 0.5); }
+  100% { box-shadow: 0 0 0 10px rgba(200, 16, 46, 0); }
+}
+
+.hero__entradilla {
+  max-width: 38rem;
+  margin-top: 2.25rem;
+  font-size: clamp(1.1875rem, 2.2vw, 1.4375rem);
+  color: var(--texto-suave);
+}
+
+.hero__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+}
+
+.hero__texto {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero__escena {
+  width: 100%;
+  margin-top: 4rem;
+}
+
+/* Pantallas grandes: texto a la izquierda y móvil a la derecha,
+   todo dentro de la primera pantalla */
+@media (min-width: 64rem) {
+  .hero {
+    display: flex;
+    align-items: center;
+    min-height: 100svh;
+    padding: 7rem 0 3rem;
+  }
+
+  .hero__contenido {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 2rem;
+    text-align: left;
+  }
+
+  .hero__texto {
+    align-items: flex-start;
+  }
+
+  .hero__texto .titular {
+    font-size: clamp(3.5rem, 6.4vw, 6.75rem);
+    text-align: left;
+  }
+
+  .hero__entradilla { max-width: 34rem; }
+
+  .hero__acciones { justify-content: flex-start; }
+
+  .hero__escena { margin-top: 0; }
+}
+
+/* Lo que va después del titular entra cuando las letras han terminado */
+.hero__despues {
+  animation: subir 0.9s var(--suave) var(--fin-titular) both;
+}
+
+.hero__acciones.hero__despues { animation-delay: calc(var(--fin-titular) + 0.1s); }
+.hero__escena.hero__despues { animation-delay: calc(var(--fin-titular) + 0.2s); }
+
+@keyframes subir {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}

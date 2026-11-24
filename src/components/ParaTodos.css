@@ -1,0 +1,39 @@
+.para-todos {
+  background: var(--blanco);
+}
+
+.para-todos__rejilla {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 3.5rem;
+}
+
+@media (min-width: 56rem) {
+  .para-todos__rejilla { grid-template-columns: repeat(3, 1fr); }
+}
+
+.filtro {
+  padding: 2.25rem;
+  background: var(--fondo);
+  box-shadow: none;
+  transition:
+    opacity 0.8s var(--suave) var(--retardo, 0ms),
+    translate 0.9s var(--suave) var(--retardo, 0ms),
+    transform 0.45s var(--muelle),
+    box-shadow 0.3s;
+}
+
+.filtro:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--sombra-alta);
+}
+
+.filtro__titulo {
+  font-size: 1.625rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.filtro__texto {
+  margin-top: 0.75rem;
+}

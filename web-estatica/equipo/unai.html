@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unai Sayago · Equipo de TaxiCo</title>
+  <meta name="description" content="Unai Sayago, desarrollador de aplicaciones multiplataforma, forma parte del equipo de TaxiCo, el taxi de tu comarca en el móvil.">
+  <meta name="theme-color" content="#F2B705">
+  <script>
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("animado");
+      setTimeout(function () {
+        if (!window.taxicoAnimado) document.documentElement.classList.remove("animado");
+      }, 2500);
+    }
+  </script>
+  <link rel="stylesheet" href="../css/estilos.css">
+  <script src="../js/vendor/lenis.min.js" defer></script>
+  <script src="../js/animaciones.js" defer></script>
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="contenedor">
+      <a class="marca" href="../index.html#inicio" aria-label="TaxiCo, ir al inicio">
+        <span class="marca__simbolo" aria-hidden="true">T</span>
+        <span class="marca__textos">
+          <span class="marca__nombre">TaxiCo</span>
+          <span class="marca__lema">Oficio de siempre, herramientas de ahora</span>
+        </span>
+      </a>
+      <nav class="menu" aria-label="Menú principal">
+        <ul>
+          <li><a href="../index.html#servicios">Servicios</a></li>
+          <li><a href="../index.html#proyectos">Proyectos</a></li>
+          <li><a href="../index.html#equipo">Equipo</a></li>
+          <li><a class="boton boton--amarillo" href="../index.html#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="ficha">
+    <div class="contenedor">
+      <a class="volver" href="../index.html#equipo"><span class="flecha" aria-hidden="true">←</span> Volver al equipo</a>
+
+      <div class="ficha__cabecera entra">
+        <img class="persona__inicial persona__foto" src="../img/equipo/unai.jpg" alt="Foto de Unai Sayago" width="640" height="640" style="object-position: 50% 25%" decoding="async">
+        <div>
+          <p class="antetitulo">Equipo TaxiCo</p>
+          <h1 data-palabras>Unai Sayago</h1>
+          <p class="persona__rol">Desarrollador de Aplicaciones Multiplataforma</p>
+        </div>
+      </div>
+
+      <div class="ficha__bloques">
+        <section class="tarjeta ficha__bloque ficha__bloque--ancho aparece" aria-labelledby="titulo-presentacion">
+          <span class="icono" aria-hidden="true">👋</span>
+          <h2 id="titulo-presentacion">Quién soy</h2>
+          <p>¡Hola! Soy Unai Sayago, desarrollador de aplicaciones multiplataforma (DAM), con formación previa en Sistemas Microinformáticos y Redes (SMR).</p>
+          <p>Soy proactivo, resolutivo y aprendo rápido. Me interesan la innovación tecnológica, buscar soluciones creativas y el trabajo en equipo.</p>
+        </section>
+
+        <section class="tarjeta ficha__bloque aparece" aria-labelledby="titulo-experiencia">
+          <span class="icono" aria-hidden="true">💼</span>
+          <h2 id="titulo-experiencia">Experiencia</h2>
+          <ul>
+            <li>Desarrollo de software y sistemas informáticos.</li>
+            <li>Soporte técnico y resolución de incidencias.</li>
+            <li>NASA Space Apps Challenge 2026: desarrollo de un videojuego interactivo de simulación de misiones espaciales.</li>
+          </ul>
+        </section>
+
+        <section class="tarjeta ficha__bloque aparece" aria-labelledby="titulo-habilidades">
+          <span class="icono" aria-hidden="true">🛠️</span>
+          <h2 id="titulo-habilidades">Qué sé hacer</h2>
+          <ul class="etiquetas">
+            <li>Desarrollo multiplataforma</li>
+            <li>Sistemas y redes</li>
+            <li>Soporte técnico</li>
+            <li>Resolución de incidencias</li>
+          </ul>
+          <p>Ahora estoy ampliando conocimientos en inteligencia artificial generativa, cloud computing y herramientas de desarrollo asistido por IA.</p>
+        </section>
+
+        <section class="tarjeta ficha__bloque aparece" aria-labelledby="titulo-formacion">
+          <span class="icono" aria-hidden="true">🎓</span>
+          <h2 id="titulo-formacion">Formación</h2>
+          <ul>
+            <li>Técnico Superior en Desarrollo de Aplicaciones Multiplataforma (DAM).</li>
+            <li>Técnico en Sistemas Microinformáticos y Redes (SMR).</li>
+          </ul>
+        </section>
+
+        <section class="tarjeta ficha__bloque aparece" aria-labelledby="titulo-perfiles">
+          <span class="icono" aria-hidden="true">🔗</span>
+          <h2 id="titulo-perfiles">Dónde encontrarme</h2>
+          <div class="enlaces">
+            <a class="boton boton--borde" href="https://www.linkedin.com/in/unai-sayago-sanz-199285248/" rel="me">LinkedIn <span class="flecha" aria-hidden="true">↗</span></a>
+            <a class="boton boton--borde" href="https://github.com/Virus34558" rel="me">GitHub <span class="flecha" aria-hidden="true">↗</span></a>
+          </div>
+        </section>
+      </div>
+
+      <div class="ficha__pie">
+        <a class="boton boton--borde" href="../index.html#equipo"><span class="flecha" aria-hidden="true">←</span> Volver al equipo</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p><strong>TaxiCo</strong> · Comarca Central de Zaragoza · 2026</p>
+      <nav aria-label="Menú del pie">
+        <ul>
+          <li><a href="../index.html#inicio">Inicio</a></li>
+          <li><a href="../index.html#servicios">Servicios</a></li>
+          <li><a href="../index.html#proyectos">Proyectos</a></li>
+          <li><a href="../index.html#equipo">Equipo</a></li>
+          <li><a href="../index.html#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
