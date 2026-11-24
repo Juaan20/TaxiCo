@@ -278,12 +278,18 @@ main:focus { outline: none; }
 }
 
 /* ---------- Aparición al hacer scroll ---------- */
+/* Oculto: por defecto espera debajo; si salió por arriba, espera arriba.
+   Así, al subir la página, las tarjetas bajan desde arriba. */
 .aparece {
   opacity: 0;
   translate: 0 40px;
   transition:
     opacity 0.8s var(--suave) var(--retardo, 0ms),
     translate 0.9s var(--suave) var(--retardo, 0ms);
+}
+
+.aparece[data-lado="arriba"] {
+  translate: 0 -40px;
 }
 
 .aparece.visible {
@@ -305,8 +311,28 @@ main:focus { outline: none; }
     transition-delay: 0ms !important;
   }
 
-  .aparece {
+  .aparece,
+  .aparece[data-lado="arriba"] {
     opacity: 1;
     translate: none;
   }
+}
+
+/* ---------- Móviles pequeños ----------
+   Menos relleno en tarjetas y bloques para que el texto tenga sitio.
+   Selectores dobles para ganar a los estilos de cada componente. */
+@media (max-width: 30rem) {
+  .tarjeta.tarjeta,
+  .vecinos.vecinos,
+  .ficha__cabecera.ficha__cabecera {
+    padding: 1.5rem;
+  }
+
+  .icono-baldosa {
+    width: 3.25rem;
+    height: 3.25rem;
+    margin-bottom: 1.1rem;
+  }
+
+  .seccion { padding: 4rem 0; }
 }
