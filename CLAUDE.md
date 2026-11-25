@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project status
 
-The repository holds the product brief ([brief-taxico.md](brief-taxico.md)) and the presentation website, a React app built with Vite. The mobile app itself has not started; the brief suggests Flutter or Kotlin plus a backend (API, database, taxi-driver panel). [web-estatica/](web-estatica/) is the archived previous HTML version of the site; don't edit it.
+The repository holds the product brief ([brief-taxico.md](brief-taxico.md)) and the presentation website, a React app built with Vite. The mobile app itself has not started; the brief suggests Flutter or Kotlin plus a backend (API, database, taxi-driver panel). A first Expo (React Native) prototype lives in [app-movil/](app-movil/). [web-estatica/](web-estatica/) is the archived previous HTML version of the site; don't edit it.
 
 ## Commands
 
@@ -31,7 +31,7 @@ Responsive notes: the hero is two columns only from 64rem. Below that it stacks,
 
 ## What TaxiCo is
 
-A rural mobility app for the Comarca de Zaragoza (Aragón, Spain), outside the city itself. It connects village residents with licensed local taxi drivers. Read the brief before making product or design decisions. The points below are the ones that should shape code.
+A rural mobility app for the province of Zaragoza (Aragón, Spain), outside the city itself, which is a drop-off destination only. It connects village residents with licensed local taxi drivers. Read the brief before making product or design decisions. The points below are the ones that should shape code.
 
 ### Three services, kept separate
 1. **Taxi al momento**: on-demand taxi. Shows drivers who are authorised to pick up in the user's village and are available now.
