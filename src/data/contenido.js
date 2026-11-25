@@ -9,11 +9,11 @@ export const navegacion = [
 ];
 
 export const portada = {
-  etiqueta: "Comarca de Zaragoza",
+  etiqueta: "Provincia de Zaragoza",
   // Cada línea del titular animado. "resalte" queda en rojo al final.
   titular: [
     [{ texto: "El taxi de" }],
-    [{ texto: "tu " }, { texto: "comarca,", resalte: true }],
+    [{ texto: "tu " }, { texto: "provincia,", resalte: true }],
     [{ texto: "en el móvil." }],
   ],
   entradilla:
@@ -88,7 +88,7 @@ export const proyectos = [
   {
     titulo: "Piloto «Taxi al médico»",
     texto:
-      "Acuerdo con entre 5 y 10 taxistas de varios pueblos de la comarca para atender las reservas a los hospitales de Zaragoza durante 3 meses, sin comisión.",
+      "Acuerdo con entre 5 y 10 taxistas de varios pueblos de la provincia para atender las reservas a los hospitales de Zaragoza durante 3 meses, sin comisión.",
   },
   {
     titulo: "Piloto en barrios rurales de Zaragoza",

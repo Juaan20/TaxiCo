@@ -1,0 +1,2338 @@
+[
+  {
+    "id": "abanto",
+    "nombre": "Abanto",
+    "osmId": 347577,
+    "poblacion": 78,
+    "latitude": 41.13098,
+    "longitude": -1.68247
+  },
+  {
+    "id": "acered",
+    "nombre": "Acered",
+    "osmId": 347578,
+    "poblacion": 134,
+    "latitude": 41.15999,
+    "longitude": -1.6007
+  },
+  {
+    "id": "agon",
+    "nombre": "Agón",
+    "osmId": 347579,
+    "poblacion": 135,
+    "latitude": 41.84651,
+    "longitude": -1.4377
+  },
+  {
+    "id": "aguaron",
+    "nombre": "Aguarón",
+    "osmId": 347580,
+    "poblacion": 604,
+    "latitude": 41.33958,
+    "longitude": -1.29295
+  },
+  {
+    "id": "aguilon",
+    "nombre": "Aguilón",
+    "osmId": 347581,
+    "poblacion": 267,
+    "latitude": 41.29196,
+    "longitude": -1.01589
+  },
+  {
+    "id": "ainzon",
+    "nombre": "Ainzón",
+    "osmId": 347582,
+    "poblacion": 1037,
+    "latitude": 41.77507,
+    "longitude": -1.53106
+  },
+  {
+    "id": "aladren",
+    "nombre": "Aladrén",
+    "osmId": 347583,
+    "poblacion": 62,
+    "latitude": 41.24919,
+    "longitude": -1.15905
+  },
+  {
+    "id": "alagon",
+    "nombre": "Alagón",
+    "osmId": 347584,
+    "poblacion": 7520,
+    "latitude": 41.7714,
+    "longitude": -1.12177
+  },
+  {
+    "id": "alarba",
+    "nombre": "Alarba",
+    "osmId": 347585,
+    "poblacion": 91,
+    "latitude": 41.207,
+    "longitude": -1.61521
+  },
+  {
+    "id": "alberite-de-san-juan",
+    "nombre": "Alberite de San Juan",
+    "osmId": 342958,
+    "poblacion": 78,
+    "latitude": 41.80127,
+    "longitude": -1.46037
+  },
+  {
+    "id": "albeta",
+    "nombre": "Albeta",
+    "osmId": 342957,
+    "poblacion": 139,
+    "latitude": 41.82503,
+    "longitude": -1.49972
+  },
+  {
+    "id": "alborge",
+    "nombre": "Alborge",
+    "osmId": 342956,
+    "poblacion": 104,
+    "latitude": 41.33972,
+    "longitude": -0.35538
+  },
+  {
+    "id": "alcala-de-ebro",
+    "nombre": "Alcalá de Ebro",
+    "osmId": 342955,
+    "poblacion": 245,
+    "latitude": 41.81697,
+    "longitude": -1.18324
+  },
+  {
+    "id": "alcala-de-moncayo",
+    "nombre": "Alcalá de Moncayo",
+    "osmId": 342954,
+    "poblacion": 147,
+    "latitude": 41.79695,
+    "longitude": -1.69371
+  },
+  {
+    "id": "alconchel-de-ariza",
+    "nombre": "Alconchel de Ariza",
+    "osmId": 342953,
+    "poblacion": 79,
+    "latitude": 41.20453,
+    "longitude": -2.10926
+  },
+  {
+    "id": "aldehuela-de-liestos",
+    "nombre": "Aldehuela de Liestos",
+    "osmId": 342952,
+    "poblacion": 48,
+    "latitude": 41.05917,
+    "longitude": -1.70967
+  },
+  {
+    "id": "alfajarin",
+    "nombre": "Alfajarín",
+    "osmId": 342951,
+    "poblacion": 2420,
+    "latitude": 41.63592,
+    "longitude": -0.65093
+  },
+  {
+    "id": "alfamen",
+    "nombre": "Alfamén",
+    "osmId": 342964,
+    "poblacion": 1463,
+    "latitude": 41.45884,
+    "longitude": -1.2318
+  },
+  {
+    "id": "alforque",
+    "nombre": "Alforque",
+    "osmId": 342963,
+    "poblacion": 57,
+    "latitude": 41.35177,
+    "longitude": -0.39207
+  },
+  {
+    "id": "alhama-de-aragon",
+    "nombre": "Alhama de Aragón",
+    "osmId": 347304,
+    "poblacion": 918,
+    "latitude": 41.30686,
+    "longitude": -1.89678
+  },
+  {
+    "id": "almochuel",
+    "nombre": "Almochuel",
+    "osmId": 347305,
+    "poblacion": 22,
+    "latitude": 41.28796,
+    "longitude": -0.55943
+  },
+  {
+    "id": "almonacid-de-la-cuba",
+    "nombre": "Almonacid de la Cuba",
+    "osmId": 347303,
+    "poblacion": 220,
+    "latitude": 41.27877,
+    "longitude": -0.80302
+  },
+  {
+    "id": "almonacid-de-la-sierra",
+    "nombre": "Almonacid de la Sierra",
+    "osmId": 347308,
+    "poblacion": 764,
+    "latitude": 41.41483,
+    "longitude": -1.3176
+  },
+  {
+    "id": "alpartir",
+    "nombre": "Alpartir",
+    "osmId": 347306,
+    "poblacion": 605,
+    "latitude": 41.3956,
+    "longitude": -1.38296
+  },
+  {
+    "id": "ambel",
+    "nombre": "Ambel",
+    "osmId": 347307,
+    "poblacion": 253,
+    "latitude": 41.76351,
+    "longitude": -1.62994
+  },
+  {
+    "id": "anento",
+    "nombre": "Anento",
+    "osmId": 347300,
+    "poblacion": 121,
+    "latitude": 41.07238,
+    "longitude": -1.32081
+  },
+  {
+    "id": "aninon",
+    "nombre": "Aniñón",
+    "osmId": 347301,
+    "poblacion": 676,
+    "latitude": 41.47765,
+    "longitude": -1.70532
+  },
+  {
+    "id": "anon-de-moncayo",
+    "nombre": "Añón de Moncayo",
+    "osmId": 342653,
+    "poblacion": 208,
+    "latitude": 41.75503,
+    "longitude": -1.75375
+  },
+  {
+    "id": "aranda-de-moncayo",
+    "nombre": "Aranda de Moncayo",
+    "osmId": 342652,
+    "poblacion": 110,
+    "latitude": 41.59583,
+    "longitude": -1.79339
+  },
+  {
+    "id": "arandiga",
+    "nombre": "Arándiga",
+    "osmId": 342655,
+    "poblacion": 278,
+    "latitude": 41.52931,
+    "longitude": -1.51129
+  },
+  {
+    "id": "ardisa",
+    "nombre": "Ardisa",
+    "osmId": 342654,
+    "poblacion": 74,
+    "latitude": 42.19327,
+    "longitude": -0.78536
+  },
+  {
+    "id": "ariza",
+    "nombre": "Ariza",
+    "osmId": 342657,
+    "poblacion": 1089,
+    "latitude": 41.31731,
+    "longitude": -2.04332
+  },
+  {
+    "id": "artieda",
+    "nombre": "Artieda",
+    "osmId": 342656,
+    "poblacion": 90,
+    "latitude": 42.59147,
+    "longitude": -0.99233
+  },
+  {
+    "id": "asin",
+    "nombre": "Asín",
+    "osmId": 342659,
+    "poblacion": 86,
+    "latitude": 42.26925,
+    "longitude": -1.05544
+  },
+  {
+    "id": "atea",
+    "nombre": "Atea",
+    "osmId": 342658,
+    "poblacion": 143,
+    "latitude": 41.1432,
+    "longitude": -1.55097
+  },
+  {
+    "id": "ateca",
+    "nombre": "Ateca",
+    "osmId": 342651,
+    "poblacion": 1784,
+    "latitude": 41.33606,
+    "longitude": -1.83312
+  },
+  {
+    "id": "azuara",
+    "nombre": "Azuara",
+    "osmId": 342650,
+    "poblacion": 550,
+    "latitude": 41.23826,
+    "longitude": -0.91448
+  },
+  {
+    "id": "badules",
+    "nombre": "Badules",
+    "osmId": 346831,
+    "poblacion": 82,
+    "latitude": 41.15601,
+    "longitude": -1.24338
+  },
+  {
+    "id": "bagues",
+    "nombre": "Bagüés",
+    "osmId": 346832,
+    "poblacion": 16,
+    "latitude": 42.53829,
+    "longitude": -0.9364
+  },
+  {
+    "id": "balconchan",
+    "nombre": "Balconchán",
+    "osmId": 346833,
+    "poblacion": 19,
+    "latitude": 41.0792,
+    "longitude": -1.48494
+  },
+  {
+    "id": "barboles",
+    "nombre": "Bárboles",
+    "osmId": 346834,
+    "poblacion": 277,
+    "latitude": 41.71638,
+    "longitude": -1.16409
+  },
+  {
+    "id": "bardallur",
+    "nombre": "Bardallur",
+    "osmId": 346827,
+    "poblacion": 240,
+    "latitude": 41.67519,
+    "longitude": -1.19077
+  },
+  {
+    "id": "belchite",
+    "nombre": "Belchite",
+    "osmId": 346828,
+    "poblacion": 1497,
+    "latitude": 41.33055,
+    "longitude": -0.65628
+  },
+  {
+    "id": "belmonte-de-gracian",
+    "nombre": "Belmonte de Gracián",
+    "osmId": 346829,
+    "poblacion": 184,
+    "latitude": 41.32895,
+    "longitude": -1.50219
+  },
+  {
+    "id": "berdejo",
+    "nombre": "Berdejo",
+    "osmId": 346830,
+    "poblacion": 40,
+    "latitude": 41.57154,
+    "longitude": -1.9514
+  },
+  {
+    "id": "berrueco",
+    "nombre": "Berrueco",
+    "osmId": 346826,
+    "poblacion": 32,
+    "latitude": 40.97961,
+    "longitude": -1.47597
+  },
+  {
+    "id": "biel",
+    "nombre": "Biel",
+    "osmId": 348008,
+    "poblacion": 165,
+    "latitude": 42.37008,
+    "longitude": -0.90363
+  },
+  {
+    "id": "bijuesca",
+    "nombre": "Bijuesca",
+    "osmId": 342295,
+    "poblacion": 95,
+    "latitude": 41.53497,
+    "longitude": -1.9165
+  },
+  {
+    "id": "biota",
+    "nombre": "Biota",
+    "osmId": 342294,
+    "poblacion": 830,
+    "latitude": 42.22829,
+    "longitude": -1.18228
+  },
+  {
+    "id": "bisimbre",
+    "nombre": "Bisimbre",
+    "osmId": 342293,
+    "poblacion": 98,
+    "latitude": 41.85447,
+    "longitude": -1.41436
+  },
+  {
+    "id": "boquineni",
+    "nombre": "Boquiñeni",
+    "osmId": 342292,
+    "poblacion": 748,
+    "latitude": 41.83437,
+    "longitude": -1.27199
+  },
+  {
+    "id": "bordalba",
+    "nombre": "Bordalba",
+    "osmId": 342299,
+    "poblacion": 47,
+    "latitude": 41.41134,
+    "longitude": -2.07726
+  },
+  {
+    "id": "borja",
+    "nombre": "Borja",
+    "osmId": 342298,
+    "poblacion": 5192,
+    "latitude": 41.82475,
+    "longitude": -1.55413
+  },
+  {
+    "id": "botorrita",
+    "nombre": "Botorrita",
+    "osmId": 342297,
+    "poblacion": 589,
+    "latitude": 41.48914,
+    "longitude": -1.03366
+  },
+  {
+    "id": "brea-de-aragon",
+    "nombre": "Brea de Aragón",
+    "osmId": 342296,
+    "poblacion": 1519,
+    "latitude": 41.526,
+    "longitude": -1.59413
+  },
+  {
+    "id": "bubierca",
+    "nombre": "Bubierca",
+    "osmId": 342301,
+    "poblacion": 66,
+    "latitude": 41.32457,
+    "longitude": -1.88111
+  },
+  {
+    "id": "bujaraloz",
+    "nombre": "Bujaraloz",
+    "osmId": 342300,
+    "poblacion": 944,
+    "latitude": 41.45224,
+    "longitude": -0.15461
+  },
+  {
+    "id": "bulbuente",
+    "nombre": "Bulbuente",
+    "osmId": 346514,
+    "poblacion": 249,
+    "latitude": 41.82806,
+    "longitude": -1.6165
+  },
+  {
+    "id": "bureta",
+    "nombre": "Bureta",
+    "osmId": 346515,
+    "poblacion": 208,
+    "latitude": 41.79486,
+    "longitude": -1.48822
+  },
+  {
+    "id": "cabanas-de-ebro",
+    "nombre": "Cabañas de Ebro",
+    "osmId": 346510,
+    "poblacion": 476,
+    "latitude": 41.79547,
+    "longitude": -1.16806
+  },
+  {
+    "id": "cabolafuente",
+    "nombre": "Cabolafuente",
+    "osmId": 346511,
+    "poblacion": 50,
+    "latitude": 41.21647,
+    "longitude": -2.03914
+  },
+  {
+    "id": "cadrete",
+    "nombre": "Cadrete",
+    "osmId": 346508,
+    "poblacion": 4664,
+    "latitude": 41.54778,
+    "longitude": -0.95806
+  },
+  {
+    "id": "calatayud",
+    "nombre": "Calatayud",
+    "osmId": 346509,
+    "poblacion": 20152,
+    "latitude": 41.3831,
+    "longitude": -1.61849
+  },
+  {
+    "id": "calatorao",
+    "nombre": "Calatorao",
+    "osmId": 346516,
+    "poblacion": 2960,
+    "latitude": 41.52374,
+    "longitude": -1.29176
+  },
+  {
+    "id": "calcena",
+    "nombre": "Calcena",
+    "osmId": 346517,
+    "poblacion": 65,
+    "latitude": 41.66973,
+    "longitude": -1.73633
+  },
+  {
+    "id": "calmarza",
+    "nombre": "Calmarza",
+    "osmId": 341960,
+    "poblacion": 57,
+    "latitude": 41.17393,
+    "longitude": -1.92444
+  },
+  {
+    "id": "campillo-de-aragon",
+    "nombre": "Campillo de Aragón",
+    "osmId": 341959,
+    "poblacion": 114,
+    "latitude": 41.12957,
+    "longitude": -1.84903
+  },
+  {
+    "id": "carenas",
+    "nombre": "Carenas",
+    "osmId": 341962,
+    "poblacion": 170,
+    "latitude": 41.26279,
+    "longitude": -1.79901
+  },
+  {
+    "id": "carinena",
+    "nombre": "Cariñena",
+    "osmId": 341961,
+    "poblacion": 3601,
+    "latitude": 41.35706,
+    "longitude": -1.20679
+  },
+  {
+    "id": "caspe",
+    "nombre": "Caspe",
+    "osmId": 341956,
+    "poblacion": 10405,
+    "latitude": 41.25862,
+    "longitude": -0.04917
+  },
+  {
+    "id": "castejon-de-alarba",
+    "nombre": "Castejón de Alarba",
+    "osmId": 341955,
+    "poblacion": 74,
+    "latitude": 41.18411,
+    "longitude": -1.64916
+  },
+  {
+    "id": "castejon-de-las-armas",
+    "nombre": "Castejón de las Armas",
+    "osmId": 341958,
+    "poblacion": 88,
+    "latitude": 41.29719,
+    "longitude": -1.81642
+  },
+  {
+    "id": "castejon-de-valdejasa",
+    "nombre": "Castejón de Valdejasa",
+    "osmId": 341957,
+    "poblacion": 188,
+    "latitude": 41.99453,
+    "longitude": -1.01094
+  },
+  {
+    "id": "castiliscar",
+    "nombre": "Castiliscar",
+    "osmId": 341964,
+    "poblacion": 220,
+    "latitude": 42.36037,
+    "longitude": -1.28965
+  },
+  {
+    "id": "cervera-de-la-canada",
+    "nombre": "Cervera de la Cañada",
+    "osmId": 341963,
+    "poblacion": 263,
+    "latitude": 41.41905,
+    "longitude": -1.75704
+  },
+  {
+    "id": "cerveruela",
+    "nombre": "Cerveruela",
+    "osmId": 339787,
+    "poblacion": 38,
+    "latitude": 41.21965,
+    "longitude": -1.21807
+  },
+  {
+    "id": "cetina",
+    "nombre": "Cetina",
+    "osmId": 339788,
+    "poblacion": 536,
+    "latitude": 41.28092,
+    "longitude": -1.9693
+  },
+  {
+    "id": "chiprana",
+    "nombre": "Chiprana",
+    "osmId": 344223,
+    "poblacion": 505,
+    "latitude": 41.25928,
+    "longitude": -0.16215
+  },
+  {
+    "id": "chodes",
+    "nombre": "Chodes",
+    "osmId": 344222,
+    "poblacion": 98,
+    "latitude": 41.4831,
+    "longitude": -1.47853
+  },
+  {
+    "id": "cimballa",
+    "nombre": "Cimballa",
+    "osmId": 339789,
+    "poblacion": 71,
+    "latitude": 41.09015,
+    "longitude": -1.77517
+  },
+  {
+    "id": "cinco-olivas",
+    "nombre": "Cinco Olivas",
+    "osmId": 339790,
+    "poblacion": 97,
+    "latitude": 41.33968,
+    "longitude": -0.36914
+  },
+  {
+    "id": "clares-de-ribota",
+    "nombre": "Clarés de Ribota",
+    "osmId": 339791,
+    "poblacion": 73,
+    "latitude": 41.53183,
+    "longitude": -1.83316
+  },
+  {
+    "id": "codo",
+    "nombre": "Codo",
+    "osmId": 339792,
+    "poblacion": 204,
+    "latitude": 41.33875,
+    "longitude": -0.67556
+  },
+  {
+    "id": "codos",
+    "nombre": "Codos",
+    "osmId": 339793,
+    "poblacion": 241,
+    "latitude": 41.2849,
+    "longitude": -1.36296
+  },
+  {
+    "id": "contamina",
+    "nombre": "Contamina",
+    "osmId": 339794,
+    "poblacion": 34,
+    "latitude": 41.28103,
+    "longitude": -1.92562
+  },
+  {
+    "id": "cosuenda",
+    "nombre": "Cosuenda",
+    "osmId": 339785,
+    "poblacion": 343,
+    "latitude": 41.36673,
+    "longitude": -1.30399
+  },
+  {
+    "id": "cuarte-de-huerva",
+    "nombre": "Cuarte de Huerva",
+    "osmId": 339786,
+    "poblacion": 15380,
+    "latitude": 41.58907,
+    "longitude": -0.93133
+  },
+  {
+    "id": "cubel",
+    "nombre": "Cubel",
+    "osmId": 344225,
+    "poblacion": 145,
+    "latitude": 41.09126,
+    "longitude": -1.63611
+  },
+  {
+    "id": "daroca",
+    "nombre": "Daroca",
+    "osmId": 344221,
+    "poblacion": 1900,
+    "latitude": 41.11333,
+    "longitude": -1.41457
+  },
+  {
+    "id": "ejea-de-los-caballeros",
+    "nombre": "Ejea de los Caballeros",
+    "osmId": 344220,
+    "poblacion": 17219,
+    "latitude": 42.13366,
+    "longitude": -1.21388
+  },
+  {
+    "id": "el-burgo-de-ebro",
+    "nombre": "El Burgo de Ebro",
+    "osmId": 346512,
+    "poblacion": 2790,
+    "latitude": 41.56583,
+    "longitude": -0.72804
+  },
+  {
+    "id": "el-buste",
+    "nombre": "El Buste",
+    "osmId": 346513,
+    "poblacion": 60,
+    "latitude": 41.89182,
+    "longitude": -1.5996
+  },
+  {
+    "id": "el-frago",
+    "nombre": "El Frago",
+    "osmId": 345462,
+    "poblacion": 129,
+    "latitude": 42.27999,
+    "longitude": -0.93203
+  },
+  {
+    "id": "el-frasno",
+    "nombre": "El Frasno",
+    "osmId": 341112,
+    "poblacion": 370,
+    "latitude": 41.4104,
+    "longitude": -1.49216
+  },
+  {
+    "id": "embid-de-ariza",
+    "nombre": "Embid de Ariza",
+    "osmId": 344219,
+    "poblacion": 28,
+    "latitude": 41.37356,
+    "longitude": -1.97386
+  },
+  {
+    "id": "encinacorba",
+    "nombre": "Encinacorba",
+    "osmId": 344218,
+    "poblacion": 175,
+    "latitude": 41.28283,
+    "longitude": -1.27509
+  },
+  {
+    "id": "epila",
+    "nombre": "Épila",
+    "osmId": 344217,
+    "poblacion": 4696,
+    "latitude": 41.57377,
+    "longitude": -1.33329
+  },
+  {
+    "id": "erla",
+    "nombre": "Erla",
+    "osmId": 345465,
+    "poblacion": 372,
+    "latitude": 42.11376,
+    "longitude": -0.98199
+  },
+  {
+    "id": "escatron",
+    "nombre": "Escatrón",
+    "osmId": 345464,
+    "poblacion": 1191,
+    "latitude": 41.24797,
+    "longitude": -0.29255
+  },
+  {
+    "id": "fabara-favara",
+    "nombre": "Fabara / Favara",
+    "osmId": 345466,
+    "poblacion": 1062,
+    "latitude": 41.20756,
+    "longitude": 0.17168
+  },
+  {
+    "id": "farlete",
+    "nombre": "Farlete",
+    "osmId": 345468,
+    "poblacion": 374,
+    "latitude": 41.6733,
+    "longitude": -0.53176
+  },
+  {
+    "id": "fayon-faio",
+    "nombre": "Fayón / Faió",
+    "osmId": 345467,
+    "poblacion": 450,
+    "latitude": 41.26306,
+    "longitude": 0.31368
+  },
+  {
+    "id": "figueruelas",
+    "nombre": "Figueruelas",
+    "osmId": 345469,
+    "poblacion": 1310,
+    "latitude": 41.76977,
+    "longitude": -1.17911
+  },
+  {
+    "id": "fombuena",
+    "nombre": "Fombuena",
+    "osmId": 345463,
+    "poblacion": 59,
+    "latitude": 41.15713,
+    "longitude": -1.18961
+  },
+  {
+    "id": "frescano",
+    "nombre": "Fréscano",
+    "osmId": 341113,
+    "poblacion": 197,
+    "latitude": 41.88336,
+    "longitude": -1.4555
+  },
+  {
+    "id": "fuendejalon",
+    "nombre": "Fuendejalón",
+    "osmId": 341111,
+    "poblacion": 795,
+    "latitude": 41.73603,
+    "longitude": -1.45752
+  },
+  {
+    "id": "fuendetodos",
+    "nombre": "Fuendetodos",
+    "osmId": 341116,
+    "poblacion": 130,
+    "latitude": 41.35885,
+    "longitude": -0.93081
+  },
+  {
+    "id": "fuentes-de-ebro",
+    "nombre": "Fuentes de Ebro",
+    "osmId": 341117,
+    "poblacion": 4674,
+    "latitude": 41.47233,
+    "longitude": -0.62682
+  },
+  {
+    "id": "fuentes-de-jiloca",
+    "nombre": "Fuentes de Jiloca",
+    "osmId": 341114,
+    "poblacion": 203,
+    "latitude": 41.22525,
+    "longitude": -1.54709
+  },
+  {
+    "id": "gallocanta",
+    "nombre": "Gallocanta",
+    "osmId": 341115,
+    "poblacion": 128,
+    "latitude": 40.99212,
+    "longitude": -1.52554
+  },
+  {
+    "id": "gallur",
+    "nombre": "Gallur",
+    "osmId": 341109,
+    "poblacion": 2648,
+    "latitude": 41.86505,
+    "longitude": -1.31381
+  },
+  {
+    "id": "gelsa",
+    "nombre": "Gelsa",
+    "osmId": 341110,
+    "poblacion": 998,
+    "latitude": 41.42669,
+    "longitude": -0.37976
+  },
+  {
+    "id": "godojos",
+    "nombre": "Godojos",
+    "osmId": 345758,
+    "poblacion": 55,
+    "latitude": 41.26338,
+    "longitude": -1.86959
+  },
+  {
+    "id": "gotor",
+    "nombre": "Gotor",
+    "osmId": 345757,
+    "poblacion": 316,
+    "latitude": 41.55113,
+    "longitude": -1.66007
+  },
+  {
+    "id": "grisel",
+    "nombre": "Grisel",
+    "osmId": 345756,
+    "poblacion": 101,
+    "latitude": 41.86777,
+    "longitude": -1.72388
+  },
+  {
+    "id": "grisen",
+    "nombre": "Grisén",
+    "osmId": 345755,
+    "poblacion": 626,
+    "latitude": 41.74548,
+    "longitude": -1.16138
+  },
+  {
+    "id": "herrera-de-los-navarros",
+    "nombre": "Herrera de los Navarros",
+    "osmId": 345754,
+    "poblacion": 495,
+    "latitude": 41.2155,
+    "longitude": -1.0545
+  },
+  {
+    "id": "ibdes",
+    "nombre": "Ibdes",
+    "osmId": 345753,
+    "poblacion": 355,
+    "latitude": 41.21208,
+    "longitude": -1.86533
+  },
+  {
+    "id": "illueca",
+    "nombre": "Illueca",
+    "osmId": 345752,
+    "poblacion": 2776,
+    "latitude": 41.53948,
+    "longitude": -1.63413
+  },
+  {
+    "id": "isuerre",
+    "nombre": "Isuerre",
+    "osmId": 345760,
+    "poblacion": 32,
+    "latitude": 42.48145,
+    "longitude": -1.0579
+  },
+  {
+    "id": "jaraba",
+    "nombre": "Jaraba",
+    "osmId": 345759,
+    "poblacion": 292,
+    "latitude": 41.1896,
+    "longitude": -1.90085
+  },
+  {
+    "id": "jarque-de-moncayo",
+    "nombre": "Jarque de Moncayo",
+    "osmId": 341494,
+    "poblacion": 375,
+    "latitude": 41.56401,
+    "longitude": -1.69261
+  },
+  {
+    "id": "jaulin",
+    "nombre": "Jaulín",
+    "osmId": 341495,
+    "poblacion": 305,
+    "latitude": 41.42753,
+    "longitude": -0.97284
+  },
+  {
+    "id": "la-almolda",
+    "nombre": "La Almolda",
+    "osmId": 347302,
+    "poblacion": 522,
+    "latitude": 41.54757,
+    "longitude": -0.25567
+  },
+  {
+    "id": "la-almunia-de-dona-godina",
+    "nombre": "La Almunia de Doña Godina",
+    "osmId": 347309,
+    "poblacion": 8044,
+    "latitude": 41.47546,
+    "longitude": -1.36596
+  },
+  {
+    "id": "la-joyosa",
+    "nombre": "La Joyosa",
+    "osmId": 341496,
+    "poblacion": 1150,
+    "latitude": 41.74674,
+    "longitude": -1.0792
+  },
+  {
+    "id": "la-muela",
+    "nombre": "La Muela",
+    "osmId": 346638,
+    "poblacion": 6725,
+    "latitude": 41.5638,
+    "longitude": -1.12095
+  },
+  {
+    "id": "la-puebla-de-alfinden",
+    "nombre": "La Puebla de Alfindén",
+    "osmId": 346937,
+    "poblacion": 6664,
+    "latitude": 41.63688,
+    "longitude": -0.74628
+  },
+  {
+    "id": "la-viluena",
+    "nombre": "La Vilueña",
+    "osmId": 341477,
+    "poblacion": 60,
+    "latitude": 41.28391,
+    "longitude": -1.72176
+  },
+  {
+    "id": "la-zaida",
+    "nombre": "La Zaida",
+    "osmId": 341022,
+    "poblacion": 433,
+    "latitude": 41.331,
+    "longitude": -0.43313
+  },
+  {
+    "id": "lagata",
+    "nombre": "Lagata",
+    "osmId": 342088,
+    "poblacion": 113,
+    "latitude": 41.20942,
+    "longitude": -0.80179
+  },
+  {
+    "id": "langa-del-castillo",
+    "nombre": "Langa del Castillo",
+    "osmId": 341499,
+    "poblacion": 110,
+    "latitude": 41.22462,
+    "longitude": -1.39785
+  },
+  {
+    "id": "las-cuerlas",
+    "nombre": "Las Cuerlas",
+    "osmId": 344224,
+    "poblacion": 44,
+    "latitude": 40.96438,
+    "longitude": -1.56276
+  },
+  {
+    "id": "las-pedrosas",
+    "nombre": "Las Pedrosas",
+    "osmId": 342783,
+    "poblacion": 118,
+    "latitude": 42.0283,
+    "longitude": -0.87903
+  },
+  {
+    "id": "layana",
+    "nombre": "Layana",
+    "osmId": 341500,
+    "poblacion": 94,
+    "latitude": 42.29971,
+    "longitude": -1.24617
+  },
+  {
+    "id": "lecera",
+    "nombre": "Lécera",
+    "osmId": 341501,
+    "poblacion": 581,
+    "latitude": 41.18194,
+    "longitude": -0.68566
+  },
+  {
+    "id": "lechon",
+    "nombre": "Lechón",
+    "osmId": 341503,
+    "poblacion": 39,
+    "latitude": 41.07949,
+    "longitude": -1.28204
+  },
+  {
+    "id": "lecinena",
+    "nombre": "Leciñena",
+    "osmId": 341502,
+    "poblacion": 1087,
+    "latitude": 41.85799,
+    "longitude": -0.61863
+  },
+  {
+    "id": "letux",
+    "nombre": "Letux",
+    "osmId": 341504,
+    "poblacion": 353,
+    "latitude": 41.22945,
+    "longitude": -0.79231
+  },
+  {
+    "id": "litago",
+    "nombre": "Litago",
+    "osmId": 344832,
+    "poblacion": 172,
+    "latitude": 41.80647,
+    "longitude": -1.76586
+  },
+  {
+    "id": "lituenigo",
+    "nombre": "Lituénigo",
+    "osmId": 344831,
+    "poblacion": 121,
+    "latitude": 41.82804,
+    "longitude": -1.76596
+  },
+  {
+    "id": "lobera-de-onsella",
+    "nombre": "Lobera de Onsella",
+    "osmId": 344834,
+    "poblacion": 28,
+    "latitude": 42.47401,
+    "longitude": -1.01211
+  },
+  {
+    "id": "longares",
+    "nombre": "Longares",
+    "osmId": 344833,
+    "poblacion": 805,
+    "latitude": 41.389,
+    "longitude": -1.15628
+  },
+  {
+    "id": "longas",
+    "nombre": "Longás",
+    "osmId": 344494,
+    "poblacion": 45,
+    "latitude": 42.47225,
+    "longitude": -0.93233
+  },
+  {
+    "id": "los-fayos",
+    "nombre": "Los Fayos",
+    "osmId": 345470,
+    "poblacion": 134,
+    "latitude": 41.87656,
+    "longitude": -1.80509
+  },
+  {
+    "id": "los-pintanos",
+    "nombre": "Los Pintanos",
+    "osmId": 346930,
+    "poblacion": 36,
+    "latitude": 42.55901,
+    "longitude": -1.02764
+  },
+  {
+    "id": "lucena-de-jalon",
+    "nombre": "Lucena de Jalón",
+    "osmId": 344830,
+    "poblacion": 226,
+    "latitude": 41.55701,
+    "longitude": -1.29648
+  },
+  {
+    "id": "luceni",
+    "nombre": "Luceni",
+    "osmId": 344829,
+    "poblacion": 1002,
+    "latitude": 41.8179,
+    "longitude": -1.25846
+  },
+  {
+    "id": "luesia",
+    "nombre": "Luesia",
+    "osmId": 344840,
+    "poblacion": 332,
+    "latitude": 42.36264,
+    "longitude": -1.01068
+  },
+  {
+    "id": "luesma",
+    "nombre": "Luesma",
+    "osmId": 344839,
+    "poblacion": 43,
+    "latitude": 41.16471,
+    "longitude": -1.1446
+  },
+  {
+    "id": "lumpiaque",
+    "nombre": "Lumpiaque",
+    "osmId": 340456,
+    "poblacion": 889,
+    "latitude": 41.64334,
+    "longitude": -1.35742
+  },
+  {
+    "id": "luna",
+    "nombre": "Luna",
+    "osmId": 340457,
+    "poblacion": 675,
+    "latitude": 42.16648,
+    "longitude": -0.92772
+  },
+  {
+    "id": "maella",
+    "nombre": "Maella",
+    "osmId": 340454,
+    "poblacion": 2143,
+    "latitude": 41.11479,
+    "longitude": 0.10481
+  },
+  {
+    "id": "magallon",
+    "nombre": "Magallón",
+    "osmId": 340455,
+    "poblacion": 1102,
+    "latitude": 41.8235,
+    "longitude": -1.40278
+  },
+  {
+    "id": "mainar",
+    "nombre": "Mainar",
+    "osmId": 340452,
+    "poblacion": 162,
+    "latitude": 41.2125,
+    "longitude": -1.31203
+  },
+  {
+    "id": "malanquilla",
+    "nombre": "Malanquilla",
+    "osmId": 340453,
+    "poblacion": 71,
+    "latitude": 41.57893,
+    "longitude": -1.8777
+  },
+  {
+    "id": "malejan",
+    "nombre": "Maleján",
+    "osmId": 340450,
+    "poblacion": 282,
+    "latitude": 41.82789,
+    "longitude": -1.54907
+  },
+  {
+    "id": "mallen",
+    "nombre": "Mallén",
+    "osmId": 345151,
+    "poblacion": 3059,
+    "latitude": 41.89081,
+    "longitude": -1.44109
+  },
+  {
+    "id": "malon",
+    "nombre": "Malón",
+    "osmId": 340451,
+    "poblacion": 472,
+    "latitude": 41.95116,
+    "longitude": -1.66659
+  },
+  {
+    "id": "maluenda",
+    "nombre": "Maluenda",
+    "osmId": 340465,
+    "poblacion": 896,
+    "latitude": 41.26564,
+    "longitude": -1.62623
+  },
+  {
+    "id": "manchones",
+    "nombre": "Manchones",
+    "osmId": 345150,
+    "poblacion": 92,
+    "latitude": 41.15584,
+    "longitude": -1.4639
+  },
+  {
+    "id": "mara",
+    "nombre": "Mara",
+    "osmId": 345149,
+    "poblacion": 161,
+    "latitude": 41.28394,
+    "longitude": -1.52501
+  },
+  {
+    "id": "maria-de-huerva",
+    "nombre": "María de Huerva",
+    "osmId": 345148,
+    "poblacion": 6592,
+    "latitude": 41.50774,
+    "longitude": -1.0094
+  },
+  {
+    "id": "marracos",
+    "nombre": "Marracos",
+    "osmId": 348009,
+    "poblacion": 82,
+    "latitude": 42.08151,
+    "longitude": -0.78004
+  },
+  {
+    "id": "mediana-de-aragon",
+    "nombre": "Mediana de Aragón",
+    "osmId": 345155,
+    "poblacion": 469,
+    "latitude": 41.44667,
+    "longitude": -0.74128
+  },
+  {
+    "id": "mequinenza-mequinensa",
+    "nombre": "Mequinenza / Mequinensa",
+    "osmId": 345154,
+    "poblacion": 2239,
+    "latitude": 41.34105,
+    "longitude": 0.23191
+  },
+  {
+    "id": "mesones-de-isuela",
+    "nombre": "Mesones de Isuela",
+    "osmId": 345153,
+    "poblacion": 271,
+    "latitude": 41.57819,
+    "longitude": -1.5359
+  },
+  {
+    "id": "mezalocha",
+    "nombre": "Mezalocha",
+    "osmId": 345152,
+    "poblacion": 197,
+    "latitude": 41.41106,
+    "longitude": -1.06388
+  },
+  {
+    "id": "mianos",
+    "nombre": "Mianos",
+    "osmId": 345157,
+    "poblacion": 25,
+    "latitude": 42.58693,
+    "longitude": -0.93634
+  },
+  {
+    "id": "miedes-de-aragon",
+    "nombre": "Miedes de Aragón",
+    "osmId": 345156,
+    "poblacion": 412,
+    "latitude": 41.23433,
+    "longitude": -1.45751
+  },
+  {
+    "id": "monegrillo",
+    "nombre": "Monegrillo",
+    "osmId": 340808,
+    "poblacion": 378,
+    "latitude": 41.62737,
+    "longitude": -0.42553
+  },
+  {
+    "id": "moneva",
+    "nombre": "Moneva",
+    "osmId": 340809,
+    "poblacion": 107,
+    "latitude": 41.14169,
+    "longitude": -0.82276
+  },
+  {
+    "id": "monreal-de-ariza",
+    "nombre": "Monreal de Ariza",
+    "osmId": 340810,
+    "poblacion": 175,
+    "latitude": 41.29137,
+    "longitude": -2.11557
+  },
+  {
+    "id": "monterde",
+    "nombre": "Monterde",
+    "osmId": 340813,
+    "poblacion": 144,
+    "latitude": 41.16233,
+    "longitude": -1.75198
+  },
+  {
+    "id": "monton",
+    "nombre": "Montón",
+    "osmId": 340804,
+    "poblacion": 88,
+    "latitude": 41.21101,
+    "longitude": -1.51489
+  },
+  {
+    "id": "morata-de-jalon",
+    "nombre": "Morata de Jalón",
+    "osmId": 340805,
+    "poblacion": 1102,
+    "latitude": 41.44251,
+    "longitude": -1.46274
+  },
+  {
+    "id": "morata-de-jiloca",
+    "nombre": "Morata de Jiloca",
+    "osmId": 340806,
+    "poblacion": 266,
+    "latitude": 41.24946,
+    "longitude": -1.58071
+  },
+  {
+    "id": "mores",
+    "nombre": "Morés",
+    "osmId": 340807,
+    "poblacion": 305,
+    "latitude": 41.4775,
+    "longitude": -1.56942
+  },
+  {
+    "id": "moros",
+    "nombre": "Moros",
+    "osmId": 340802,
+    "poblacion": 275,
+    "latitude": 41.39779,
+    "longitude": -1.83267
+  },
+  {
+    "id": "moyuela",
+    "nombre": "Moyuela",
+    "osmId": 340803,
+    "poblacion": 223,
+    "latitude": 41.1472,
+    "longitude": -0.92185
+  },
+  {
+    "id": "mozota",
+    "nombre": "Mozota",
+    "osmId": 346636,
+    "poblacion": 131,
+    "latitude": 41.47791,
+    "longitude": -1.05536
+  },
+  {
+    "id": "muel",
+    "nombre": "Muel",
+    "osmId": 346635,
+    "poblacion": 1554,
+    "latitude": 41.47351,
+    "longitude": -1.11034
+  },
+  {
+    "id": "munebrega",
+    "nombre": "Munébrega",
+    "osmId": 346637,
+    "poblacion": 357,
+    "latitude": 41.24116,
+    "longitude": -1.72135
+  },
+  {
+    "id": "murero",
+    "nombre": "Murero",
+    "osmId": 346640,
+    "poblacion": 85,
+    "latitude": 41.15906,
+    "longitude": -1.48258
+  },
+  {
+    "id": "murillo-de-gallego-morillo-de-galligo",
+    "nombre": "Murillo de Gállego/Morillo de Galligo",
+    "osmId": 346639,
+    "poblacion": 197,
+    "latitude": 42.27747,
+    "longitude": -0.78384
+  },
+  {
+    "id": "navardun",
+    "nombre": "Navardún",
+    "osmId": 346642,
+    "poblacion": 35,
+    "latitude": 42.50442,
+    "longitude": -1.1284
+  },
+  {
+    "id": "niguella",
+    "nombre": "Nigüella",
+    "osmId": 346641,
+    "poblacion": 58,
+    "latitude": 41.55962,
+    "longitude": -1.50882
+  },
+  {
+    "id": "nombrevilla",
+    "nombre": "Nombrevilla",
+    "osmId": 346644,
+    "poblacion": 40,
+    "latitude": 41.11093,
+    "longitude": -1.34254
+  },
+  {
+    "id": "nonaspe-nonasp",
+    "nombre": "Nonaspe / Nonasp",
+    "osmId": 346643,
+    "poblacion": 1005,
+    "latitude": 41.20634,
+    "longitude": 0.23597
+  },
+  {
+    "id": "novallas",
+    "nombre": "Novallas",
+    "osmId": 342430,
+    "poblacion": 859,
+    "latitude": 41.94537,
+    "longitude": -1.71648
+  },
+  {
+    "id": "novillas",
+    "nombre": "Novillas",
+    "osmId": 342431,
+    "poblacion": 508,
+    "latitude": 41.91484,
+    "longitude": -1.37541
+  },
+  {
+    "id": "nuevalos",
+    "nombre": "Nuévalos",
+    "osmId": 342428,
+    "poblacion": 325,
+    "latitude": 41.19878,
+    "longitude": -1.76949
+  },
+  {
+    "id": "nuez-de-ebro",
+    "nombre": "Nuez de Ebro",
+    "osmId": 342429,
+    "poblacion": 888,
+    "latitude": 41.58409,
+    "longitude": -0.68481
+  },
+  {
+    "id": "olves",
+    "nombre": "Olvés",
+    "osmId": 342434,
+    "poblacion": 108,
+    "latitude": 41.22659,
+    "longitude": -1.66695
+  },
+  {
+    "id": "orcajo",
+    "nombre": "Orcajo",
+    "osmId": 342435,
+    "poblacion": 65,
+    "latitude": 41.10476,
+    "longitude": -1.50485
+  },
+  {
+    "id": "orera",
+    "nombre": "Orera",
+    "osmId": 342432,
+    "poblacion": 103,
+    "latitude": 41.30762,
+    "longitude": -1.46131
+  },
+  {
+    "id": "ores",
+    "nombre": "Orés",
+    "osmId": 342433,
+    "poblacion": 71,
+    "latitude": 42.25286,
+    "longitude": -1.01018
+  },
+  {
+    "id": "oseja",
+    "nombre": "Oseja",
+    "osmId": 342436,
+    "poblacion": 42,
+    "latitude": 41.60727,
+    "longitude": -1.69828
+  },
+  {
+    "id": "osera-de-ebro",
+    "nombre": "Osera de Ebro",
+    "osmId": 342437,
+    "poblacion": 444,
+    "latitude": 41.53512,
+    "longitude": -0.57319
+  },
+  {
+    "id": "paniza",
+    "nombre": "Paniza",
+    "osmId": 342777,
+    "poblacion": 570,
+    "latitude": 41.27048,
+    "longitude": -1.20192
+  },
+  {
+    "id": "paracuellos-de-jiloca",
+    "nombre": "Paracuellos de Jiloca",
+    "osmId": 342778,
+    "poblacion": 612,
+    "latitude": 41.29853,
+    "longitude": -1.64651
+  },
+  {
+    "id": "paracuellos-de-la-ribera",
+    "nombre": "Paracuellos de la Ribera",
+    "osmId": 342775,
+    "poblacion": 111,
+    "latitude": 41.41816,
+    "longitude": -1.55234
+  },
+  {
+    "id": "pastriz",
+    "nombre": "Pastriz",
+    "osmId": 342776,
+    "poblacion": 1321,
+    "latitude": 41.60821,
+    "longitude": -0.76227
+  },
+  {
+    "id": "pedrola",
+    "nombre": "Pedrola",
+    "osmId": 342782,
+    "poblacion": 3843,
+    "latitude": 41.76286,
+    "longitude": -1.26221
+  },
+  {
+    "id": "perdiguera",
+    "nombre": "Perdiguera",
+    "osmId": 342779,
+    "poblacion": 557,
+    "latitude": 41.74455,
+    "longitude": -0.60815
+  },
+  {
+    "id": "piedratajada",
+    "nombre": "Piedratajada",
+    "osmId": 342780,
+    "poblacion": 97,
+    "latitude": 42.12517,
+    "longitude": -0.78543
+  },
+  {
+    "id": "pina-de-ebro",
+    "nombre": "Pina de Ebro",
+    "osmId": 342786,
+    "poblacion": 2482,
+    "latitude": 41.52751,
+    "longitude": -0.38214
+  },
+  {
+    "id": "pinseque",
+    "nombre": "Pinseque",
+    "osmId": 342787,
+    "poblacion": 4597,
+    "latitude": 41.72996,
+    "longitude": -1.08361
+  },
+  {
+    "id": "plasencia-de-jalon",
+    "nombre": "Plasencia de Jalón",
+    "osmId": 346929,
+    "poblacion": 380,
+    "latitude": 41.68692,
+    "longitude": -1.26161
+  },
+  {
+    "id": "pleitas",
+    "nombre": "Pleitas",
+    "osmId": 346932,
+    "poblacion": 29,
+    "latitude": 41.71397,
+    "longitude": -1.20112
+  },
+  {
+    "id": "plenas",
+    "nombre": "Plenas",
+    "osmId": 346931,
+    "poblacion": 112,
+    "latitude": 41.11454,
+    "longitude": -0.95672
+  },
+  {
+    "id": "pomer",
+    "nombre": "Pomer",
+    "osmId": 346934,
+    "poblacion": 23,
+    "latitude": 41.63691,
+    "longitude": -1.85177
+  },
+  {
+    "id": "pozuel-de-ariza",
+    "nombre": "Pozuel de Ariza",
+    "osmId": 346933,
+    "poblacion": 15,
+    "latitude": 41.35582,
+    "longitude": -2.13256
+  },
+  {
+    "id": "pozuelo-de-aragon",
+    "nombre": "Pozuelo de Aragón",
+    "osmId": 346936,
+    "poblacion": 246,
+    "latitude": 41.74594,
+    "longitude": -1.38494
+  },
+  {
+    "id": "pradilla-de-ebro",
+    "nombre": "Pradilla de Ebro",
+    "osmId": 346935,
+    "poblacion": 572,
+    "latitude": 41.87036,
+    "longitude": -1.19285
+  },
+  {
+    "id": "puebla-de-alborton",
+    "nombre": "Puebla de Albortón",
+    "osmId": 346938,
+    "poblacion": 134,
+    "latitude": 41.39117,
+    "longitude": -0.84481
+  },
+  {
+    "id": "puendeluna",
+    "nombre": "Puendeluna",
+    "osmId": 343129,
+    "poblacion": 42,
+    "latitude": 42.15044,
+    "longitude": -0.78188
+  },
+  {
+    "id": "purujosa",
+    "nombre": "Purujosa",
+    "osmId": 343130,
+    "poblacion": 29,
+    "latitude": 41.69299,
+    "longitude": -1.76974
+  },
+  {
+    "id": "quinto",
+    "nombre": "Quinto",
+    "osmId": 343131,
+    "poblacion": 1889,
+    "latitude": 41.41469,
+    "longitude": -0.52568
+  },
+  {
+    "id": "remolinos",
+    "nombre": "Remolinos",
+    "osmId": 343132,
+    "poblacion": 1021,
+    "latitude": 41.84331,
+    "longitude": -1.17131
+  },
+  {
+    "id": "retascon",
+    "nombre": "Retascón",
+    "osmId": 343133,
+    "poblacion": 78,
+    "latitude": 41.16262,
+    "longitude": -1.38251
+  },
+  {
+    "id": "ricla",
+    "nombre": "Ricla",
+    "osmId": 343134,
+    "poblacion": 3095,
+    "latitude": 41.522,
+    "longitude": -1.39978
+  },
+  {
+    "id": "romanos",
+    "nombre": "Romanos",
+    "osmId": 343135,
+    "poblacion": 141,
+    "latitude": 41.1213,
+    "longitude": -1.28658
+  },
+  {
+    "id": "rueda-de-jalon",
+    "nombre": "Rueda de Jalón",
+    "osmId": 343127,
+    "poblacion": 323,
+    "latitude": 41.67477,
+    "longitude": -1.32864
+  },
+  {
+    "id": "ruesca",
+    "nombre": "Ruesca",
+    "osmId": 343128,
+    "poblacion": 70,
+    "latitude": 41.28128,
+    "longitude": -1.45897
+  },
+  {
+    "id": "sabinan",
+    "nombre": "Sabiñán",
+    "osmId": 342083,
+    "poblacion": 693,
+    "latitude": 41.44857,
+    "longitude": -1.55817
+  },
+  {
+    "id": "sadaba",
+    "nombre": "Sádaba",
+    "osmId": 347434,
+    "poblacion": 1284,
+    "latitude": 42.27237,
+    "longitude": -1.32367
+  },
+  {
+    "id": "salillas-de-jalon",
+    "nombre": "Salillas de Jalón",
+    "osmId": 347433,
+    "poblacion": 373,
+    "latitude": 41.56098,
+    "longitude": -1.3247
+  },
+  {
+    "id": "salvatierra-de-esca",
+    "nombre": "Salvatierra de Esca",
+    "osmId": 347432,
+    "poblacion": 186,
+    "latitude": 42.6917,
+    "longitude": -0.95974
+  },
+  {
+    "id": "samper-del-salz",
+    "nombre": "Samper del Salz",
+    "osmId": 347431,
+    "poblacion": 80,
+    "latitude": 41.2131,
+    "longitude": -0.83123
+  },
+  {
+    "id": "san-martin-de-la-virgen-de-moncayo",
+    "nombre": "San Martín de la Virgen de Moncayo",
+    "osmId": 347430,
+    "poblacion": 264,
+    "latitude": 41.83247,
+    "longitude": -1.78879
+  },
+  {
+    "id": "san-mateo-de-gallego",
+    "nombre": "San Mateo de Gállego",
+    "osmId": 347429,
+    "poblacion": 3495,
+    "latitude": 41.84603,
+    "longitude": -0.74018
+  },
+  {
+    "id": "santa-cruz-de-grio",
+    "nombre": "Santa Cruz de Grío",
+    "osmId": 347428,
+    "poblacion": 96,
+    "latitude": 41.37217,
+    "longitude": -1.42291
+  },
+  {
+    "id": "santa-cruz-de-moncayo",
+    "nombre": "Santa Cruz de Moncayo",
+    "osmId": 347427,
+    "poblacion": 123,
+    "latitude": 41.88359,
+    "longitude": -1.75783
+  },
+  {
+    "id": "santa-eulalia-de-gallego-santolaria-de-galligo",
+    "nombre": "Santa Eulalia de Gállego/Santolaria de Galligo",
+    "osmId": 347426,
+    "poblacion": 101,
+    "latitude": 42.27078,
+    "longitude": -0.78575
+  },
+  {
+    "id": "santed",
+    "nombre": "Santed",
+    "osmId": 347425,
+    "poblacion": 72,
+    "latitude": 41.03582,
+    "longitude": -1.51547
+  },
+  {
+    "id": "sastago",
+    "nombre": "Sástago",
+    "osmId": 342082,
+    "poblacion": 1068,
+    "latitude": 41.35169,
+    "longitude": -0.2795
+  },
+  {
+    "id": "sediles",
+    "nombre": "Sediles",
+    "osmId": 342080,
+    "poblacion": 109,
+    "latitude": 41.35741,
+    "longitude": -1.51513
+  },
+  {
+    "id": "sestrica",
+    "nombre": "Sestrica",
+    "osmId": 342081,
+    "poblacion": 325,
+    "latitude": 41.47708,
+    "longitude": -1.62467
+  },
+  {
+    "id": "sierra-de-luna",
+    "nombre": "Sierra de Luna",
+    "osmId": 342078,
+    "poblacion": 267,
+    "latitude": 42.04502,
+    "longitude": -0.9367
+  },
+  {
+    "id": "sigues",
+    "nombre": "Sigüés",
+    "osmId": 342079,
+    "poblacion": 72,
+    "latitude": 42.61761,
+    "longitude": -1.03095
+  },
+  {
+    "id": "sisamon",
+    "nombre": "Sisamón",
+    "osmId": 342076,
+    "poblacion": 50,
+    "latitude": 41.18205,
+    "longitude": -2.01427
+  },
+  {
+    "id": "sobradiel",
+    "nombre": "Sobradiel",
+    "osmId": 342077,
+    "poblacion": 1118,
+    "latitude": 41.74208,
+    "longitude": -1.02892
+  },
+  {
+    "id": "sos-del-rey-catolico",
+    "nombre": "Sos del Rey Católico",
+    "osmId": 342074,
+    "poblacion": 582,
+    "latitude": 42.45609,
+    "longitude": -1.23118
+  },
+  {
+    "id": "tabuenca",
+    "nombre": "Tabuenca",
+    "osmId": 342075,
+    "poblacion": 309,
+    "latitude": 41.67929,
+    "longitude": -1.52999
+  },
+  {
+    "id": "talamantes",
+    "nombre": "Talamantes",
+    "osmId": 346303,
+    "poblacion": 68,
+    "latitude": 41.72468,
+    "longitude": -1.67069
+  },
+  {
+    "id": "tarazona",
+    "nombre": "Tarazona",
+    "osmId": 346302,
+    "poblacion": 10872,
+    "latitude": 41.89325,
+    "longitude": -1.72025
+  },
+  {
+    "id": "tauste",
+    "nombre": "Tauste",
+    "osmId": 346305,
+    "poblacion": 6812,
+    "latitude": 41.93234,
+    "longitude": -1.18267
+  },
+  {
+    "id": "terrer",
+    "nombre": "Terrer",
+    "osmId": 346304,
+    "poblacion": 583,
+    "latitude": 41.3263,
+    "longitude": -1.72656
+  },
+  {
+    "id": "tierga",
+    "nombre": "Tierga",
+    "osmId": 346299,
+    "poblacion": 170,
+    "latitude": 41.61507,
+    "longitude": -1.5968
+  },
+  {
+    "id": "tobed",
+    "nombre": "Tobed",
+    "osmId": 346298,
+    "poblacion": 197,
+    "latitude": 41.34962,
+    "longitude": -1.3902
+  },
+  {
+    "id": "torralba-de-los-frailes",
+    "nombre": "Torralba de los Frailes",
+    "osmId": 346301,
+    "poblacion": 65,
+    "latitude": 41.01905,
+    "longitude": -1.67215
+  },
+  {
+    "id": "torralba-de-ribota",
+    "nombre": "Torralba de Ribota",
+    "osmId": 346300,
+    "poblacion": 158,
+    "latitude": 41.42409,
+    "longitude": -1.67511
+  },
+  {
+    "id": "torralbilla",
+    "nombre": "Torralbilla",
+    "osmId": 346296,
+    "poblacion": 39,
+    "latitude": 41.2178,
+    "longitude": -1.33408
+  },
+  {
+    "id": "torrehermosa",
+    "nombre": "Torrehermosa",
+    "osmId": 346295,
+    "poblacion": 69,
+    "latitude": 41.24228,
+    "longitude": -2.12381
+  },
+  {
+    "id": "torrelapaja",
+    "nombre": "Torrelapaja",
+    "osmId": 342412,
+    "poblacion": 30,
+    "latitude": 41.59103,
+    "longitude": -1.95055
+  },
+  {
+    "id": "torrellas",
+    "nombre": "Torrellas",
+    "osmId": 342413,
+    "poblacion": 248,
+    "latitude": 41.8957,
+    "longitude": -1.768
+  },
+  {
+    "id": "torres-de-berrellen",
+    "nombre": "Torres de Berrellén",
+    "osmId": 342414,
+    "poblacion": 1511,
+    "latitude": 41.81833,
+    "longitude": -1.08845
+  },
+  {
+    "id": "torrijo-de-la-canada",
+    "nombre": "Torrijo de la Cañada",
+    "osmId": 342415,
+    "poblacion": 187,
+    "latitude": 41.46685,
+    "longitude": -1.89952
+  },
+  {
+    "id": "tosos",
+    "nombre": "Tosos",
+    "osmId": 342408,
+    "poblacion": 172,
+    "latitude": 41.30597,
+    "longitude": -1.10943
+  },
+  {
+    "id": "trasmoz",
+    "nombre": "Trasmoz",
+    "osmId": 342409,
+    "poblacion": 88,
+    "latitude": 41.81691,
+    "longitude": -1.74914
+  },
+  {
+    "id": "trasobares",
+    "nombre": "Trasobares",
+    "osmId": 342410,
+    "poblacion": 124,
+    "latitude": 41.66239,
+    "longitude": -1.61993
+  },
+  {
+    "id": "uncastillo",
+    "nombre": "Uncastillo",
+    "osmId": 342411,
+    "poblacion": 594,
+    "latitude": 42.36101,
+    "longitude": -1.1466
+  },
+  {
+    "id": "undues-de-lerda",
+    "nombre": "Undués de Lerda",
+    "osmId": 342420,
+    "poblacion": 60,
+    "latitude": 42.57964,
+    "longitude": -1.15307
+  },
+  {
+    "id": "urrea-de-jalon",
+    "nombre": "Urrea de Jalón",
+    "osmId": 342421,
+    "poblacion": 430,
+    "latitude": 41.64879,
+    "longitude": -1.2306
+  },
+  {
+    "id": "urries",
+    "nombre": "Urriés",
+    "osmId": 346625,
+    "poblacion": 50,
+    "latitude": 42.5548,
+    "longitude": -1.10297
+  },
+  {
+    "id": "used",
+    "nombre": "Used",
+    "osmId": 346624,
+    "poblacion": 250,
+    "latitude": 41.02158,
+    "longitude": -1.58619
+  },
+  {
+    "id": "utebo",
+    "nombre": "Utebo",
+    "osmId": 346623,
+    "poblacion": 19135,
+    "latitude": 41.71795,
+    "longitude": -1.00352
+  },
+  {
+    "id": "val-de-san-martin",
+    "nombre": "Val de San Martín",
+    "osmId": 346629,
+    "poblacion": 56,
+    "latitude": 41.04525,
+    "longitude": -1.4509
+  },
+  {
+    "id": "valdehorna",
+    "nombre": "Valdehorna",
+    "osmId": 346622,
+    "poblacion": 29,
+    "latitude": 41.05654,
+    "longitude": -1.42517
+  },
+  {
+    "id": "valmadrid",
+    "nombre": "Valmadrid",
+    "osmId": 346628,
+    "poblacion": 113,
+    "latitude": 41.44524,
+    "longitude": -0.87505
+  },
+  {
+    "id": "valpalmas",
+    "nombre": "Valpalmas",
+    "osmId": 346627,
+    "poblacion": 123,
+    "latitude": 42.15489,
+    "longitude": -0.85354
+  },
+  {
+    "id": "valtorres",
+    "nombre": "Valtorres",
+    "osmId": 346626,
+    "poblacion": 68,
+    "latitude": 41.2971,
+    "longitude": -1.74496
+  },
+  {
+    "id": "velilla-de-ebro",
+    "nombre": "Velilla de Ebro",
+    "osmId": 346620,
+    "poblacion": 207,
+    "latitude": 41.38076,
+    "longitude": -0.37823
+  },
+  {
+    "id": "velilla-de-jiloca",
+    "nombre": "Velilla de Jiloca",
+    "osmId": 346619,
+    "poblacion": 92,
+    "latitude": 41.26826,
+    "longitude": -1.58857
+  },
+  {
+    "id": "vera-de-moncayo",
+    "nombre": "Vera de Moncayo",
+    "osmId": 341479,
+    "poblacion": 318,
+    "latitude": 41.82752,
+    "longitude": -1.68593
+  },
+  {
+    "id": "vierlas",
+    "nombre": "Vierlas",
+    "osmId": 341480,
+    "poblacion": 88,
+    "latitude": 41.93057,
+    "longitude": -1.68346
+  },
+  {
+    "id": "villadoz",
+    "nombre": "Villadoz",
+    "osmId": 341478,
+    "poblacion": 79,
+    "latitude": 41.16503,
+    "longitude": -1.2686
+  },
+  {
+    "id": "villafeliche",
+    "nombre": "Villafeliche",
+    "osmId": 341483,
+    "poblacion": 162,
+    "latitude": 41.18408,
+    "longitude": -1.49728
+  },
+  {
+    "id": "villafranca-de-ebro",
+    "nombre": "Villafranca de Ebro",
+    "osmId": 342040,
+    "poblacion": 836,
+    "latitude": 41.57576,
+    "longitude": -0.59672
+  },
+  {
+    "id": "villalba-de-perejil",
+    "nombre": "Villalba de Perejil",
+    "osmId": 342035,
+    "poblacion": 87,
+    "latitude": 41.33382,
+    "longitude": -1.55001
+  },
+  {
+    "id": "villalengua",
+    "nombre": "Villalengua",
+    "osmId": 341482,
+    "poblacion": 293,
+    "latitude": 41.41977,
+    "longitude": -1.86755
+  },
+  {
+    "id": "villamayor-de-gallego",
+    "nombre": "Villamayor de Gállego",
+    "osmId": 1809122,
+    "poblacion": 2845,
+    "latitude": 41.69433,
+    "longitude": -0.73196
+  },
+  {
+    "id": "villanueva-de-gallego",
+    "nombre": "Villanueva de Gállego",
+    "osmId": 341475,
+    "poblacion": 4843,
+    "latitude": 41.78608,
+    "longitude": -0.8666
+  },
+  {
+    "id": "villanueva-de-huerva",
+    "nombre": "Villanueva de Huerva",
+    "osmId": 341169,
+    "poblacion": 371,
+    "latitude": 41.35972,
+    "longitude": -1.03975
+  },
+  {
+    "id": "villanueva-de-jiloca",
+    "nombre": "Villanueva de Jiloca",
+    "osmId": 342018,
+    "poblacion": 73,
+    "latitude": 41.0818,
+    "longitude": -1.38488
+  },
+  {
+    "id": "villar-de-los-navarros",
+    "nombre": "Villar de los Navarros",
+    "osmId": 345734,
+    "poblacion": 147,
+    "latitude": 41.16983,
+    "longitude": -1.02031
+  },
+  {
+    "id": "villarreal-de-huerva",
+    "nombre": "Villarreal de Huerva",
+    "osmId": 345737,
+    "poblacion": 263,
+    "latitude": 41.21015,
+    "longitude": -1.26857
+  },
+  {
+    "id": "villarroya-de-la-sierra",
+    "nombre": "Villarroya de la Sierra",
+    "osmId": 345736,
+    "poblacion": 397,
+    "latitude": 41.48958,
+    "longitude": -1.78788
+  },
+  {
+    "id": "villarroya-del-campo",
+    "nombre": "Villarroya del Campo",
+    "osmId": 345739,
+    "poblacion": 70,
+    "latitude": 41.14505,
+    "longitude": -1.32726
+  },
+  {
+    "id": "vistabella",
+    "nombre": "Vistabella",
+    "osmId": 345738,
+    "poblacion": 50,
+    "latitude": 41.20914,
+    "longitude": -1.15796
+  },
+  {
+    "id": "zuera",
+    "nombre": "Zuera",
+    "osmId": 345733,
+    "poblacion": 8714,
+    "latitude": 41.90411,
+    "longitude": -0.78975
+  }
+]
