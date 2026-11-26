@@ -121,7 +121,7 @@ export const contacto = {
     },
   ],
   // Vacíos hasta tenerlos: se muestra un marcador
-  email: "",
+  email: "soportetaxic0@gmail.com",
   telefono: "",
 };
 
