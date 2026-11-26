@@ -1,6 +1,6 @@
 # TaxiCo
 
-> Oficio de siempre, herramientas de ahora. el taxi de tu provincia, en el móvil.
+> Oficio de siempre, herramientas de ahora. El taxi de tu provincia, en el móvil.
 
 TaxiCo es una app de movilidad rural para la provincia de Zaragoza. Conecta a los vecinos de los pueblos con taxistas locales con licencia.
 
