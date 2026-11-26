@@ -106,6 +106,13 @@ export default function Header({ enInicio }) {
               </a>
             </li>
           ))}
+          {/* También aquí, porque en móviles muy estrechos no cabe en la pastilla */}
+          <li>
+            <a className="menu-movil__contacto" href="#contacto" onClick={cerrarMenu}>
+              Contacto
+              <Icono nombre="flecha" tamano={22} />
+            </a>
+          </li>
         </ul>
       </div>
     </header>

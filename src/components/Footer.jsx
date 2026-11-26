@@ -23,7 +23,7 @@ export default function Footer() {
           </ul>
         </nav>
       </div>
-      <p className="contenedor pie__copy">TaxiCo · Comarca de Zaragoza · {new Date().getFullYear()}</p>
+      <p className="contenedor pie__copy">TaxiCo · Provincia de Zaragoza · {new Date().getFullYear()}</p>
     </footer>
   );
 }

@@ -1,16 +1,16 @@
 # Brief · TaxiCo
 
 > **Oficio de siempre, herramientas de ahora.**
-> El taxi de tu comarca, en el móvil.
+> El taxi de tu provincia, en el móvil.
 
 ## Qué hacemos
-TaxiCo es una app de movilidad rural que conecta a los vecinos de los pueblos con los taxistas de su zona. Permite pedir un taxi al momento, reservarlo con antelación y, cuando el taxi no compensa, compartir coche con vecinos que hacen el mismo trayecto. Nace en la **Comarca de Zaragoza**, fuera de la capital, y tiene vocación de crecer al resto de Aragón.
+TaxiCo es una app de movilidad rural que conecta a los vecinos de los pueblos con los taxistas de su zona. Permite pedir un taxi al momento, reservarlo con antelación y, cuando el taxi no compensa, compartir coche con vecinos que hacen el mismo trayecto. Nace en la **provincia de Zaragoza**, fuera de la capital, y tiene vocación de crecer al resto de Aragón.
 
 ## Para quién
 - **Usuario principal:** personas mayores de los pueblos que necesitan ir al médico o al hospital en Zaragoza. Un familiar puede reservar por ellas.
 - **Después:** jóvenes y trabajadores de esos mismos pueblos (estudios, ocio, polígonos).
 - **También:** personas en silla de ruedas o con movilidad reducida o discapacidad, y vecinos que viajan con su perro o su mascota.
-- **Socios clave:** taxistas rurales con licencia en la comarca, ayuntamientos y la comarca (que podrían subvencionar los viajes), y entidades de discapacidad como Fundación DFA y COCEMFE Aragón.
+- **Socios clave:** taxistas rurales con licencia en la provincia, ayuntamientos y la Diputación Provincial de Zaragoza (que podrían subvencionar los viajes), y entidades de discapacidad como Fundación DFA y COCEMFE Aragón.
 
 ## Tres servicios
 1. **Taxi al momento.** El vecino ve qué taxistas autorizados para recoger en su pueblo están disponibles ahora y pide uno en el acto.
@@ -23,7 +23,7 @@ TaxiCo es una app de movilidad rural que conecta a los vecinos de los pueblos co
 - **Acepta mascotas:** cada taxista indica si lleva animales de compañía, de qué tamaño y si necesitan transportín.
 
 ## Proyectos (propuesta, por validar)
-- **Piloto "Taxi al médico":** acuerdo con 5–10 taxistas de varios pueblos de la comarca para las reservas a hospitales de Zaragoza durante 3 meses, sin comisión.
+- **Piloto "Taxi al médico":** acuerdo con 5–10 taxistas de varios pueblos de la provincia para las reservas a hospitales de Zaragoza durante 3 meses, sin comisión.
 - **Piloto en barrios rurales de Zaragoza** (Montañana, Peñaflor, Garrapinillos, Casetas…), con el Servicio de Movilidad municipal para gestionar los viajes de taxi que ya subvenciona el Ayuntamiento.
 - **Programa Ruta ZAC (Zaragoza Activa):** entrar en la próxima convocatoria para validar el modelo de negocio.
 

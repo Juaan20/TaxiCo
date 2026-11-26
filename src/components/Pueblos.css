@@ -35,3 +35,9 @@
   background: var(--amarillo-claro);
   transform: translateY(-3px) rotate(-1.5deg);
 }
+
+/* Móviles: etiquetas más juntas para que entren varias por línea */
+@media (max-width: 30rem) {
+  .pueblos__lista { gap: 0.45rem; }
+  .pueblos__lista li { padding: 0.4rem 0.85rem; }
+}

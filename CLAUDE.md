@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project status
 
-The repository holds the product brief ([brief-taxico.md](brief-taxico.md)) and the presentation website, a React app built with Vite. The mobile app itself has not started; the brief suggests Flutter or Kotlin plus a backend (API, database, taxi-driver panel). [web-estatica/](web-estatica/) is the archived previous HTML version of the site; don't edit it.
+The repository holds the product brief ([brief-taxico.md](brief-taxico.md)) and the presentation website, a React app built with Vite. The mobile app itself has not started; the brief suggests Flutter or Kotlin plus a backend (API, database, taxi-driver panel). A first Expo (React Native) prototype lives in [app-movil/](app-movil/). [web-estatica/](web-estatica/) is the archived previous HTML version of the site; don't edit it.
 
 ## Commands
 
@@ -13,7 +13,9 @@ The repository holds the product brief ([brief-taxico.md](brief-taxico.md)) and 
 - `npm run build`: production build into `dist/` (relative paths, so it works from any folder).
 - `npm run preview`: serve the production build.
 
-There is no linter or test suite. Check changes in the browser at desktop and 390 px mobile width, and with `prefers-reduced-motion: reduce`.
+There is no linter or test suite. Check changes in the browser at desktop, at phone widths from 280 px (folded phones) to 430 px, in landscape (~667×375), and with `prefers-reduced-motion: reduce`. Nothing may overflow horizontally at any width.
+
+Responsive notes: the hero is two columns only from 64rem. Below that it stacks, and below 36rem the hero buttons go full width. The phone illustration (`.escena`) is designed at 23rem and scaled with CSS `zoom` steps on narrow screens; scale it as a whole rather than resizing its parts. Below 19.5rem the header pill hides "Contacto", which stays reachable in the mobile menu.
 
 ## Website architecture
 
@@ -29,7 +31,7 @@ There is no linter or test suite. Check changes in the browser at desktop and 39
 
 ## What TaxiCo is
 
-A rural mobility app for the Comarca de Zaragoza (Aragón, Spain), outside the city itself. It connects village residents with licensed local taxi drivers. Read the brief before making product or design decisions. The points below are the ones that should shape code.
+A rural mobility app for the province of Zaragoza (Aragón, Spain), outside the city itself, which is a drop-off destination only. It connects village residents with licensed local taxi drivers. Read the brief before making product or design decisions. The points below are the ones that should shape code.
 
 ### Three services, kept separate
 1. **Taxi al momento**: on-demand taxi. Shows drivers who are authorised to pick up in the user's village and are available now.
