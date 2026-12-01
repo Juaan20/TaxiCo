@@ -15,6 +15,7 @@ Probarlo:   uv run mcp dev servidor.py        (abre el MCP Inspector)
 """
 import json
 import os
+import unicodedata
 from html import escape
 from pathlib import Path
 from typing import Annotated
@@ -58,29 +59,56 @@ def _estado(m: dict) -> str:
 
 
 @mcp.tool(name="ver_bandeja", description=(
-    "Lista los mensajes que han llegado por el formulario de contacto de la web: id, nombre, asunto, tipo, si es urgente y si ya tiene respuesta. "
+    "Lista los mensajes que han llegado por el formulario de contacto de la web de TaxiCo, la app de taxi rural de la provincia de Zaragoza: "
+    "vecinos que piden un viaje o un precio, familiares que reservan por una persona mayor, taxistas que quieren apuntarse, ayuntamientos y spam. "
+    "Por cada mensaje da id, nombre, asunto, tipo, si es urgente y si ya tiene respuesta. "
     "Úsala al empezar y siempre antes de clasificar o responder, para saber qué ids existen. "
     "No la uses para leer un mensaje entero: no devuelve su texto (para eso está el resource bandeja://mensaje/{id}). "
     "Con estado filtra por nuevos, clasificados o con_respuesta; sin estado, devuelve todos."))
 def ver_bandeja(estado: Annotated[str | None, Field(description="nuevos, clasificados o con_respuesta; vacío para ver todos")] = None) -> str:
     if estado is not None and estado not in ESTADOS:
         raise ValueError(f"El estado «{estado}» no existe. Usa uno de estos: {', '.join(ESTADOS)}, o déjalo vacío")
-    lineas = [
-        f"{m['id']} · {m['nombre']} · «{m['asunto']}» · tipo: {m['tipo'] or 'sin clasificar'}"
-        f"{' · URGENTE' if m['urgente'] else ''} · respuesta: {'sí' if m['respuesta'] else 'no'}"
-        for m in _leer() if estado is None or _estado(m) == estado]
+    lineas = [_linea(m) for m in _leer() if estado is None or _estado(m) == estado]
     return "\n".join(lineas) or "No hay mensajes en ese estado."
 
 
+def _linea(m: dict) -> str:
+    return (f"{m['id']} · {m['nombre']} · «{m['asunto']}» · tipo: {m['tipo'] or 'sin clasificar'}"
+            f"{' · URGENTE' if m['urgente'] else ''} · respuesta: {'sí' if m['respuesta'] else 'no'}")
+
+
+def _sin_tildes(texto: str) -> str:
+    # «Gállego» y «gallego» quedan iguales: así se encuentra aunque se escriba sin tilde
+    return "".join(c for c in unicodedata.normalize("NFD", texto.casefold()) if not unicodedata.combining(c))
+
+
+@mcp.tool(name="buscar_mensajes", description=(
+    "Busca en la bandeja de TaxiCo los mensajes que contienen una palabra en el asunto, el texto o el nombre: "
+    "un pueblo (Zuera, Utebo…), un servicio (Vecinos, reserva), «perro», «silla»… No distingue mayúsculas ni tildes. "
+    "Úsala para ver todo lo que llega de un mismo pueblo o sobre un mismo tema antes de clasificar o responder. "
+    "No la uses para ver toda la bandeja (para eso está ver_bandeja) ni para leer un mensaje entero (resource bandeja://mensaje/{id}). "
+    "Devuelve una línea por mensaje, como ver_bandeja, o un aviso si no hay ninguno."))
+def buscar_mensajes(palabra: str = Field(description="Palabra o trozo de frase que buscar, por ejemplo Zuera o perro")) -> str:
+    if not palabra.strip():
+        raise ValueError("La palabra está vacía. Escribe qué quieres buscar, por ejemplo un pueblo")
+    buscada = _sin_tildes(palabra.strip())
+    lineas = [_linea(m) for m in _leer()
+              if buscada in _sin_tildes(f"{m['asunto']} {m['texto']} {m['nombre']}")]
+    return "\n".join(lineas) or f"Ningún mensaje habla de «{palabra.strip()}»."
+
+
 @mcp.tool(name="clasificar", description=(
-    "Marca un mensaje con su tipo (presupuesto, duda, colaboracion o spam) y dice si es urgente. "
+    "Marca un mensaje de la bandeja de TaxiCo con su tipo y dice si es urgente. "
+    "Tipos: presupuesto (pide precio o un viaje concreto, al momento o programado), duda (cómo funciona TaxiCo, TaxiCo Vecinos, accesibilidad, mascotas…), "
+    "colaboracion (un taxista que quiere apuntarse, un ayuntamiento o una asociación) o spam (publicidad o engaños). "
+    "Es urgente si el viaje es para hoy o mañana, o si alguien se puede quedar sin transporte. "
     "Úsala cuando ya hayas leído el mensaje y sepas de qué trata; si no sabes el id, llama antes a ver_bandeja. "
     "No responde al cliente ni borra el mensaje. "
     "Devuelve una línea con lo que ha cambiado, o un error que dice qué corregir."))
 def clasificar(
     id: int = Field(description="Id del mensaje, tal como sale en ver_bandeja"),
     tipo: str = Field(description="presupuesto, duda, colaboracion o spam"),
-    urgente: Annotated[bool, Field(description="True si el cliente tiene prisa")] = False,
+    urgente: Annotated[bool, Field(description="True si el viaje es para hoy o mañana, o alguien se puede quedar sin transporte")] = False,
 ) -> str:
     if tipo not in TIPOS:
         raise ValueError(f"El tipo «{tipo}» no existe. Usa uno de estos: {', '.join(TIPOS)}")
@@ -92,9 +120,10 @@ def clasificar(
 
 
 @mcp.tool(name="guardar_respuesta", description=(
-    "Guarda un borrador de respuesta dentro de un mensaje de la bandeja. "
-    "Úsala cuando haya que preparar la respuesta a un cliente, después de leer su mensaje. "
-    "No envía nada: ni correo ni mensaje, solo deja el texto para que una persona lo revise y lo envíe. "
+    "Guarda un borrador de respuesta dentro de un mensaje de la bandeja de TaxiCo. "
+    "Úsala cuando haya que preparar la respuesta a un vecino, un taxista o una entidad, después de leer su mensaje. "
+    "No envía nada: ni correo ni mensaje, solo deja el texto para que alguien del equipo de TaxiCo lo revise y lo envíe. "
+    "No confirma viajes ni reservas: eso lo hace el taxista. No escribas en el borrador el motivo médico de un viaje. "
     "Devuelve «Borrador guardado», o un error que dice qué corregir."))
 def guardar_respuesta(
     id: int = Field(description="Id del mensaje al que se responde"),
@@ -108,9 +137,32 @@ def guardar_respuesta(
     return f"Borrador guardado en el mensaje {id}"
 
 
+@mcp.tool(name="editar_mensaje", description=(
+    "Corrige los datos de contacto de un mensaje de la bandeja de TaxiCo: nombre, correo o asunto. "
+    "Úsala cuando un dato está mal escrito, por ejemplo un correo con una errata o un nombre incompleto que alguien del equipo ha confirmado por teléfono. "
+    "Cambia solo los campos que le pases; los demás se quedan igual. "
+    "No cambia el texto que escribió el vecino, ni el tipo ni la respuesta (para eso están clasificar y guardar_respuesta). "
+    "Devuelve qué campos ha cambiado, o un error que dice qué corregir."))
+def editar_mensaje(
+    id: int = Field(description="Id del mensaje, tal como sale en ver_bandeja"),
+    nombre: Annotated[str | None, Field(description="Nombre corregido; vacío para dejarlo igual")] = None,
+    correo: Annotated[str | None, Field(description="Correo corregido; vacío para dejarlo igual")] = None,
+    asunto: Annotated[str | None, Field(description="Asunto corregido; vacío para dejarlo igual")] = None,
+) -> str:
+    cambios = {k: v.strip() for k, v in {"nombre": nombre, "correo": correo, "asunto": asunto}.items() if v and v.strip()}
+    if not cambios:
+        raise ValueError("No has pasado ningún dato. Escribe al menos uno: nombre, correo o asunto")
+    if "correo" in cambios and "@" not in cambios["correo"]:
+        raise ValueError(f"El correo «{cambios['correo']}» no parece válido: le falta la @")
+    mensajes = _leer()
+    _mensaje(mensajes, id).update(cambios)
+    _guardar(mensajes)
+    return f"Mensaje {id} editado: {', '.join(cambios)}"
+
+
 @mcp.tool(name="publicar_bandeja", description=(
     "Genera bandeja.html, un tablero con los mensajes en tres columnas: nuevos, clasificados y con respuesta. "
-    "Úsala después de clasificar o de guardar respuestas, para que el tablero de la web se actualice. "
+    "Úsala después de clasificar o de guardar respuestas, para que el equipo de TaxiCo vea el tablero actualizado. "
     "No cambia ningún mensaje y no envía nada. "
     "Devuelve la ruta del archivo generado."))
 def publicar_bandeja() -> str:
