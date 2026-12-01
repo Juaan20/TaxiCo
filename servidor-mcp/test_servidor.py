@@ -22,9 +22,23 @@ def error(fn, *args, **kwargs):
     raise AssertionError("tenía que dar error")
 
 
-# Carga y lista las 4 tools
+# Carga y lista las 6 tools
 assert sorted(t.name for t in asyncio.run(servidor.mcp.list_tools())) == [
-    "clasificar", "guardar_respuesta", "publicar_bandeja", "ver_bandeja"]
+    "buscar_mensajes", "clasificar", "editar_mensaje", "guardar_respuesta", "publicar_bandeja", "ver_bandeja"]
+
+# buscar_mensajes: sin distinguir mayúsculas ni tildes; aviso si no hay nada; error si está vacía
+assert servidor.buscar_mensajes("zuera").startswith("1 ·")
+assert servidor.buscar_mensajes("GALLEGO").startswith("8 ·")
+assert "Ningún mensaje" in servidor.buscar_mensajes("Teruel")
+error(servidor.buscar_mensajes, "  ")
+
+# editar_mensaje: cambia solo lo que se pasa; errores si no se pasa nada o el correo no tiene @
+texto_antes = json.loads(servidor.mensaje(3))["texto"]
+assert servidor.editar_mensaje(3, correo="asuncion.baquero@example.com") == "Mensaje 3 editado: correo"
+m = json.loads(servidor.mensaje(3))
+assert (m["correo"], m["nombre"], m["texto"]) == ("asuncion.baquero@example.com", "Asunción Baquero", texto_antes)
+assert "ningún dato" in error(servidor.editar_mensaje, 3)
+assert "@" in error(servidor.editar_mensaje, 3, correo="asuncion.example.com")
 
 # Al principio todo está sin clasificar
 assert len(servidor.ver_bandeja("nuevos").splitlines()) == 8
