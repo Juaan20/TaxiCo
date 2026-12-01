@@ -56,3 +56,5 @@ A rural mobility app for the province of Zaragoza (Aragón, Spain), outside the 
 - All user-facing copy is in Spanish. Use a friendly, plain, local tone: address the user as *tú*, keep sentences short, and avoid jargon and anglicisms. Lead with trust ("tu taxista de siempre") rather than technology. In driver-facing copy, talk about getting more rides without changing how they work, never about "modernizing".
 - For any copy, use the `voz-taxico` skill ([.claude/skills/voz-taxico/SKILL.md](.claude/skills/voz-taxico/SKILL.md)). It sets how much Aragonese (*mañico*) flavour each context allows; buttons, errors, legal text, dates and addresses get none.
 - Proposed palette (not final): primary `#F2B705` (taxi yellow), accent `#C8102E` (Aragonese red), text and dark backgrounds `#2B2B2B`, background `#FAF7F0`.
+
+@servidor-mcp/CLAUDE.md

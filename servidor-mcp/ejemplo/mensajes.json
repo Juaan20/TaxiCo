@@ -1,0 +1,90 @@
+[
+  {
+    "id": 1,
+    "nombre": "Mari Carmen Lasheras",
+    "correo": "mcarmen@example.com",
+    "fecha": "2026-11-23",
+    "asunto": "Presupuesto para la web de mi peluquería",
+    "texto": "Hola, tengo una peluquería en el barrio de Delicias y no tengo web. Me gustaría una con los precios, fotos y un botón para pedir cita. ¿Cuánto costaría y cuánto tardáis?",
+    "tipo": null,
+    "urgente": false,
+    "respuesta": null
+  },
+  {
+    "id": 2,
+    "nombre": "Joaquín Bernad",
+    "correo": "joaquin@example.com",
+    "fecha": "2026-11-24",
+    "asunto": "Necesito la web antes del viernes",
+    "texto": "Buenas. Inauguro mi panadería el viernes y necesito una web sencilla con el horario y la dirección. Pago lo que haga falta si llegáis a tiempo. ¿Podéis hacerlo?",
+    "tipo": null,
+    "urgente": false,
+    "respuesta": null
+  },
+  {
+    "id": 3,
+    "nombre": "Elena Sanz",
+    "correo": "elena@example.com",
+    "fecha": "2026-11-24",
+    "asunto": "¿Se puede cambiar el texto yo sola?",
+    "texto": "Ya tengo la web que me hicisteis. ¿Puedo cambiar yo los textos y las fotos sin llamaros cada vez? No sé nada de programar.",
+    "tipo": null,
+    "urgente": false,
+    "respuesta": null
+  },
+  {
+    "id": 4,
+    "nombre": "Pablo Ortigosa",
+    "correo": "pablo@example.com",
+    "fecha": "2026-11-25",
+    "asunto": "Colaboración con nuestra tienda de bicis",
+    "texto": "Hola, somos una tienda de bicicletas del Actur. Nos gusta cómo trabajáis. ¿Os apetece que hagamos algo juntos: vosotros la web de nuestros clientes y nosotros un descuento para los vuestros?",
+    "tipo": null,
+    "urgente": false,
+    "respuesta": null
+  },
+  {
+    "id": 5,
+    "nombre": "Premios Online",
+    "correo": "premios@example.com",
+    "fecha": "2026-11-25",
+    "asunto": "¡¡GANA 5.000 EUROS HOY!!",
+    "texto": "<b>Enhorabuena</b>, has sido elegido. Entra ya en <a href=\"http://premio-gratis.example.com\">premio-gratis.example.com</a> y reclama tu dinero antes de que caduque.",
+    "tipo": null,
+    "urgente": false,
+    "respuesta": null
+  },
+  {
+    "id": 6,
+    "nombre": "Raúl Mena",
+    "correo": "raul@example.com",
+    "fecha": "2026-11-26",
+    "asunto": "Pregunta sobre vuestros servicios",
+    "texto": "Hola, me gusta vuestra web. ¿Hacéis también el mantenimiento mensual? Mi web la hizo otra empresa y ya no contesta. ¿Qué incluye y cuánto cuesta? Gracias y un saludo.",
+    "tipo": null,
+    "urgente": false,
+    "respuesta": null
+  },
+  {
+    "id": 7,
+    "nombre": "Lucía Gracia",
+    "correo": "lucia@example.com",
+    "fecha": "2026-11-27",
+    "asunto": "Presupuesto: web con tienda para mi floristería",
+    "texto": "Buenos días. Tengo una floristería y quiero vender ramos por internet con envío a domicilio en Zaragoza. ¿Cuánto cuesta una web con tienda? No tengo prisa.",
+    "tipo": null,
+    "urgente": false,
+    "respuesta": null
+  },
+  {
+    "id": 8,
+    "nombre": "Diego Ferrer",
+    "correo": "diego@example.com",
+    "fecha": "2026-11-28",
+    "asunto": "¿Hacéis webs que se vean bien en el móvil?",
+    "texto": "Mi bar tiene más clientes que miran el menú desde el móvil. ¿Vuestras webs se ven bien en un móvil pequeño? ¿Y el menú se puede cambiar cada semana?",
+    "tipo": null,
+    "urgente": false,
+    "respuesta": null
+  }
+]
