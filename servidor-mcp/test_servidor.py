@@ -22,9 +22,16 @@ def error(fn, *args, **kwargs):
     raise AssertionError("tenía que dar error")
 
 
-# Carga y lista las 6 tools
+# Carga y lista las 7 tools
 assert sorted(t.name for t in asyncio.run(servidor.mcp.list_tools())) == [
-    "buscar_mensajes", "clasificar", "editar_mensaje", "guardar_respuesta", "publicar_bandeja", "ver_bandeja"]
+    "buscar_docs", "buscar_mensajes", "clasificar", "editar_mensaje", "guardar_respuesta", "publicar_bandeja", "ver_bandeja"]
+
+# buscar_docs: con un buscador de mentira (el test no usa red ni claves); aviso si no hay nada; error si está vacía
+servidor.buscar_en_manual = lambda pregunta: [{"cita": "manual/x.md#Tema", "texto": "Tema\ncuerpo"}]
+assert servidor.buscar_docs("¿qué?") == "[manual/x.md#Tema]\nTema\ncuerpo"
+servidor.buscar_en_manual = lambda pregunta: []
+assert "No está en la documentación" in servidor.buscar_docs("¿nada?")
+error(servidor.buscar_docs, "  ")
 
 # buscar_mensajes: sin distinguir mayúsculas ni tildes; aviso si no hay nada; error si está vacía
 assert servidor.buscar_mensajes("zuera").startswith("1 ·")
