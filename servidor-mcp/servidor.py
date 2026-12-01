@@ -15,6 +15,7 @@ Probarlo:   uv run mcp dev servidor.py        (abre el MCP Inspector)
 """
 import json
 import os
+import sys
 import unicodedata
 from html import escape
 from pathlib import Path
@@ -27,6 +28,8 @@ from pydantic import Field
 mcp = FastMCP("startup", log_level="ERROR")
 
 AQUI = Path(__file__).resolve().parent
+sys.path.insert(0, str(AQUI / "rag"))
+from buscar import buscar as buscar_en_manual  # noqa: E402  (el RAG de la práctica 2: lee indice.json)
 TIPOS = ("presupuesto", "duda", "colaboracion", "spam")
 ESTADOS = ("nuevos", "clasificados", "con_respuesta")
 
@@ -170,6 +173,22 @@ def publicar_bandeja() -> str:
     salida.parent.mkdir(parents=True, exist_ok=True)
     salida.write_text(_html(_leer()), encoding="utf-8")
     return str(salida)
+
+
+@mcp.tool(name="buscar_docs", description=(
+    "Busca en el manual y la documentación de TaxiCo (carpeta manual/) los trozos que responden a una pregunta, y devuelve cada uno con su cita archivo#encabezado. "
+    "Úsala cuando te pregunten cómo funciona algo de TaxiCo (la zona de servicio, TaxiCo Para Todos, TaxiCo Vecinos, reservar por otra persona) "
+    "o una norma del manual (vacaciones, permisos, herramientas), antes de responder con tus propias palabras. "
+    "No la uses para ver o clasificar los mensajes de la bandeja (para eso están ver_bandeja y buscar_mensajes). "
+    "Responde solo con lo que devuelva y cita la fuente; si dice que no está en la documentación, di que no lo sabes. "
+    "Devuelve hasta 4 trozos con su cita, o «No está en la documentación del proyecto»."))
+def buscar_docs(pregunta: str = Field(description="La pregunta, con tus palabras, por ejemplo: ¿cuántos días me dan por mudanza?")) -> str:
+    if not pregunta.strip():
+        raise ValueError("La pregunta está vacía. Escribe qué quieres saber del manual")
+    trozos = buscar_en_manual(pregunta.strip())
+    if not trozos:
+        return "No está en la documentación del proyecto."
+    return "\n\n".join(f"[{t['cita']}]\n{t['texto']}" for t in trozos)
 
 
 @mcp.resource("bandeja://mensaje/{id}", mime_type="application/json")
