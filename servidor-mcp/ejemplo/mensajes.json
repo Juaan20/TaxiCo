@@ -1,0 +1,90 @@
+[
+  {
+    "id": 1,
+    "nombre": "Pilar Gracia",
+    "correo": "pilar.gracia@example.com",
+    "fecha": "2026-11-25",
+    "asunto": "Precio de ir y volver a Zaragoza cada martes",
+    "texto": "Hola. Mi madre vive en Zuera y tiene que ir al hospital Miguel Servet todos los martes por la mañana. Yo trabajo y no puedo llevarla. ¿Cuánto costaría el viaje de ida y vuelta cada semana? ¿Puedo reservarlo yo por ella?",
+    "tipo": null,
+    "urgente": false,
+    "respuesta": null
+  },
+  {
+    "id": 2,
+    "nombre": "Javier Lorente",
+    "correo": "javier.lorente@example.com",
+    "fecha": "2026-11-26",
+    "asunto": "Mañana a las 6:30 a la estación Delicias",
+    "texto": "Buenas. Mañana cojo el AVE de las 7:15 en Delicias y se me ha estropeado el coche. Vivo en Alfajarín. ¿Me podéis recoger a las 6:30 y cuánto me costaría? Si no llego, pierdo el tren.",
+    "tipo": null,
+    "urgente": false,
+    "respuesta": null
+  },
+  {
+    "id": 3,
+    "nombre": "Asunción Baquero",
+    "correo": "asun.baquero@example.com",
+    "fecha": "2026-11-26",
+    "asunto": "No sé usar bien el móvil",
+    "texto": "Buenos días. Tengo 81 años y el móvil lo uso solo para llamar. ¿Puedo pedir el taxi llamando por teléfono, como siempre, o tengo que hacerlo con la aplicación?",
+    "tipo": null,
+    "urgente": false,
+    "respuesta": null
+  },
+  {
+    "id": 4,
+    "nombre": "Daniel Royo",
+    "correo": "daniel.royo@example.com",
+    "fecha": "2026-11-27",
+    "asunto": "¿Admitís perros de asistencia?",
+    "texto": "Hola. Voy siempre con mi perra guía, Luna. Alguna vez un taxista me ha puesto pegas para subirla. ¿Con vosotros me la admitirán en cualquier taxi o tengo que buscar uno especial?",
+    "tipo": null,
+    "urgente": false,
+    "respuesta": null
+  },
+  {
+    "id": 5,
+    "nombre": "Ayuntamiento de La Puebla de Alfindén",
+    "correo": "servicios.sociales@example.com",
+    "fecha": "2026-11-27",
+    "asunto": "Dar a conocer TaxiCo entre nuestros mayores",
+    "texto": "Buenas tardes. Desde Servicios Sociales nos gustaría colaborar con vosotros para que los mayores del pueblo conozcan TaxiCo. Podríamos hacer una charla en el hogar del jubilado. ¿Os interesa? ¿Cuándo podríamos hablarlo?",
+    "tipo": null,
+    "urgente": false,
+    "respuesta": null
+  },
+  {
+    "id": 6,
+    "nombre": "Miguel Ángel Lacasa",
+    "correo": "mangel.lacasa@example.com",
+    "fecha": "2026-11-28",
+    "asunto": "Soy taxista en Utebo y quiero apuntarme",
+    "texto": "Hola. Tengo licencia de taxi en Utebo desde hace 15 años. Entre semana tengo muchas horas paradas. ¿Cómo me apunto a TaxiCo para tener más viajes? ¿Tengo que cambiar algo de cómo trabajo ahora?",
+    "tipo": null,
+    "urgente": false,
+    "respuesta": null
+  },
+  {
+    "id": 7,
+    "nombre": "TopPosition Marketing",
+    "correo": "ofertas@example.com",
+    "fecha": "2026-11-29",
+    "asunto": "¡¡Primeros en Google en 24 horas!!",
+    "texto": "Estimado cliente: le garantizamos el primer puesto en Google en solo 24 horas por 99 € al mes. Oferta válida solo hoy. Pague ahora con el enlace adjunto y empiece a recibir miles de visitas.",
+    "tipo": null,
+    "urgente": false,
+    "respuesta": null
+  },
+  {
+    "id": 8,
+    "nombre": "Rosa Ibáñez",
+    "correo": "rosa.ibanez@example.com",
+    "fecha": "2026-11-30",
+    "asunto": "¿Cómo funciona TaxiCo Vecinos?",
+    "texto": "Hola. Vivo en Villanueva de Gállego y voy a Zaragoza casi todos los días en coche. Me han dicho que con TaxiCo Vecinos puedo llevar a otros vecinos. ¿Cómo funciona? ¿Cuánto se paga y quién pone el precio?",
+    "tipo": null,
+    "urgente": false,
+    "respuesta": null
+  }
+]
