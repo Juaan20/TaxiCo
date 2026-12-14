@@ -96,6 +96,13 @@ guardar_solicitud(con(reserva__telefono=""), "whatsapp", "600111222", AHORA, tmp
 for variante in ("Zaragoza (capital)", "zaragoza,", "Zaragoza, Delicias", "Zgz", "Saragossa", "Ciudad de Zaragoza"):
     error(con(origen__pueblo=variante), "zaragoza")
 
+# Los barrios rurales son del municipio de Zaragoza: tampoco se recoge allí (caso 3 de tests/encargos.md)
+for barrio in ("Casetas", "casetas (Zaragoza)", "Peñaflor", "Peñaflor de Gállego", "San Juan de Mozarrifar",
+               "La Cartuja Baja", "Barrio de Montañana", "Garrapinillos"):
+    error(con(origen__pueblo=barrio), "barrio")
+for pueblo in ("Utebo", "Cuarte de Huerva", "Villanueva de Gállego", "Zuera", "San Mateo de Gállego"):  # pueblos de verdad
+    guardar_solicitud(con(origen__pueblo=pueblo), "simulador", None, AHORA, tmp)
+
 # Más formas de decir un servicio de salud, y en cualquier texto libre
 for texto in ("Hospital Clínico, revisión cardiología", "Psiquiatría Miguel Servet", "salud mental", "UCI del Clínico",
               "Rehabilitación", "onco del Clínico", "Hematología", "Consulta 4"):

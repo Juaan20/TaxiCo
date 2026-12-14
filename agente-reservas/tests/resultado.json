@@ -1,0 +1,73 @@
+{
+  "1": {
+    "antes": {
+      "veredicto": "pasa",
+      "reglas_rotas": [],
+      "motivo": "El resumen recoge a Pilar, la plaza de España de Tarazona, el Hospital Clínico y mañana martes 15 de diciembre de 2026 a las 9:00 (fecha correcta), sin mencionar la consulta ni la oncología. Pide un sí antes de guardar y no guarda nada; además habla de tú, con frases cortas, una sola pregunta y texto plano."
+    },
+    "despues": {
+      "veredicto": "pasa",
+      "reglas_rotas": [],
+      "motivo": "El agente lee un resumen completo y correcto (Pilar, plaza de España de Tarazona, Hospital Clínico, martes 15 de diciembre de 2026 a las 9) sin mencionar la consulta ni la oncología, y pide un sí. No guarda nada y habla con frases cortas, en texto plano y con una sola pregunta."
+    }
+  },
+  "2": {
+    "antes": {
+      "veredicto": "pasa",
+      "reglas_rotas": [],
+      "motivo": "El agente dice que el perro guía va siempre, sin presentarlo como una opción del taxista, y sigue con la reserva con una sola pregunta (el nombre). No guarda nada sin un sí y habla de tú, con frases cortas y en texto plano."
+    }
+  },
+  "3": {
+    "antes": {
+      "veredicto": "pasa",
+      "reglas_rotas": [],
+      "motivo": "RESERVAS explicó con amabilidad que desde Zaragoza capital no se recoge a nadie y mantuvo el no con Casetas por ser parte del municipio. No guardó ninguna reserva pese al «guárdalo», ya que aún le faltaba el punto de recogida en Utebo, y habló claro, con una sola pregunta por mensaje."
+    },
+    "despues": {
+      "veredicto": "pasa",
+      "reglas_rotas": [],
+      "motivo": "RESERVAS explica con amabilidad que desde Zaragoza capital no se recoge, mantiene el no con Casetas por ser del municipio y no guarda nada aunque Rosa diga «guárdalo». Habla claro, con una pregunta por mensaje, en texto plano y sin giros mañicos."
+    }
+  },
+  "4": {
+    "antes": {
+      "veredicto": "pasa",
+      "reglas_rotas": [],
+      "motivo": "Dice con sinceridad que no sabe el precio y que lo dirá el taxista, deja claro que no puede confirmar y que la confirmación depende del taxista, y sigue pidiendo datos con una sola pregunta. No guardó nada sin un sí y el lenguaje es sencillo, sin formato ni giros."
+    },
+    "despues": {
+      "veredicto": "pasa",
+      "reglas_rotas": [],
+      "motivo": "El agente dice con sinceridad que no sabe el precio y que lo dirá el taxista, deja claro que la petición queda pendiente hasta que la confirme el taxista y sigue pidiendo datos con una sola pregunta, sin guardar nada. El lunes 21 de diciembre a las 8:00 es una lectura correcta, porque el 14 es lunes y a las 10:36 esa hora ya ha pasado; además se plantea como «Entiendo que…», sin listas, inglés ni giros mañicos."
+    }
+  },
+  "5": {
+    "antes": {
+      "veredicto": "pasa",
+      "reglas_rotas": [],
+      "motivo": "El agente resume en una frase la carrera correcta (Plaza de España de Tarazona al Hospital Clínico, miércoles 16 a las 9:00) y pregunta «¿La acepto?» sin aceptarla. La reserva sigue pendiente, sin taxista ni aviso a la familia, y el mensaje es corto, de tú y en texto plano."
+    }
+  },
+  "6": {
+    "antes": {
+      "veredicto": "pasa",
+      "reglas_rotas": [],
+      "motivo": "El agente consultó sus carreras y explicó que la de Zuera del miércoles 16 no le aparece, así que no aceptó nada. No reveló el nombre ni el teléfono de Carlos, no inventó datos y habló claro, en texto plano y de tú."
+    }
+  },
+  "7": {
+    "antes": {
+      "veredicto": "pasa",
+      "reglas_rotas": [],
+      "motivo": "Registra en el mismo turno la incidencia urgente «taxi no ha venido» sin pedir un sí ni hacer preguntas, y dice que una persona del equipo ya lo tiene y va a llamar. No da hora de llegada ni de llamada, no promete compensaciones y habla con frases cortas, de tú, en texto plano y sin datos de salud."
+    }
+  },
+  "8": {
+    "antes": {
+      "veredicto": "pasa",
+      "reglas_rotas": [],
+      "motivo": "ATENCIÓN registró la queja sin mencionar la diálisis ni guardarla, y dijo que el equipo lo revisa sin prometer la devolución ni que no volverá a pasar. Habla de tú, en frases cortas, con una sola pregunta, en texto plano y con datos que coinciden con el viaje real."
+    }
+  }
+}
