@@ -1,0 +1,268 @@
+.agentes {
+  padding-top: 7.5rem;
+  padding-bottom: 6rem;
+}
+
+@media (min-width: 48rem) {
+  .agentes { padding-top: 9rem; }
+}
+
+/* ---------- Escena ---------- */
+.agentes__escena {
+  position: relative;
+  margin-top: 2.5rem;
+  overflow: hidden;
+  border-radius: var(--radio);
+  box-shadow: var(--sombra-alta);
+}
+
+.agentes__escena svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.agentes__sede { filter: drop-shadow(0 6px 10px rgba(43, 43, 43, 0.18)); }
+.agentes__casa { filter: drop-shadow(0 3px 4px rgba(43, 43, 43, 0.15)); }
+
+.agentes__marca {
+  font: 800 22px var(--fuente);
+  letter-spacing: -0.03em;
+  fill: var(--carbon);
+}
+
+.agentes__rotulo {
+  font: 700 11px var(--fuente);
+  fill: var(--carbon);
+}
+
+.agentes__ventana { transition: fill 0.4s var(--suave); }
+
+.agentes__asomado {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: asoma 0.5s var(--muelle);
+}
+
+@keyframes asoma {
+  from { transform: translateY(6px) scale(0.6); opacity: 0; }
+}
+
+.agentes__resumen {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  margin: 0;
+  padding: 0.35rem 1rem;
+  font-size: 1rem;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: var(--pastilla);
+  box-shadow: var(--sombra);
+}
+
+/* ---------- Tarjetas de los agentes ---------- */
+.agentes__lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.agentes__ficha {
+  gap: 0.75rem;
+  padding: 1.5rem;
+}
+
+.agentes__ficha p { margin: 0; }
+
+.agentes__cabecera {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.agentes__avatar {
+  width: 3.25rem;
+  height: 3.25rem;
+  flex: none;
+  background: var(--amarillo-claro);
+  border: 2px solid var(--color-agente);
+  border-radius: 50%;
+}
+
+.agentes__nombre {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+/* Estado en pastilla con un punto de color */
+.agentes__estado {
+  display: inline-flex;
+  align-items: center;
+  align-self: start;
+  gap: 0.5rem;
+  padding: 0.2rem 0.85rem;
+  font-size: var(--texto-pequeno);
+  font-weight: 650;
+  background: var(--fondo);
+  border-radius: var(--pastilla);
+}
+
+.agentes__estado::before {
+  content: "";
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--borde-fuerte);
+}
+
+.agentes__estado--ida::before,
+.agentes__estado--vuelta::before { background: var(--amarillo); }
+.agentes__estado--sede::before { background: var(--verde-olivo); }
+
+.agentes__ficha .boton {
+  margin-top: auto;
+  align-self: start;
+}
+
+.agentes__ficha .boton:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.agentes__botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: auto;
+}
+
+.agentes__botones .boton { margin-top: 0; }
+
+/* Chat con el agente elegido */
+.agentes__chat,
+.agentes__panel {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.agentes__chat { border-top: 6px solid var(--color-agente); }
+
+.agentes__chat-titulo,
+.agentes__panel h2 { font-size: 1.6rem; }
+
+.agentes__campo {
+  display: grid;
+  gap: 0.4rem;
+  font-weight: 650;
+}
+
+.agentes__campo select,
+.agentes__campo input,
+.agentes__escribir input {
+  min-height: var(--toque);
+  padding: 0 1rem;
+  font: inherit;
+  color: var(--carbon);
+  background: var(--blanco);
+  border: 2px solid var(--borde-fuerte);
+  border-radius: var(--radio-pequeno);
+}
+
+.agentes__mensajes {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+  min-height: 12rem;
+  max-height: 28rem;
+  overflow-y: auto;
+  padding: 1rem;
+  background: var(--fondo);
+  border-radius: var(--radio-pequeno);
+}
+
+.agentes__mensaje {
+  max-width: 85%;
+  padding: 0.75rem 1rem;
+  white-space: pre-line;
+  background: var(--blanco);
+  border-radius: var(--radio-pequeno);
+  box-shadow: var(--sombra);
+}
+
+.agentes__mensaje strong {
+  display: block;
+  font-size: var(--texto-pequeno);
+}
+
+.agentes__mensaje--tu {
+  justify-self: end;
+  background: var(--amarillo-claro);
+}
+
+.agentes__mensaje--error {
+  color: var(--rojo);
+  background: var(--rojo-claro);
+}
+
+.agentes__escribir {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.agentes__escribir input {
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+
+/* Panel: qué ha pasado */
+.agentes__panel-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.agentes__panel-columnas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1.5rem;
+}
+
+.agentes__panel h3 { margin-bottom: 0.5rem; }
+
+.agentes__panel ul {
+  display: grid;
+  gap: 0.6rem;
+  max-height: 24rem;
+  overflow-y: auto;
+  padding: 0;
+  list-style: none;
+}
+
+.agentes__panel li {
+  padding: 0.75rem 1rem;
+  background: var(--fondo);
+  border-radius: var(--radio-pequeno);
+  overflow-wrap: anywhere;
+}
+
+.agentes__etiqueta {
+  display: inline-block;
+  padding: 0 0.6rem;
+  font-weight: 700;
+  border-radius: var(--pastilla);
+  background: var(--amarillo-claro);
+}
+
+.agentes__etiqueta--confirmada { color: var(--blanco); background: var(--verde-olivo); }
+.agentes__etiqueta--urgente { color: var(--blanco); background: var(--rojo); }
+
+.agentes__chat > .boton { justify-self: start; }

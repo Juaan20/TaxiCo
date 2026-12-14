@@ -2,3 +2,14 @@ node_modules
 dist
 *.local
 .DS_Store
+
+servidor-mcp/.env
+servidor-mcp/.venv/
+agente-reservas/.env
+agente-reservas/.venv/
+agente-reservas/**/__pycache__/
+agente-reservas/solicitudes/
+agente-reservas/avisos/
+agente-reservas/incidencias/
+__pycache__/
+*.pyc

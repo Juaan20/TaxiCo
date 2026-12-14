@@ -5,7 +5,7 @@ description: Voz y tono de marca de TaxiCo, con un toque de habla mañica (arago
 
 # La voz de TaxiCo
 
-> **Oficio de siempre, herramientas de ahora.** El taxi de tu comarca, en el móvil.
+> **Oficio de siempre, herramientas de ahora.** El taxi de tu provincia, en el móvil.
 
 TaxiCo habla como el taxista de toda la vida del pueblo: cercano, formal cuando toca y con un deje mañico que se nota pero no molesta. El nombre ya lleva la gracia: *TaxiCo* suena a "taxico", con el diminutivo aragonés de cariño.
 
@@ -25,7 +25,7 @@ El acento es un aliño, no el plato principal. **Usa como mucho un giro mañico 
 |---|---|---|
 | **Alto** | Redes sociales, carteles, campañas, bienvenida de la app, eventos | Frases hechas, diminutivos y guiños a la tierra (cierzo, el Pilar, el Ebro) |
 | **Suave** | Mensajes de éxito, esperas, notificaciones amables, despedidas | Un diminutivo o una palabra suelta ("un momentico", "majo") |
-| **Ninguno** | Botones, errores, pagos, textos legales, privacidad, accesibilidad, fechas, horas y direcciones, mensajes a ayuntamientos, comarca y entidades | Castellano claro, cercano y sin dialecto |
+| **Ninguno** | Botones, errores, pagos, textos legales, privacidad, accesibilidad, fechas, horas y direcciones, mensajes a ayuntamientos, Diputación y entidades | Castellano claro, cercano y sin dialecto |
 
 **Fechas, horas, direcciones y precios van siempre limpios y completos.** Escribe "Martes 12 de marzo, 9:00, plaza de España de Utebo" y nunca "el martes a primera horica".
 
@@ -33,7 +33,7 @@ El acento es un aliño, no el plato principal. **Usa como mucho un giro mañico 
 
 **Diminutivo en -ico/-ica**, la seña de identidad. Úsalo con cariño y con moderación: momentico, ratico, cerquica, poquico, majico.
 
-**Vocabulario aragonés** que se entiende en toda la comarca:
+**Vocabulario aragonés** que se entiende en toda la provincia:
 
 | Palabra | Significa | Ejemplo de uso |
 |---|---|---|
@@ -66,7 +66,7 @@ El acento es un aliño, no el plato principal. **Usa como mucho un giro mañico 
 
 **Taxistas.** Háblales de igual a igual, de oficio a oficio, sin rodeos y con algún guiño suelto: "Más carreras en tu zona, como siempre has trabajado. Sin comisiones durante el piloto".
 
-**Ayuntamientos, comarca y entidades (Fundación DFA, COCEMFE Aragón).** Sin dialecto. Usa un tono cercano pero institucional, con datos concretos y sin promesas vacías.
+**Ayuntamientos, Diputación Provincial y entidades (Fundación DFA, COCEMFE Aragón).** Sin dialecto. Usa un tono cercano pero institucional, con datos concretos y sin promesas vacías.
 
 **Accesibilidad ("TaxiCo Para Todos").** Sé claro y digno. Habla de personas, no de condiciones: "personas en silla de ruedas" y no "discapacitados". Los perros de asistencia **siempre** son bienvenidos, así que nunca lo plantees como una opción del taxista.
 

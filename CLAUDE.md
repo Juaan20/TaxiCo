@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project status
 
-The repository holds the product brief ([brief-taxico.md](brief-taxico.md)) and the presentation website, a React app built with Vite. The mobile app itself has not started; the brief suggests Flutter or Kotlin plus a backend (API, database, taxi-driver panel). [web-estatica/](web-estatica/) is the archived previous HTML version of the site; don't edit it.
+The repository holds the product brief ([brief-taxico.md](brief-taxico.md)) and the presentation website, a React app built with Vite. The mobile app itself has not started; the brief suggests Flutter or Kotlin plus a backend (API, database, taxi-driver panel). A first Expo (React Native) prototype lives in [app-movil/](app-movil/). [web-estatica/](web-estatica/) is the archived previous HTML version of the site; don't edit it.
 
 ## Commands
 
@@ -31,7 +31,7 @@ Responsive notes: the hero is two columns only from 64rem. Below that it stacks,
 
 ## What TaxiCo is
 
-A rural mobility app for the Comarca de Zaragoza (Aragón, Spain), outside the city itself. It connects village residents with licensed local taxi drivers. Read the brief before making product or design decisions. The points below are the ones that should shape code.
+A rural mobility app for the province of Zaragoza (Aragón, Spain), outside the city itself, which is a drop-off destination only. It connects village residents with licensed local taxi drivers. Read the brief before making product or design decisions. The points below are the ones that should shape code.
 
 ### Three services, kept separate
 1. **Taxi al momento**: on-demand taxi. Shows drivers who are authorised to pick up in the user's village and are available now.
@@ -48,6 +48,8 @@ A rural mobility app for the Comarca de Zaragoza (Aragón, Spain), outside the c
 - **Assistance dogs cannot be filterable out** on taxi services. They are always accepted (Ley 14/2023 de Aragón). Pet acceptance is a per-driver setting.
 - **Per-seat charging in a taxi needs authorisation.** Don't build per-seat taxi pricing without confirming it is allowed.
 - **Car sharing must stay cost-sharing only.** Pricing for TaxiCo Vecinos must not allow profit.
+- **The agent server only answers allowed hosts and origins.** In [agente-reservas/servidor.py](agente-reservas/servidor.py), every endpoint calls `_ajena()` first, and new hosts go in `HOSTS`. Identity there is the phone number the browser sends, with no login: never expose it beyond 127.0.0.1 without adding one.
+- **Never commit secrets or build leftovers.** No `.env`, API keys or `__pycache__`/`.pyc`; keys go in each folder's `.env`, which is git-ignored. A key that reached git history must be rotated, not just deleted.
 - The legal points in the brief are still "to be validated with a lawyer". Treat them as constraints, but flag anything that depends on them.
 
 ## UI and copy
@@ -56,3 +58,5 @@ A rural mobility app for the Comarca de Zaragoza (Aragón, Spain), outside the c
 - All user-facing copy is in Spanish. Use a friendly, plain, local tone: address the user as *tú*, keep sentences short, and avoid jargon and anglicisms. Lead with trust ("tu taxista de siempre") rather than technology. In driver-facing copy, talk about getting more rides without changing how they work, never about "modernizing".
 - For any copy, use the `voz-taxico` skill ([.claude/skills/voz-taxico/SKILL.md](.claude/skills/voz-taxico/SKILL.md)). It sets how much Aragonese (*mañico*) flavour each context allows; buttons, errors, legal text, dates and addresses get none.
 - Proposed palette (not final): primary `#F2B705` (taxi yellow), accent `#C8102E` (Aragonese red), text and dark backgrounds `#2B2B2B`, background `#FAF7F0`.
+
+@servidor-mcp/CLAUDE.md

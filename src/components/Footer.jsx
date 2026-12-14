@@ -20,10 +20,13 @@ export default function Footer() {
             <li>
               <a href="#contacto">Contacto</a>
             </li>
+            <li>
+              <a href="#/agentes">Agentes</a>
+            </li>
           </ul>
         </nav>
       </div>
-      <p className="contenedor pie__copy">TaxiCo · Comarca de Zaragoza · {new Date().getFullYear()}</p>
+      <p className="contenedor pie__copy">TaxiCo · Provincia de Zaragoza · {new Date().getFullYear()}</p>
     </footer>
   );
 }

@@ -1,0 +1,10 @@
+[project]
+name = "agente-reservas"
+version = "0.1.0"
+description = "Agente de IA de TaxiCo para reservas por WhatsApp y voz (primera versión, probada por chat)"
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic>=2.14,<3",
+    "python-dotenv>=1.0",
+    "tzdata",  # zonas horarias (Europe/Madrid) en Windows
+]
