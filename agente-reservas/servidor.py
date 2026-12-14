@@ -3,10 +3,18 @@ import json
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+from datetime import datetime
+
 import anthropic
 
+import atencion
+import coordinador
+import datos
+import taxista
 from agente import MENSAJE_RECHAZO, MENSAJE_VACIO, _cliente, _texto, responder
-from herramientas import CARPETA
+from herramientas import CARPETA, MADRID
+
+CON_TELEFONO = {"TAXISTA": taxista.responder, "ATENCION": atencion.responder}  # se les reconoce por el teléfono
 
 PAGINA = Path(__file__).resolve().parent / "web" / "index.html"
 MAX_BYTES = 1_000_000  # tope del cuerpo de una petición; el historial crece, pero 1 MB sobra
@@ -48,12 +56,17 @@ def atender(cuerpo, carpeta=CARPETA, responder=responder, conversar=conversar):
     """Un mensaje del navegador entra; sale (estado HTTP, respuesta JSON). Aparte del servidor para poder probarlo."""
     historial, mensaje = cuerpo.get("historial"), cuerpo.get("mensaje")
     agente = cuerpo.get("agente", "RESERVAS")
-    if not isinstance(historial, list) or not isinstance(mensaje, str) or agente not in ("RESERVAS", *ROLES):
+    telefono = cuerpo.get("telefono")
+    if not isinstance(historial, list) or not isinstance(mensaje, str) or agente not in ("RESERVAS", *CON_TELEFONO, *ROLES):
         return 400, {"error": "Petición mal formada."}
+    if agente in CON_TELEFONO and not (isinstance(telefono, str) and telefono.strip()):
+        return 400, {"error": "Falta el teléfono."}
     antes = contar_solicitudes(carpeta)
     try:
         if agente == "RESERVAS":
             texto, nuevo = responder(historial, mensaje, "central", carpeta=carpeta)
+        elif agente in CON_TELEFONO:
+            texto, nuevo = CON_TELEFONO[agente](historial, mensaje, telefono)
         else:
             texto, nuevo = conversar(historial, mensaje, agente)
     except anthropic.BadRequestError as e:
@@ -67,6 +80,21 @@ def atender(cuerpo, carpeta=CARPETA, responder=responder, conversar=conversar):
     return 200, {"respuesta": texto, "historial": nuevo, "guardada": contar_solicitudes(carpeta) > antes}
 
 
+def estado(base=datos.BASE):
+    """Lo que ha pasado, para el panel de la web: reservas, mensajes por enviar e incidencias, lo último primero."""
+    def ultimos(carpeta, n):
+        return [datos._leer(r) for r in sorted((base / carpeta).glob("*.json"), reverse=True)[:n]]
+
+    return {
+        "reservas": [{"id": id, "estado": r["estado"], "resumen": datos.resumen(r), "taxista": r.get("taxista"),
+                      "ofrecida_a": (r.get("ofrecida_a") or {}).get("taxista")}
+                     for id, r in reversed(list(datos.reservas(base).items()))][:20],
+        "avisos": ultimos("avisos", 20),
+        "incidencias": ultimos("incidencias", 20),
+        "taxistas": [{"nombre": t["nombre"], "telefono": t["telefono"]} for t in datos.taxistas(base)],
+    }
+
+
 class Manejador(BaseHTTPRequestHandler):
     def _enviar(self, estado, tipo, datos):
         self.send_response(estado)
@@ -78,10 +106,15 @@ class Manejador(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path in ("/", "/index.html"):
             self._enviar(200, "text/html; charset=utf-8", PAGINA.read_bytes())
+        elif self.path == "/estado":
+            self._enviar(200, "application/json", json.dumps(estado()).encode("utf-8"))
         else:
             self._enviar(404, "text/plain; charset=utf-8", b"No existe.")
 
     def do_POST(self):
+        if self.path == "/coordinador":
+            hecho = coordinador.revisar(datetime.now(MADRID))
+            return self._enviar(200, "application/json", json.dumps({"hecho": hecho}).encode("utf-8"))
         if self.path != "/mensaje":
             return self._enviar(404, "text/plain; charset=utf-8", b"No existe.")
         largo = self.headers.get("Content-Length", "")

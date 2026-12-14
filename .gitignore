@@ -9,3 +9,5 @@ agente-reservas/.env
 agente-reservas/.venv/
 agente-reservas/__pycache__/
 agente-reservas/solicitudes/
+agente-reservas/avisos/
+agente-reservas/incidencias/

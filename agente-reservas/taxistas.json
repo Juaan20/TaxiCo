@@ -1,0 +1,29 @@
+[
+  {
+    "id": "angel",
+    "nombre": "Ángel",
+    "telefono": "600000001",
+    "pueblos": ["Tarazona", "Borja"],
+    "adaptado": false,
+    "acepta_mascotas": true,
+    "dias_libres": []
+  },
+  {
+    "id": "carmen",
+    "nombre": "Carmen",
+    "telefono": "600000002",
+    "pueblos": ["Tarazona", "Ejea de los Caballeros"],
+    "adaptado": true,
+    "acepta_mascotas": false,
+    "dias_libres": []
+  },
+  {
+    "id": "luis",
+    "nombre": "Luis",
+    "telefono": "600000003",
+    "pueblos": ["Zuera", "Villanueva de Gállego", "Lecera"],
+    "adaptado": false,
+    "acepta_mascotas": true,
+    "dias_libres": []
+  }
+]

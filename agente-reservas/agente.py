@@ -5,6 +5,7 @@ from pathlib import Path
 import anthropic
 from dotenv import load_dotenv
 
+from datos import DIAS, MESES, NoSePuede
 from herramientas import CARPETA, HERRAMIENTA, MADRID, SolicitudInvalida, guardar_solicitud
 
 MODELO = "claude-opus-5-5"
@@ -13,10 +14,6 @@ MAX_VUELTAS = 6  # llamadas a la API por cada mensaje de la persona
 MENSAJE_VACIO = "No me ha llegado nada. ¿Me lo puedes escribir otra vez?"
 MENSAJE_RECHAZO = "Lo siento, con eso no te puedo ayudar por aquí. Si quieres un taxi, cuéntame a dónde vas."
 MENSAJE_LIMITE = "Me he liado un poco. ¿Me lo cuentas otra vez, despacio?"
-
-DIAS = ("lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo")
-MESES = ("enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto",
-         "septiembre", "octubre", "noviembre", "diciembre")
 
 
 def prompt_sistema(ahora, telefono=None):
@@ -66,19 +63,40 @@ def _texto(contenido):
 
 def responder(historial, mensaje, canal, telefono=None, cliente=None, ahora=None, carpeta=CARPETA):
     """Un mensaje de la persona entra; sale el texto para ella y el historial nuevo. Sirve para cualquier canal."""
+    ahora = ahora or datetime.now(MADRID)
+
+    def ejecutar(nombre, entrada):
+        guardar_solicitud(entrada, canal, telefono, ahora, carpeta)
+        return "Guardada. Queda pendiente de que la confirme el taxista."
+
+    return bucle(historial, mensaje, prompt_sistema(ahora, telefono), [HERRAMIENTA], ejecutar, cliente)
+
+
+def _sin_razonamiento(historial):
+    """Quita el razonamiento de turnos anteriores: va firmado con el prompt de entonces, que lleva la hora,
+    y la API lo rechaza si el prompt ha cambiado. Dentro de un mismo turno se conserva."""
+    return [
+        {**m, "content": [b for b in m["content"] if b.get("type") not in ("thinking", "redacted_thinking")]}
+        if m["role"] == "assistant" and isinstance(m["content"], list) else m
+        for m in historial
+    ]
+
+
+def bucle(historial, mensaje, sistema, herramientas, ejecutar, cliente=None):
+    """El bucle de cualquier agente: llama a Claude y ejecuta sus herramientas hasta tener texto para la persona.
+    `ejecutar(nombre, entrada)` devuelve el texto para el agente, o lanza NoSePuede o SolicitudInvalida."""
     if not mensaje.strip():
         return MENSAJE_VACIO, historial
     cliente = cliente or _cliente()
-    ahora = ahora or datetime.now(MADRID)
-    nuevo = historial + [{"role": "user", "content": mensaje}]
+    nuevo = _sin_razonamiento(historial) + [{"role": "user", "content": mensaje}]
 
     for _ in range(MAX_VUELTAS):
         r = cliente.beta.messages.create(
             model=MODELO,
             max_tokens=4000,
-            system=prompt_sistema(ahora, telefono),
+            system=sistema,
             messages=nuevo,
-            tools=[HERRAMIENTA],
+            tools=herramientas,
             output_config={"effort": "low"},
             betas=[BETA_FALLBACKS],
             fallbacks="default",
@@ -92,9 +110,8 @@ def responder(historial, mensaje, canal, telefono=None, cliente=None, ahora=None
         resultados = []
         for bloque in (b for b in r.content if b.type == "tool_use"):
             try:
-                guardar_solicitud(bloque.input, canal, telefono, ahora, carpeta)
-                resultado = {"content": "Guardada. Queda pendiente de que la confirme el taxista."}
-            except SolicitudInvalida as e:
+                resultado = {"content": ejecutar(bloque.name, bloque.input)}
+            except (SolicitudInvalida, NoSePuede) as e:
                 resultado = {"content": str(e), "is_error": True}
             resultados.append({"type": "tool_result", "tool_use_id": bloque.id, **resultado})
         nuevo = nuevo + [{"role": "user", "content": resultados}]

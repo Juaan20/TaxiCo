@@ -1,9 +1,26 @@
-"""Simulador de WhatsApp en la terminal, para probar el agente sin conectar nada.   uv run chat.py"""
+"""Simulador de WhatsApp en la terminal, para probar los agentes sin conectar nada.
+   uv run chat.py                         RESERVAS
+   uv run chat.py taxista 600000001       TAXISTA, escribiendo como el taxista de ese teléfono (mira taxistas.json)
+   uv run chat.py atencion 600000000      ATENCIÓN, escribiendo desde ese teléfono"""
+import sys
+
 import anthropic
 
-from agente import responder
+import agente
+import atencion
+import taxista
 
-print("Simulador de TaxiCo. Escribe como lo harías por WhatsApp. Para terminar, escribe «salir».")
+elegido, telefono = (sys.argv[1:] + [None, None])[:2]
+elegido = elegido or "reservas"
+if elegido == "reservas":
+    responder = agente.responder
+elif elegido in ("taxista", "atencion") and telefono:
+    modulo = taxista if elegido == "taxista" else atencion
+    responder = lambda historial, mensaje, canal: modulo.responder(historial, mensaje, telefono)  # noqa: E731
+else:
+    sys.exit(__doc__)
+
+print(f"Simulador de TaxiCo ({elegido.upper()}). Escribe como lo harías por WhatsApp. Para terminar, escribe «salir».")
 historial = []
 while True:
     try:
