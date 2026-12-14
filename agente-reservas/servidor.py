@@ -19,6 +19,9 @@ CON_TELEFONO = {"TAXISTA": taxista.responder, "ATENCION": atencion.responder}  #
 PAGINA = Path(__file__).resolve().parent / "web" / "index.html"
 MAX_BYTES = 1_000_000  # tope del cuerpo de una petición; el historial crece, pero 1 MB sobra
 MODELO_AYUDANTES = "claude-sonnet-5-5"
+# Quién puede llamar: este servidor y la web de Vite (que pasa /api aquí). Frena a otras webs abiertas en el
+# navegador (CSRF) y a otros nombres que apunten a 127.0.0.1 (DNS rebinding).
+HOSTS = {"127.0.0.1:8000", "localhost:8000", "127.0.0.1:5173", "localhost:5173"}
 
 BASE = (
     "Eres {nombre}, un agente del equipo de TaxiCo, una startup de taxis rurales y coche compartido "
@@ -103,7 +106,17 @@ class Manejador(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(datos)
 
+    def _ajena(self):
+        """True (y responde 403) si la petición no viene de esta máquina por un host permitido."""
+        origen = self.headers.get("Origin")
+        if self.headers.get("Host") in HOSTS and (origen is None or origen.removeprefix("http://") in HOSTS):
+            return False
+        self._enviar(403, "text/plain; charset=utf-8", b"Prohibido.")
+        return True
+
     def do_GET(self):
+        if self._ajena():
+            return
         if self.path in ("/", "/index.html"):
             self._enviar(200, "text/html; charset=utf-8", PAGINA.read_bytes())
         elif self.path == "/estado":
@@ -112,6 +125,8 @@ class Manejador(BaseHTTPRequestHandler):
             self._enviar(404, "text/plain; charset=utf-8", b"No existe.")
 
     def do_POST(self):
+        if self._ajena():
+            return
         if self.path == "/coordinador":
             hecho = coordinador.revisar(datetime.now(MADRID))
             return self._enviar(200, "application/json", json.dumps({"hecho": hecho}).encode("utf-8"))

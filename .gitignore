@@ -11,3 +11,5 @@ agente-reservas/**/__pycache__/
 agente-reservas/solicitudes/
 agente-reservas/avisos/
 agente-reservas/incidencias/
+__pycache__/
+*.pyc

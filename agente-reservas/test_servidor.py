@@ -57,4 +57,26 @@ with tempfile.TemporaryDirectory() as t:
     assert [a["texto"] for a in panel["avisos"]] == ["segundo", "primero"] and panel["reservas"] == []
     assert set(panel["taxistas"][0]) == {"nombre", "telefono"}
 
+# Una web ajena abierta en el navegador no puede usar el servidor (CSRF), ni otro nombre de host (DNS rebinding)
+import http.client
+import threading
+from http.server import ThreadingHTTPServer
+
+web = ThreadingHTTPServer(("127.0.0.1", 0), servidor.Manejador)
+threading.Thread(target=web.serve_forever, daemon=True).start()
+
+
+def pedir(metodo, ruta, cabeceras):
+    c = http.client.HTTPConnection("127.0.0.1", web.server_port)
+    c.request(metodo, ruta, body=b"[]" if metodo == "POST" else None, headers=cabeceras)
+    return c.getresponse().status
+
+
+assert pedir("POST", "/mensaje", {"Host": "127.0.0.1:8000", "Origin": "https://web-mala.example",
+                                  "Content-Type": "text/plain"}) == 403
+assert pedir("GET", "/", {"Host": "web-mala.example"}) == 403
+assert pedir("POST", "/mensaje", {"Host": "localhost:5173", "Origin": "http://localhost:5173"}) == 400  # el proxy de Vite
+assert pedir("GET", "/", {"Host": "127.0.0.1:8000"}) == 200
+web.shutdown()
+
 print("OK")

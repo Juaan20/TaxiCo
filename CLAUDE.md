@@ -48,6 +48,8 @@ A rural mobility app for the province of Zaragoza (Aragón, Spain), outside the 
 - **Assistance dogs cannot be filterable out** on taxi services. They are always accepted (Ley 14/2023 de Aragón). Pet acceptance is a per-driver setting.
 - **Per-seat charging in a taxi needs authorisation.** Don't build per-seat taxi pricing without confirming it is allowed.
 - **Car sharing must stay cost-sharing only.** Pricing for TaxiCo Vecinos must not allow profit.
+- **The agent server only answers allowed hosts and origins.** In [agente-reservas/servidor.py](agente-reservas/servidor.py), every endpoint calls `_ajena()` first, and new hosts go in `HOSTS`. Identity there is the phone number the browser sends, with no login: never expose it beyond 127.0.0.1 without adding one.
+- **Never commit secrets or build leftovers.** No `.env`, API keys or `__pycache__`/`.pyc`; keys go in each folder's `.env`, which is git-ignored. A key that reached git history must be rotated, not just deleted.
 - The legal points in the brief are still "to be validated with a lawyer". Treat them as constraints, but flag anything that depends on them.
 
 ## UI and copy
