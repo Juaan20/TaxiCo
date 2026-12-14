@@ -125,6 +125,59 @@ export const contacto = {
   telefono: "",
 };
 
+// Página #/agentes: cada agente vive en su casa y, cuando trabaja, coge un
+// taxi hasta la sede y aparece en su ventana. Los agentes son los de agente-reservas.
+export const oficina = {
+  etiqueta: "Nuestros agentes",
+  titulo: "La sede de TaxiCo",
+  entradilla:
+    "Cada agente espera en su casa. Cuando le toca trabajar, coge un taxi y sube a la sede. Allí lo ves asomado a su ventana.",
+  estados: {
+    casa: "En casa",
+    ida: "De camino a la sede, un momentico",
+    sede: "Trabajando en la sede",
+    vuelta: "Volviendo a casa",
+  },
+  botonIr: "Hablar",
+  botonVolver: "Volver a casa",
+  enLaSede: (cuantos, total) => `${cuantos} de ${total} en la sede`,
+  chat: {
+    titulo: (nombre) => `Habla con ${nombre}`,
+    soyTaxista: "Escribes como el taxista",
+    miTelefono: "Escribes desde el teléfono",
+    escribe: "Escribe tu mensaje",
+    enviar: "Enviar",
+    pensando: "Pensando…",
+    tu: "Tú",
+    revisar: "Revisar reservas ahora",
+    explicaCoordinador:
+      "El coordinador no habla: revisa las reservas pendientes, se las ofrece a un taxista y avisa al equipo si nadie las coge.",
+    nadaQueHacer: "Nada que hacer: no hay reservas pendientes que mover.",
+    sinServidor:
+      "No hay conexión con los agentes. Enciende el servidor: en la carpeta agente-reservas, ejecuta «uv run servidor.py».",
+  },
+  panel: {
+    titulo: "Qué ha pasado",
+    actualizar: "Actualizar",
+    reservas: "Reservas",
+    avisos: "Mensajes enviados",
+    incidencias: "Incidencias",
+    vacio: "Todavía nada.",
+    estadosReserva: { pendiente_confirmacion: "Pendiente", confirmada: "Confirmada" },
+    ofrecidaA: (id) => `ofrecida a ${id}`,
+    aceptadaPor: (id) => `la lleva ${id}`,
+    para: (telefono) => `Para ${telefono}`,
+    urgente: "Urgente",
+  },
+};
+
+export const agentes = [
+  { id: "reservas", nombre: "RESERVAS", color: "#C8102E", tarea: "Pide taxi por WhatsApp a quien no usa la app." },
+  { id: "taxista", nombre: "TAXISTA", color: "#3D6FB6", tarea: "El taxista acepta carreras, marca días libres o avisa de un retraso sin abrir la app." },
+  { id: "atencion", nombre: "ATENCIÓN", color: "#5E7A3A", tarea: "Ayuda si el taxi no llega o te dejas algo. Lo serio lo lleva una persona." },
+  { id: "coordinador", nombre: "COORDINADOR", color: "#D9822B", tarea: "Busca otro taxista si nadie acepta una reserva y avisa al equipo a tiempo." },
+];
+
 export const equipo = [
   {
     id: "unai",

@@ -8,6 +8,7 @@ function leerRuta() {
   const hash = decodeURIComponent(window.location.hash);
   const ficha = hash.match(/^#\/equipo\/([\w-]+)/);
   if (ficha) return { pagina: "ficha", id: ficha[1], seccion: null };
+  if (hash === "#/agentes") return { pagina: "agentes", id: null, seccion: null };
   return { pagina: "inicio", id: null, seccion: hash.startsWith("#") && hash.length > 1 ? hash.slice(1) : null };
 }
 

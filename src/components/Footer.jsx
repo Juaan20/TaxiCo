@@ -20,6 +20,9 @@ export default function Footer() {
             <li>
               <a href="#contacto">Contacto</a>
             </li>
+            <li>
+              <a href="#/agentes">Agentes</a>
+            </li>
           </ul>
         </nav>
       </div>
