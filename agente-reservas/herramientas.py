@@ -106,9 +106,23 @@ def _hay_salud(texto):
     return any(s in normal for s in SALUD_SUBCADENAS) or bool(SALUD_PALABRAS.search(normal))
 
 
+# Barrios rurales del municipio de Zaragoza: cuentan como Zaragoza capital (pendiente de validar con un abogado).
+# shortcut: lista a mano de los 14 barrios rurales; si el ayuntamiento cambia la lista, actualizarla aquí.
+BARRIOS_RURALES = (
+    "alfocea", "casetas", "garrapinillos", "juslibol", "la cartuja baja", "cartuja baja", "montanana", "monzalbarba",
+    "movera", "penaflor", "san gregorio", "san juan de mozarrifar", "torrecilla de valmadrid", "venta del olivar", "villarrapa",
+)
+
+
 def _es_zaragoza_capital(pueblo):
     palabras = re.findall(r"[a-z]+", _normalizar(pueblo))
     return bool(palabras) and (palabras[0] in {"zaragoza", "zgz", "saragossa"} or palabras[:3] == ["ciudad", "de", "zaragoza"])
+
+
+def _es_barrio_rural(pueblo):
+    texto = " ".join(re.findall(r"[a-z]+", _normalizar(pueblo)))
+    texto = re.sub(r"^barrio (de )?", "", texto)
+    return any(texto == b or texto.startswith(b + " ") for b in BARRIOS_RURALES)
 
 
 def _fecha(texto, campo):
@@ -148,6 +162,8 @@ def validar(datos, ahora, telefono=None):
 
     if _es_zaragoza_capital(solicitud["origen"]["pueblo"]):
         raise SolicitudInvalida("Zaragoza capital solo puede ser destino: no se recoge a nadie allí.")
+    if _es_barrio_rural(solicitud["origen"]["pueblo"]):
+        raise SolicitudInvalida("Ese sitio es un barrio rural de Zaragoza: cuenta como Zaragoza capital y no se recoge a nadie allí.")
     if not 1 <= solicitud["viajeros"] <= MAX_VIAJEROS:
         raise SolicitudInvalida(f"El número de viajeros tiene que estar entre 1 y {MAX_VIAJEROS}.")
 

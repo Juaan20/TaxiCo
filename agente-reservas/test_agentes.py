@@ -89,6 +89,18 @@ id_z = guardar_solicitud(zuera, "simulador", None, AHORA, base / "solicitudes").
 assert coordinador.revisar(AHORA, base) == [f"{id_z}: ofrecida a Luis"]
 hecho = coordinador.revisar(AHORA + timedelta(minutes=31), base)
 assert hecho == [f"{id_z}: luis no ha contestado", f"{id_z}: aviso al equipo (ningún taxista libre)"], hecho
+# Falta poco y nadie la ha aceptado: se ofrece a un taxista Y se avisa al equipo a la vez, una sola vez
+pronto = {**SOLICITUD, "origen": {"pueblo": "Borja", "punto_recogida": "La plaza"}, "fecha_hora": "2026-12-10T20:00:00"}
+id_p = guardar_solicitud(pronto, "simulador", None, AHORA, base / "solicitudes").stem
+hecho = coordinador.revisar(AHORA, base)
+assert hecho == [f"{id_p}: ofrecida a Ángel", f"{id_p}: aviso al equipo (falta poco y nadie la ha aceptado)"], hecho
+assert reserva(id_p)["ofrecida_a"]["taxista"] == "angel"
+assert coordinador.revisar(AHORA + timedelta(minutes=10), base) == []  # no repite el aviso
+# Con más de 12 horas de margen, solo se ofrece
+lejos = {**pronto, "fecha_hora": "2026-12-12T20:00:00"}
+id_l = guardar_solicitud(lejos, "simulador", None, AHORA, base / "solicitudes").stem
+assert coordinador.revisar(AHORA, base) == [f"{id_l}: ofrecida a Ángel"]
+
 # Con mascota, Carmen no entra aunque sea de Tarazona
 con_mascota = {**SOLICITUD, "fecha_hora": "2026-12-21T10:00:00",
                "necesidades": {"taxi_adaptado": False, "perro_asistencia": False, "mascota": {"tamano": "pequeno", "transportin": True}}}
@@ -97,9 +109,9 @@ assert [t["id"] for t in coordinador.candidatos(con_mascota | {"creada_en": AHOR
 # El bucle con Claude: el taxista se reconoce por su teléfono y la herramienta llega al agente
 uso = NS(content=[Bloque(type="tool_use", id="t1", name="ver_carreras", input={})], stop_reason="tool_use", stop_details=None)
 cliente = ClienteFalso([uso, texto("No tienes nada hoy.")])
-respuesta, _ = taxista.responder([], "¿Qué tengo?", "+34 600000001", cliente=cliente, ahora=AHORA, base=base)
+respuesta, _ = taxista.responder([], "¿Qué tengo?", "+34 600000003", cliente=cliente, ahora=AHORA, base=base)
 assert respuesta == "No tienes nada hoy."
-assert cliente.llamadas[0]["tools"] == taxista.HERRAMIENTAS and "Ángel" in cliente.llamadas[0]["system"]
+assert cliente.llamadas[0]["tools"] == taxista.HERRAMIENTAS and "Luis" in cliente.llamadas[0]["system"]
 assert cliente.llamadas[1]["messages"][-1]["content"][0]["content"].startswith("No tienes")
 respuesta, historial = taxista.responder([], "Hola", "611111111", cliente=ClienteFalso([]), ahora=AHORA, base=base)
 assert "No te encuentro" in respuesta and historial == []
