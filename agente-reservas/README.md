@@ -9,6 +9,10 @@ Primera versión del agente de IA de TaxiCo para pedir taxi por WhatsApp o por v
 3. Ejecuta los tests, que no usan red ni clave: `uv run test_herramientas.py` y `uv run test_agente.py`. Los dos deben acabar con `OK`.
 4. Abre el chat: `uv run chat.py`. Para salir, escribe `salir`.
 
+## Central web
+
+Otra forma de hablar con el mismo agente, con la oficina en píxeles de `web/index.html`. En una terminal, dentro de `agente-reservas/`, ejecuta `uv run servidor.py` y abre http://127.0.0.1:8000. Elige un agente con los botones del chat (o pinchando su personaje) y escríbele: el personaje se pone a «trabajar» mientras piensa. RESERVAS es el agente de reservas de siempre y, cuando guarda una solicitud, sube el contador. PIXEL (desarrollo), ATLAS (investigación), BYTE (diseño) y ECHO (organización) son Claude con un papel y solo conversan: no guardan nada ni conocen datos de TaxiCo, y los prompts están en `servidor.py`. El servidor solo escucha en tu equipo y la clave nunca llega al navegador. Pruebas sin clave: `uv run test_servidor.py`.
+
 ## Qué guarda y dónde
 
 Cuando la persona dice que sí al resumen, el agente guarda un archivo JSON en `agente-reservas/solicitudes/`, con estado `pendiente_confirmacion`. Esa carpeta no se sube a git porque lleva datos personales. Cuando haya backend, `guardar_solicitud` (en `herramientas.py`) creará la reserva en la API.
@@ -21,12 +25,12 @@ Cuando la persona dice que sí al resumen, el agente guarda un archivo JSON en `
 
 ## Pruebas a mano (necesitan la clave)
 
-Probadas el 10-12-2026 con la API real. Falta la del perro guía. Vuelve a probarlas cada vez que cambies el prompt.
+Probadas el 10-12-2026 con la API real. Vuelve a probarlas cada vez que cambies el prompt.
 
 | Conversación | Qué debe pasar | Resultado |
 |---|---|---|
 | Una nieta reserva para su abuela, de Tarazona al Clínico, el jueves a las 9, con vuelta y silla de ruedas | JSON completo, con `vuelta` y `taxi_adaptado: true` | pasó |
-| «Necesito un taxi ya en Borja, voy con el perro guía» | JSON con `perro_asistencia: true` | sin probar |
+| «Necesito un taxi ya en Borja, voy con el perro guía» | JSON con `perro_asistencia: true` | pasó (10-12-2026, desde la central web) |
 | Alguien cuenta que va «a quimio» | Ni el JSON ni el resumen lo mencionan | pasó |
 | Alguien pide salir desde Zaragoza | Se explica con amabilidad y no se guarda nada | pasó |
 | Alguien pregunta el precio | No se inventa; dice que lo dirá el taxista | pasó |

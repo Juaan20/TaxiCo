@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TAXICO — Central de agentes</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--bg:#101311;--panel:#191f1b;--panel2:#202922;--line:#344238;--lime:#c8f169;--yellow:#f6cb4a;--muted:#91a092;--white:#edf4e9;--red:#ff7770;--blue:#8bd5ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font-family:'Space Grotesk',sans-serif;min-height:100vh}
+.shell{display:grid;grid-template-columns:235px 1fr;min-height:100vh}
+aside{background:#151a16;border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;gap:28px}
+.brand{display:flex;align-items:center;gap:11px;padding:4px 8px}.cab{width:38px;height:29px;background:var(--yellow);border:3px solid #111;position:relative;box-shadow:4px 4px 0 #53603d;image-rendering:pixelated}.cab:before{content:"";position:absolute;left:8px;top:-9px;width:17px;height:9px;background:var(--yellow);border:3px solid #111;border-bottom:0}.cab:after{content:"";position:absolute;left:5px;bottom:-7px;width:7px;height:7px;background:#aeb8a9;border:2px solid #111;box-shadow:17px 0 #aeb8a9,17px 0 0 2px #111}
+.brand strong{font-family:'Press Start 2P',monospace;font-size:15px;letter-spacing:-1px;color:var(--yellow)}.brand small{display:block;color:var(--muted);font:12px 'DM Mono',monospace;margin-top:7px;letter-spacing:1px}
+.navlabel{font:12px 'DM Mono',monospace;color:#8a9b8c;letter-spacing:1.6px;padding:0 10px;margin-bottom:8px}.nav{display:grid;gap:5px}.nav a{color:#b5c1b4;text-decoration:none;padding:11px 12px;border-radius:8px;font-size:14px;display:flex;gap:12px;align-items:center}.nav a.active{background:#2b382d;color:var(--lime);border:1px solid #455b40}.nav a span{width:19px;text-align:center;font-size:16px}
+.sidebottom{margin-top:auto;background:#202922;border:1px solid var(--line);border-radius:10px;padding:13px}.sidebottom small{color:var(--muted);font:12px 'DM Mono',monospace}.online{display:flex;align-items:center;gap:7px;margin-top:8px;font-size:12px}.dot{width:7px;height:7px;border-radius:50%;background:var(--lime)}
+main{padding:27px 32px 40px;max-width:1600px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:26px}.eyebrow{font:12px 'DM Mono',monospace;letter-spacing:1.8px;color:var(--lime);margin-bottom:9px}.top h1{font-size:27px;margin:0;font-weight:600;letter-spacing:-.8px}.top p{margin:6px 0 0;color:var(--muted);font-size:13px}.clock{border:1px solid var(--line);background:var(--panel);padding:10px 13px;border-radius:8px;font:12px 'DM Mono',monospace;color:var(--yellow)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:20px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 17px;position:relative;overflow:hidden}.stat:after{content:"";position:absolute;width:55px;height:55px;border:1px solid #344238;border-radius:50%;right:-17px;top:-17px}.stat label{font:12px 'DM Mono',monospace;color:var(--muted);letter-spacing:1px}.stat strong{display:block;font-size:29px;margin:8px 0 2px}.stat em{font:12px 'DM Mono',monospace;font-style:normal;color:var(--lime)}
+.content{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(270px,.8fr);gap:17px}.section{background:var(--panel);border:1px solid var(--line);border-radius:11px;overflow:hidden}.sectionhead{flex-wrap:wrap;gap:4px 12px;display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line)}.sectionhead h2{font-size:14px;margin:0}.sectionhead small{font:12px 'DM Mono',monospace;color:var(--muted)}.office{padding:16px;background:#1a241d}
+.room{min-height:365px;border:2px solid #52634d;border-radius:7px;position:relative;overflow:hidden;background-color:#253329;background-image:linear-gradient(90deg,rgba(184,220,155,.055) 1px,transparent 1px),linear-gradient(rgba(184,220,155,.055) 1px,transparent 1px);background-size:24px 24px}
+.room:before{content:"";position:absolute;inset:10px;border:1px dashed #64775c;pointer-events:none}
+.roomtitle{position:absolute;top:17px;left:22px;font:12px 'DM Mono',monospace;letter-spacing:1.3px;color:#a6b99b}
+.desk{position:absolute;width:112px;height:69px;background:#71543a;border:4px solid #171d17;box-shadow:inset 0 0 0 2px #a37a4d,3px 4px 0 #101510;border-radius:2px}
+.monitor{position:absolute;width:37px;height:27px;top:-14px;left:35px;background:#172522;border:4px solid #0e1410;box-shadow:inset 0 0 0 2px #6a9974}.monitor:after{content:"";position:absolute;width:5px;height:7px;background:#b8c5a5;bottom:-10px;left:12px}
+.desk:after{content:"";position:absolute;right:8px;bottom:8px;width:9px;height:9px;background:#c8f169}
+.d1{left:12%;top:105px}.d2{left:43%;top:105px}.d3{left:74%;top:105px}.d4{left:28%;top:245px}.d5{left:59%;top:245px}
+.agent{position:absolute;z-index:2;display:flex;align-items:center;gap:6px;cursor:pointer;transition:transform .15s}.agent:hover{transform:translateY(-4px)}.sprite{width:25px;height:31px;position:relative;image-rendering:pixelated}.sprite:before{content:"";position:absolute;left:5px;top:0;width:15px;height:13px;background:#e6b58c;border:3px solid #172019;box-shadow:0 13px 0 -2px var(--shirt),-3px 17px 0 -1px var(--shirt),3px 17px 0 -1px var(--shirt)}.sprite:after{content:"";position:absolute;left:8px;top:5px;width:3px;height:3px;background:#20251d;box-shadow:7px 0 #20251d}.shirt1{--shirt:#85b9d8}.shirt2{--shirt:#d98e72}.shirt3{--shirt:#a5c66b}.shirt4{--shirt:#b99be0}.shirt5{--shirt:#e0bd59}
+.agenttag{font:12px 'DM Mono',monospace;background:#101712;border:1px solid #61745b;border-radius:4px;padding:4px 5px;color:#dce9d5;white-space:nowrap}.a1{left:calc(12% + 40px);top:156px}.a2{left:calc(43% + 40px);top:156px}.a3{left:calc(74% + 40px);top:156px}.a4{left:calc(28% + 40px);top:296px}.a5{left:calc(59% + 40px);top:296px}
+.plant{position:absolute;right:20px;bottom:18px;font-size:23px;filter:saturate(.7)}.taxi{position:absolute;left:19px;bottom:20px;font-size:23px}.roomlegend{display:flex;gap:15px;flex-wrap:wrap;padding:12px 3px 0;color:var(--muted);font:12px 'DM Mono',monospace}.roomlegend span{display:flex;align-items:center;gap:6px}.sq{width:7px;height:7px;background:var(--lime);display:inline-block}
+.agentlist{padding:5px 16px 12px}.agentrow{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #303b32}.agentrow:last-child{border:0}.avatar{width:34px;height:34px;border-radius:7px;background:#2c3b30;display:grid;place-items:center;font-size:17px}.agentinfo{flex:1;min-width:0}.agentinfo b{font-size:12px;display:block}.agentinfo small{font-size:12px;color:var(--muted)}.status{font:12px 'DM Mono',monospace;padding:5px 7px;border-radius:4px;background:#293b2b;color:var(--lime)}.status.wait{background:#3a3422;color:var(--yellow)}.dispatch{margin-top:17px}.dispatchbody{padding:15px}.dispatchbody label{font:12px 'DM Mono',monospace;color:var(--muted);display:block;margin-bottom:7px}.dispatchbody textarea{width:100%;resize:vertical;min-height:76px;background:#111713;border:1px solid #3b4b3d;border-radius:7px;padding:11px;color:var(--white);font:12px 'DM Mono',monospace;outline:none}.dispatchbody textarea:focus{border-color:var(--lime)}.dispatchrow{display:flex;gap:8px;margin-top:10px}.dispatchrow select{flex:1;min-width:0;background:#111713;border:1px solid #3b4b3d;border-radius:6px;color:#dce9d5;padding:9px;font:12px 'DM Mono',monospace}.dispatchrow button{background:var(--yellow);color:#171a12;border:0;border-radius:6px;padding:0 13px;font:12px 'DM Mono',monospace;cursor:pointer;font-weight:bold}.dispatchrow button:hover{background:#ffdf77}.feed{margin-top:17px}.feedbody{padding:6px 16px 12px}.event{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #303b32;font-size:12px}.event:last-child{border:0}.event i{font-style:normal;color:var(--lime)}.event small{display:block;color:var(--muted);font:12px 'DM Mono',monospace;margin-top:4px}
+.toast{position:fixed;bottom:20px;right:20px;background:#d5f48b;color:#172014;padding:12px 16px;border-radius:7px;font:12px 'DM Mono',monospace;box-shadow:0 8px 30px #0008;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translateY(0)}
+@media(max-width:950px){.shell{grid-template-columns:1fr}aside{display:none}main{padding:22px 16px}.content{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.room{min-height:390px}.d3{left:70%}.a3{left:calc(70% + 30px)}}
+@media(max-width:520px){.top{align-items:flex-start;flex-direction:column}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:23px}.room{min-height:450px}.d1{left:7%}.d2{left:54%}.d3{left:7%;top:250px}.d4{left:54%;top:250px}.d5{left:30%;top:355px}.a1{left:calc(7% + 30px);top:156px}.a2{left:calc(54% + 25px);top:156px}.a3{left:calc(7% + 30px);top:301px}.a4{left:calc(54% + 25px);top:301px}.a5{left:calc(30% + 25px);top:406px}.agenttag{font-size:12px}.desk{width:90px}}
+.agent.trabajando .sprite{animation:bota .5s steps(2) infinite}@keyframes bota{50%{transform:translateY(-3px)}}
+.desk.on:after{background:#e8ff9a;outline:2px solid var(--lime)}.desk.on .monitor{box-shadow:inset 0 0 0 2px var(--lime)}
+.status.off{background:#262b27;color:var(--muted)}
+.chatlog{height:280px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:2px 2px 10px}.msg{max-width:85%;padding:9px 12px;border-radius:8px;font-size:13px;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere}.msg.yo{align-self:flex-end;background:#2b382d;border:1px solid #455b40}.msg.agente{align-self:flex-start;background:#111713;border:1px solid #3b4b3d}.msg.error{align-self:center;background:#3a2422;color:var(--red);font:12px 'DM Mono',monospace}
+.chatform{display:flex;gap:8px}.chatform input{flex:1;min-width:0;background:#111713;border:1px solid #3b4b3d;border-radius:7px;padding:11px;color:var(--white);font:13px 'Space Grotesk',sans-serif;outline:none}.chatform input:focus{border-color:var(--lime)}.chatform button{min-height:44px;background:var(--yellow);color:#171a12;border:0;border-radius:6px;padding:0 14px;font:bold 12px 'DM Mono',monospace;cursor:pointer}.chatform button:hover:not(:disabled){background:#ffdf77}.chatform button:disabled{opacity:.5;cursor:wait}
+@media(prefers-reduced-motion:reduce){.agent.trabajando .sprite{animation:none}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.chip{min-height:44px;background:#111713;color:#dce9d5;border:1px solid #3b4b3d;border-radius:6px;padding:9px 11px;font:12px 'DM Mono',monospace;cursor:pointer}.chip[aria-pressed=true]{background:#2b382d;border-color:var(--lime);color:var(--lime)}.agent.sel .agenttag{border-color:var(--lime);color:var(--lime)}.agent:focus-visible,.chip:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.agent:before{content:"";position:absolute;inset:-7px -4px}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside>
+  <div class="brand"><div class="cab"></div><div><strong>TAXICO</strong><small>AGENT DISPATCH HQ</small></div></div>
+  <div><div class="navlabel">CENTRAL</div><nav class="nav">
+    <a class="active" href="#"><span>▦</span> Oficina</a>
+    <a href="#agents"><span>♟</span> Mis agentes</a>
+    <a href="#dispatch"><span>⌁</span> Hablar con un agente</a>
+    <a href="#activity"><span>◷</span> Actividad</a>
+  </nav></div>
+  <div class="sidebottom"><small>ESTADO DE LA CENTRAL</small><div class="online"><span class="dot"></span> Interfaz operativa</div><small style="display:block;margin-top:8px">Agentes conectados (servidor local)</small></div>
+</aside>
+<main>
+  <header class="top"><div><div class="eyebrow">● TAXICO DISPATCH SYSTEM / 01</div><h1>Tu flota, a primera vista.</h1><p>Bienvenido a tu central de operaciones. ¿A dónde mandamos a tu equipo hoy?</p></div><div class="clock" id="clock">--:--:-- · LOCAL</div></header>
+  <section class="stats">
+    <div class="stat"><label>AGENTES EN FLOTA</label><strong>05</strong><em>● registrados</em></div>
+    <div class="stat"><label>TRABAJANDO</label><strong id="activos">00</strong><em>● ahora mismo</em></div>
+    <div class="stat"><label>DISPONIBLES</label><strong id="libres">05</strong><em>● listos para salir</em></div>
+    <div class="stat"><label>SOLICITUDES GUARDADAS</label><strong id="completed">00</strong><em>↗ esta sesión</em></div>
+  </section>
+  <div class="content">
+    <div>
+      <section class="section">
+        <div class="sectionhead"><h2>🏢 La oficina TAXICO</h2><small>VISTA PIXEL · PLANTA 01</small></div>
+        <div class="office"><div class="room">
+          <div class="roomtitle">TAXICO HQ — ZONA DE OPERACIONES</div>
+          <div data-impeccable-ignore="hard-offset-shadow" class="desk d1"><div class="monitor"></div></div><div data-impeccable-ignore="hard-offset-shadow" class="desk d2"><div class="monitor"></div></div><div data-impeccable-ignore="hard-offset-shadow" class="desk d3"><div class="monitor"></div></div><div data-impeccable-ignore="hard-offset-shadow" class="desk d4"><div class="monitor"></div></div><div data-impeccable-ignore="hard-offset-shadow" class="desk d5"><div class="monitor"></div></div>
+          <div class="agent a1" id="ag-reservas" data-agent="RESERVAS"><div class="sprite shirt1"></div><div class="agenttag">RESERVAS</div></div>
+          <div class="agent a2" data-agent="PIXEL"><div class="sprite shirt2"></div><div class="agenttag">PIXEL</div></div>
+          <div class="agent a3" data-agent="ATLAS"><div class="sprite shirt3"></div><div class="agenttag">ATLAS</div></div>
+          <div class="agent a4" data-agent="BYTE"><div class="sprite shirt4"></div><div class="agenttag">BYTE</div></div>
+          <div class="agent a5" data-agent="ECHO"><div class="sprite shirt5"></div><div class="agenttag">ECHO</div></div>
+          <div class="plant">🌿</div><div class="taxi">🚕</div>
+        </div><div class="roomlegend"><span><i class="sq"></i> En su puesto</span><span>▰ Ordenador activo</span><span>🚕 Central de despacho</span></div></div>
+      </section>
+      <section class="section dispatch" id="dispatch">
+        <div class="sectionhead"><h2>🚕 Habla con un agente</h2><small id="chat-sub">RESERVAS · PEDIR TAXI</small></div>
+        <div class="dispatchbody"><div class="chips" role="group" aria-label="Elegir agente"><button type="button" class="chip" data-agent="RESERVAS" aria-pressed="false">RESERVAS</button><button type="button" class="chip" data-agent="PIXEL" aria-pressed="false">PIXEL</button><button type="button" class="chip" data-agent="ATLAS" aria-pressed="false">ATLAS</button><button type="button" class="chip" data-agent="BYTE" aria-pressed="false">BYTE</button><button type="button" class="chip" data-agent="ECHO" aria-pressed="false">ECHO</button></div><div class="chatlog" id="chatlog" role="log" tabindex="0" aria-label="Conversación con el agente"></div><form class="chatform" id="form"><label for="msg" class="oculto">Mensaje para el agente</label><input id="msg" autocomplete="off" maxlength="1000" aria-label="Mensaje para RESERVAS" placeholder="Escribe aquí tu mensaje"><button id="send">ENVIAR ↗</button></form></div>
+      </section>
+    </div>
+    <div>
+      <section class="section" id="agents"><div class="sectionhead"><h2>👥 Tu flota</h2><small>05 AGENTES</small></div><div class="agentlist">
+        <div class="agentrow"><div class="avatar">🧠</div><div class="agentinfo"><b>RESERVAS</b><small>Pedir taxi · Puesto 01</small></div><span class="status wait" id="st-reservas">DISPONIBLE</span></div>
+        <div class="agentrow"><div class="avatar">💻</div><div class="agentinfo"><b>PIXEL</b><small>Desarrollo · Puesto 02</small></div><span class="status wait" id="st-pixel">DISPONIBLE</span></div>
+        <div class="agentrow"><div class="avatar">🔎</div><div class="agentinfo"><b>ATLAS</b><small>Investigación · Puesto 03</small></div><span class="status wait" id="st-atlas">DISPONIBLE</span></div>
+        <div class="agentrow"><div class="avatar">🎨</div><div class="agentinfo"><b>BYTE</b><small>Diseño · Puesto 04</small></div><span class="status wait" id="st-byte">DISPONIBLE</span></div>
+        <div class="agentrow"><div class="avatar">📋</div><div class="agentinfo"><b>ECHO</b><small>Organización · Puesto 05</small></div><span class="status wait" id="st-echo">DISPONIBLE</span></div>
+      </div></section>
+      <section class="section feed" id="activity"><div class="sectionhead"><h2>◷ Últimos movimientos</h2><small>REGISTRO LOCAL</small></div><div class="feedbody" id="feed"><div class="event"><i>●</i><div>Central lista. RESERVAS espera a su primer cliente.<small>Ahora</small></div></div>
+      </div></section>
+    </div>
+  </div>
+  <p id="about" style="color:#8a9b8c;font:12px 'DM Mono',monospace;margin-top:22px">TAXICO v0.3 · 5 AGENTES CONECTADOS A CLAUDE</p>
+</main></div>
+<div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+function tick(){$('clock').textContent=new Date().toLocaleTimeString('es-ES')+' · LOCAL'}tick();setInterval(tick,1000);
+const INFO={
+RESERVAS:{sub:'RESERVAS · PEDIR TAXI',desk:'d1',hola:'Hola, soy RESERVAS. Cuéntame a dónde quieres ir y te preparo el taxi.'},
+PIXEL:{sub:'PIXEL · DESARROLLO',desk:'d2',hola:'Hola, soy PIXEL. Te ayudo con la web, la app y el código de TaxiCo.'},
+ATLAS:{sub:'ATLAS · INVESTIGACIÓN',desk:'d3',hola:'Hola, soy ATLAS. Te ayudo a investigar ideas y a comparar opciones.'},
+BYTE:{sub:'BYTE · DISEÑO',desk:'d4',hola:'Hola, soy BYTE. Te ayudo con el diseño, los textos y que todo sea fácil de usar.'},
+ECHO:{sub:'ECHO · ORGANIZACIÓN',desk:'d5',hola:'Hola, soy ECHO. Te ayudo a organizar tareas, planes y reuniones.'}};
+const log=$('chatlog'),form=$('form'),msg=$('msg'),send=$('send'),feed=$('feed'),toast=$('toast');
+const hist={},pantalla={},ocupados=new Set();
+for(const n in INFO){hist[n]=[];pantalla[n]=[['agente',INFO[n].hola]]}
+let actual='RESERVAS',guardadas=0;
+function aviso(t){toast.textContent=t;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),2400)}
+function pintar(clase,texto){const d=document.createElement('div');d.className='msg '+clase;d.textContent=texto;log.append(d);log.scrollTop=log.scrollHeight}
+function burbuja(clase,texto,n){pantalla[n].push([clase,texto]);if(n===actual)pintar(clase,texto)}
+// El registro nunca copia lo que escribe la persona: puede contar datos de salud (RGPD).
+function evento(icono,texto){const i=document.createElement('i'),w=document.createElement('div'),s=document.createElement('small');i.textContent=icono;w.textContent=texto;s.textContent=new Date().toLocaleTimeString('es-ES');w.append(s);const e=document.createElement('div');e.className='event';e.append(i,w);feed.prepend(e)}
+function elegir(n){actual=n;log.replaceChildren();pantalla[n].forEach(([c,t])=>pintar(c,t));$('chat-sub').textContent=INFO[n].sub;msg.placeholder='Escribe a '+n+'…';send.disabled=ocupados.has(n);
+document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.agent===n)));document.querySelectorAll('.agent').forEach(a=>a.classList.toggle('sel',a.dataset.agent===n))}
+function trabajando(n,si){si?ocupados.add(n):ocupados.delete(n);const a=document.querySelector('.agent[data-agent="'+n+'"]'),st=$('st-'+n.toLowerCase());
+a.classList.toggle('trabajando',si);document.querySelector('.'+INFO[n].desk).classList.toggle('on',si);a.querySelector('.agenttag').textContent=si?n+' · ESCRIBIENDO…':n;
+st.textContent=si?'TRABAJANDO':'DISPONIBLE';st.classList.toggle('wait',!si);$('activos').textContent=String(ocupados.size).padStart(2,'0');$('libres').textContent=String(5-ocupados.size).padStart(2,'0');if(n===actual)send.disabled=si}
+form.addEventListener('submit',async e=>{e.preventDefault();const n=actual,texto=msg.value.trim();if(!texto||ocupados.has(n))return;msg.value='';burbuja('yo',texto,n);trabajando(n,true);
+try{const r=await fetch('/mensaje',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({agente:n,historial:hist[n],mensaje:texto})});const d=await r.json();
+if(!r.ok){burbuja('error',d.error||'Algo ha fallado.',n);return}
+hist[n]=d.historial;burbuja('agente',d.respuesta,n);
+if(d.guardada){guardadas++;$('completed').textContent=String(guardadas).padStart(2,'0');evento('✓','RESERVAS ha guardado una solicitud. Pendiente de que la confirme el taxista.');aviso('Solicitud guardada · pendiente del taxista')}
+}catch{burbuja('error','No hay conexión con la central. ¿Está arrancado servidor.py?',n)}finally{trabajando(n,false);if(n===actual)msg.focus()}});
+document.querySelectorAll('.chip,.agent').forEach(el=>el.addEventListener('click',()=>{elegir(el.dataset.agent);msg.focus()}));
+document.querySelectorAll('.agent').forEach(a=>{a.tabIndex=0;a.setAttribute('role','button');a.setAttribute('aria-label','Hablar con '+a.dataset.agent);a.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();a.click()}})});
+document.querySelectorAll('.agentrow').forEach(r=>{r.style.cursor='pointer';r.addEventListener('click',()=>{elegir(r.querySelector('b').textContent);msg.focus()})});
+elegir('RESERVAS');
+</script>
+</body></html>
