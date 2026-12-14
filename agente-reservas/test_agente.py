@@ -106,4 +106,14 @@ for clave in ("motivo", "pendiente", "confirmada", "Vecinos", "adaptado", "perro
 assert "**" not in prompt and "#" not in prompt
 assert not re.search("[\U0001F000-\U0001FFFF☀-➿]", prompt)
 
+# El razonamiento de turnos anteriores no se reenvía: va firmado con el prompt de entonces, que lleva la hora
+anterior = [
+    {"role": "user", "content": "Hola"},
+    {"role": "assistant", "content": [{"type": "thinking", "thinking": "...", "signature": "firma"},
+                                      {"type": "text", "text": "¿A dónde vas?"}]},
+]
+(_, historial), cliente, _ = probar([texto("¿Y a qué hora?")], mensaje="Al Clínico", historial=anterior)
+enviado = cliente.llamadas[0]["messages"][1]["content"]
+assert enviado == [{"type": "text", "text": "¿A dónde vas?"}], enviado
+
 print("OK")

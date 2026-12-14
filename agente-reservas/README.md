@@ -23,6 +23,19 @@ Cuando la persona dice que sí al resumen, el agente guarda un archivo JSON en `
 - `agente.py`: el prompt y el bucle con Claude. La función `responder()` no depende del canal: WhatsApp y la voz llamarán a esa misma función.
 - `chat.py`: el simulador de la terminal.
 
+## Los 4 agentes
+
+Todos comparten los datos de `datos.py`: las reservas en `solicitudes/`, los taxistas en `taxistas.json`, las incidencias en `incidencias/` y los mensajes por enviar en `avisos/`. Hasta que haya WhatsApp, los mensajes no se envían: se quedan en `avisos/` para que los veáis. `solicitudes/`, `incidencias/` y `avisos/` no se suben a git porque llevan datos personales. `taxistas.json` trae 3 taxistas de prueba, con nombres y teléfonos inventados.
+
+1. **RESERVAS** (`agente.py`): para quien no usa la app. Crea la reserva y la deja pendiente. `uv run chat.py`
+2. **TAXISTA** (`taxista.py`): el taxista ve sus carreras, acepta o rechaza, marca días libres y avisa de retrasos. Siempre confirma antes de hacer nada. Se le reconoce por su teléfono. `uv run chat.py taxista 600000001`
+3. **ATENCIÓN** (`atencion.py`): incidencias de pasajeros y familias. «El taxi no ha venido» y «quiero hablar con una persona» pasan siempre a una persona del equipo. Si se dejan algo, avisa al taxista. Si dicen que ya están listos para volver, avisa al taxista. Solo ve los viajes de su teléfono. `uv run chat.py atencion 600000000`
+4. **COORDINADOR** (`coordinador.py`): no usa IA, son reglas fijas. Ofrece cada reserva pendiente a un taxista del pueblo que pueda hacerla (taxi adaptado, mascotas, días libres). Si no contesta en 5 minutos (al momento) o 30 (programada), pasa al siguiente. Si no queda nadie, o falta menos de 12 horas y nadie la ha aceptado, apunta una incidencia urgente para el equipo. `uv run coordinador.py`. Por ahora se lanza a mano; en producción iría cada 5 minutos.
+
+Para probar el circuito entero: reserva con `chat.py` desde Tarazona, lanza `coordinador.py`, y entra como el taxista al que se la ha ofrecido para aceptarla.
+
+Pruebas sin clave: `uv run test_agentes.py`.
+
 ## Pruebas a mano (necesitan la clave)
 
 Probadas el 10-12-2026 con la API real. Vuelve a probarlas cada vez que cambies el prompt.
